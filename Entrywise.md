@@ -81,7 +81,7 @@ For `and` and `or`, all arguments are evaluated; there is no short-circuit evalu
 
 The first argument is broadcast. However, operator-like methods are unique in that the original array is also broadcast &mdash; allowing code such as `[3].add([4,5])`.
 
-If a truthy second argument is passed, the returned array has the shape, keys and labels of the first argument rather than the original array.
+If a truthy second argument is passed, the returned array has the shape, keys and labels of the first argument.
 
 Example:
 
