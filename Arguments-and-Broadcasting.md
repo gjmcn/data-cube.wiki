@@ -28,7 +28,7 @@ Many methods broadcast one or more arguments, but only [[operator-like methods|E
 [3].add([4,5]);   //-> [7,8], 3 is broadcast
 ```
 
-Also, when passed a truthy second argument, operator-like methods return an array with the shape, keys and labels of the first argument rather than the original array.
+Also, when passed a truthy second argument, operator-like methods return an array with the shape, keys and labels of the first argument.
 
 DataCube currently only broadcasts singletons. Use `to` in other cases:
 
