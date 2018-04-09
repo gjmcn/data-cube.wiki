@@ -6,7 +6,7 @@ Rows, columns and pages can be referred to by their index or their key (if the g
 
 * An index must be an integer. Negative integers count back from the end of the relevant dimension.
 
-* Methods throw an error if passed an unused index or key.
+* Unless otherwise stated, methods throw an error if passed an unused index or key.
 
 **Important:** some methods do not follow these rules. See the documentation on individual methods for details.
 
