@@ -1,0 +1,97 @@
+### Create
+
+---
+
+<a name="method_cube" href="#method_cube">#</a> **cube:** `Array.cube(val)` **--- to do ---**
+
+Returns a new array with shape specified by the original array and entries set to `val`.
+
+`val` is broadcast.
+
+---
+
+<a name="method_rand" href="#method_rand">#</a> **rand:** `Array.rand(mx)` **--- to do ---**
+
+Returns a new array with shape specified by the original array.
+
+If called with no arguments, each entry of the returned array is a sample from a uniform distribution: *x &isin; [0,1)*.
+
+If passed, `mx` should be a positive integer. Each entry of the returned array is a sample from a _discrete_ uniform distribution: *x &isin; {0, 1, ..., mx}*.
+
+---
+
+<a name="method_normal" href="#method_normal">#</a> **normal:** `Array.normal(mu = 0, sigma = 1)` **--- to do ---**
+
+Returns a new array with shape specified by the original array.
+
+Each entry of the returned array is a sample from a normal distribution with mean `mu` and standard deviation `sigma`.
+
+---
+
+<a name="method_step" href="#method_step">#</a> **step:** `Array.step(start, finish, jump = 1, unit = 'day', utc = false)` **--- to do ---**
+
+Returns a vector with entries ranging from `start` to `finish` in steps of `jump`.
+
+`start` and `finish` must be of the same type and can be numbers, dates or strings (individual letters).
+
+`unit` is only used with dates. Valid values are `'year'`, `'month'`, `'week'`, `'day'`, `'hour'`, `'minute'`, `'second'`, `'milli'`.
+
+`utc` is only used with dates. If truthy, UTC time is used; if falsy, local time is used.
+
+`step` is called as a method of `Array`, e.g. `Array.step(1,10)`.
+
+---
+
+<a name="method_dict" href="#method_dict">#</a> **dict:** `Array.dict(val)` **--- to do ---**
+
+Returns a vector with entries set to `val` and the entries of the original array as row keys.
+
+`val` is broadcast.
+
+---
+
+<a name="method_from_obj" href="#method_from_obj">#</a> **fromObj:** `Array.fromObj(obj)` **--- to do ---**
+
+Returns a vector with row keys. The property names of the object `obj` are the row keys, the property values are the entries.
+
+Uses `Object.getOwnPropertyNames(obj)` to get property names.
+
+`fromObj` is called as a method of `Array`, e.g. `Array.fromObj({a:5, b:6})`.
+
+---
+
+### Copy
+
+---
+
+<a name="method_copy" href="#method_copy">#</a> **copy:** `Array.copy()` **--- to do ---**
+
+Returns a shallow copy of the array.
+
+---
+
+<a name="method_core" href="#method_core">#</a> **core:** `Array.core()` **--- to do ---**
+
+Returns a shallow copy of the array, but without keys or labels.
+
+---
+
+<a name="method_shell" href="#method_shell">#</a> **shell:** `Array.shell(val)` **--- to do ---**
+
+Returns a new array with the same shape, keys and labels as the original array and entries set to `val`.
+
+`val` is broadcast.
+
+---
+
+### Convert
+
+---
+
+<a name="method_to_cube" href="#method_to_cube">#</a> **toCube:** `Array.toCube()` **--- to do ---**
+
+Convert a standard array to a cube (if it is not one already).
+
+Returns the converted array.
+
+---

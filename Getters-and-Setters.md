@@ -1,0 +1,275 @@
+Each setter method has the same name as the corresponding getter, but prefixed with `$` &mdash; e.g. `row` is a getter, `$row` is the corresponding setter.
+
+Setters return the modified array; this allows setters to be chained.
+
+A setter takes the same arguments as the corresponding getter, plus one additional argument: the new value for the thing being set. A setter always uses the last argument passed as the new value; this allows getter arguments to be omitted. The default value for each omitted argument is used correctly, even when the new value is passed in an omitted argument's slot.
+
+### Entries
+
+These methods get or set a single entry of an array.
+
+---
+
+<a name="method_at" href="#method_at">#</a> **at:** `Array.at(r = 0, c = 0, p = 0)` **--- to do ---**
+
+Returns the entry at row `r`, column `c` and page `p`.
+
+---
+
+<a name="method_set_at" href="#method_set_at">#</a> **$at:** `Array.$at(r = 0, c = 0, p = 0, val)` **--- to do ---**
+
+Set the corresponding entry (see `at`) to `val`.
+
+Returns the modified array.
+
+---
+
+<a name="method_rat" href="#method_rat">#</a> **rat:** `Array.rat(r = 0, c = 0, p = 0)` **--- to do ---**
+
+As `at`, but negative indices do not work(**???**) and returns `undefined` if any of the given indices/keys are unused (i.e. does not throw an error).
+
+`rat` is faster than `at`.
+
+---
+
+<a name="method_set_rat" href="#method_set_rat">#</a> **$rat:** `Array.$rat(r = 0, c = 0, p = 0, val)` **--- to do ---**
+
+As `$at`, but negative indices do not work(**???**) and returns the unmodified array if any of the given indices/keys are unused (i.e. does not throw an error).
+
+`$rat` is faster than `$at`.
+
+Returns the modified array.
+
+---
+
+**square brackets:** `someArray[index] = val`
+
+Square brackets work as normal when getting/setting entries. `index` is a vector index; neither negative indices nor keys can be used. For example, `x['k']` (or `x.k`) will get property `k` of the array rather than use `k` as a row, column or page key to look up an entry.
+
+New properties (array entries or otherwise) cannot be added to a cube. Given a cube `x` with 3 entries, setting `x[5] = 99` will not change the array and will not produce an error. For a non-cube array, `x[5] = 99` will have the standard effect: the length of the array will be increased to 6 and the final entry will be 99. Using square brackets to get a non-existent entry will return `undefined` for both cubes and non-cube arrays.
+
+Square brackets are faster than `at`, `$at`, `rat`, `$rat`.
+
+---
+
+### Subcubes
+
+These methods get or set subcubes or multiple entries.
+
+When passing indices/keys, the argument can be an array or a single index/key.
+
+---
+<a name="method_row" href="#method_row">#</a> **--- to do ---**<br>
+**row:** `Array.row(s, f)`<br>
+**col:** `Array.col(s, f)`<br>
+**page:** `Array.page(s, f)`
+
+Returns an array containing the specified rows, columns or pages.
+
+If `f` is omitted  (or `undefined`) `s` is the indices/keys of the rows, columns or pages to get.
+
+If `f` is passed, both `s` and `f` are treated as singletons and the contiguous slice of rows/columns/pages from `s` to `f` *inclusive* is returned. Pass `-1` as `f` to get the slice from `s` to the end of the relevant dimension. 
+
+---
+
+<a name="method_set_row" href="#method_set_row">#</a> **--- to do ---**<br>
+**$row:** `Array.$row(s, f, val)`<br>
+**$col:** `Array.$col(s, f, val)`<br>
+**$page:**`Array.$page(s, f, val)`
+
+Set rows, columns or pages (see `row`, `col` and `page`) to `val`.
+
+`val` is broadcast.
+
+Returns the modified array.
+
+---
+
+<a name="method_not_row" href="#method_not_row">#</a> **--- to do ---**<br>
+**notRow:** `Array.notRow(s, f)`<br>
+**notCol:** `Array.notCol(s, f)`<br>
+**notPage:** `Array.notPage(s, f)`<br>
+**$notRow:** `Array.$notRow(s, f, val)`<br>
+**$notCol:** `Array.$notCol(s, f, val)`<br>
+**$notPage:**`Array.$notPage(s, f, val)`
+
+Each method behaves like the corresponding method without the 'not' (e.g. `row` for `notRow`), but acts on whatever that corresponding method would not have selected.
+
+Example:
+
+```js
+x = [5,6,7,8,9];
+x.row([0,2]);      //-> [5,7]
+x.notRow([0,2]);   //-> [6,8,9]
+```
+
+
+---
+
+<a name="method_subcube" href="#method_subcube">#</a> **subcube:** `Array.subcube(r = null, c = null, p = null)` **--- to do ---**
+
+Returns an array containing the specified rows (`r`), columns (`c`) and pages (`p`).
+
+Pass `null` to indicate that all indices of a given dimension should be used.
+
+---
+
+<a name="method_set_subcube" href="#method_set_subcube">#</a> **$subcube:** `Array.$subcube(r = null, c = null, p = null, val)` **--- to do ---**
+
+Set the corresponding subcube (see `subcube`) to `val`.
+
+`val` is broadcast.
+
+Returns the modified array.
+
+---
+
+<a name="method_vec" href="#method_vec">#</a> **vec:** `Array.vec(i)` **--- to do ---**
+
+Returns a vector with no keys or labels.
+
+If `i` is omitted, the result has the same entries as the original array. Otherwise, the result contains only the entries specifed by `i`:
+
+* Indices in `i` are vector indices.
+
+* Keys in `i` are row keys; entries are taken from the first column and first page.
+
+---
+
+<a name="method_set_vec" href="#method_set_vec">#</a> **$vec:** `Array.$vec(i, val)` **--- to do ---**
+
+Set the entries that would be selected by `vec`.
+
+`val` is broadcast.
+
+Note that `$vec` can be used to set every value of an array without changing its shape, keys or labels. E.g. `x.$vec(5)`.
+
+Returns the modified array.
+
+---
+
+<a name="method_rcp" href="#method_rcp">#</a> **rcp:** `Array.rcp(r = 0, c = 0, p = 0)` **--- to do ---**
+
+Returns a vector with the entries of the original array with the given row (`r`), column (`c`) and page (`p`) indices/keys.
+
+The returned vector has no keys or labels.
+
+Arguments are broadcast to the length of the longest argument(**???**).
+
+---
+
+<a name="method_set_rcp" href="#method_set_rcp">#</a> **$rcp:** `Array.$rcp(r = 0, c = 0, p = 0, val)` **--- to do ---**
+
+Set the entries that would be selected by `rcp`.
+
+`val` is broadcast.
+
+Returns the modified array.
+
+---
+
+<a name="method_diag" href="#method_diag">#</a> **diag:** `Array.diag()` **--- to do ---**
+
+Get main diagonal.
+
+---
+
+<a name="method_set_diag" href="#method_set_diag">#</a> **$diag:** `Array.$diag(val)` **--- to do ---**
+
+Set main diagonal to `val`.
+
+`val` is broadcast.
+
+Returns the modified array.
+
+---
+
+### Shape
+
+---
+
+<a name="method_shape" href="#method_shape">#</a> **shape** `Array.shape()` **--- to do ---**
+
+Returns a 3-entry vector: the number of rows, columns and pages of the array.
+
+---
+
+<a name="method_set_shape" href="#method_set_shape">#</a> **$shape** `Array.$shape(nr, nc, np)` **--- to do ---**
+
+Set the shape of the array. The number of entries must not change.
+
+`nr`, `nc`, and `np` are the new number of rows, columns and pages respectively. Arguments can be omitted. The first omitted argument is caclulated to ensure that the number of entries does not change &mdash; based on the other arguments and using `1` for any further omitted arguments.
+
+`$shape` removes all keys and labels.
+
+Returns the modified array.
+
+---
+
+### Keys
+
+---
+
+<a name="method_key" href="#method_key">#</a> **key** `Array.key(dim = 0, i = null)` **--- to do ---**
+
+Returns the keys on dimension `dim` at indices `i` as an array. If the dimension does not have keys, `undefined` is returned.
+
+`i` can be single index or an array. `i` (or the entries of `i`) are converted to numbers. Pass `null` to get all keys on the given dimension.
+
+`key` throws an error if `i` contains an unused index.
+
+---
+
+<a name="method_set_key" href="#method_set_key">#</a> **$key** `Array.$key(dim = 0, i = null, val)` **--- to do ---**
+
+Set selected keys (see `key`) to `val`. `val` should be an array if setting more than one key.
+
+These methods can be used to change exising keys and to add keys to a dimension.
+
+Keys are automatically converted to strings.
+
+Returns the modified array.
+
+---
+
+<a name="method_key_at" href="#method_key_at">#</a> **keyAt** `Array.keyAt(dim = 0, i)` **--- to do ---**
+
+Like `key`, but returns the key corresponding to a single index `i` (`key` always returns an array).
+
+`i` can be an index or a 1-entry array.
+
+---
+
+### Labels
+
+---
+
+<a name="method_label" href="#method_label">#</a> **label** `Array.label(dim = 0)` **--- to do ---**
+
+Get label of dimension `dim`. Returns `undefined` if the dimension does not have a label.
+
+---
+
+<a name="method_set_label" href="#method_set_label">#</a> **$label** `Array.$label(dim = 0, val)` **--- to do ---**
+
+Set label of dimension `dim` to `val`.
+
+Returns the modified array.
+
+---
+
+### Other
+
+---
+
+<a name="method_delete" href="#method_delete">#</a> **delete** `Array.delete(dim, what)` **--- to do ---**
+
+Remove the keys and/or label of dimension `dim`.
+
+If `dim` is `undefined` or omitted, `delete` applies to all dimensions.
+
+`what` can be `'key'` or `'label'`. If `what` is omitted, the keys and the label are removed.
+
+Returns the modified array.
+
+---

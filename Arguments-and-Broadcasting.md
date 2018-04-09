@@ -1,0 +1,40 @@
+## Arguments
+Many methods combine each entry of an argument with the corresponding entry of the original array. When this is the case, the argument must have the same number of entries as the original array, but (unless stated otherwise in a method's documentation) the shape of the argument is not important:
+
+```js
+v = [3,4];              //-> vector
+rv = [5,6].$shape(1);   //-> 'row vector'
+v.add(rv);              //-> [8,10], vector
+```
+
+## Broadcasting
+Broadcasting means that singleton arguments (1-entry arrays or non-arrays) are automatically 'stretched' to match the original array and/or other arguments. Singletons are not copied during broadcasting &mdash; the same argument is used repeatedly.
+
+As an example, `method` broadcasts its second and third arguments:
+
+```js
+let s = ['abcd','vwxyz'];
+s.method('substr', 1, 2);           //-> ['bc','wx']
+s.method('substr', [1], [2]);       //-> ['bc','wx']
+s.method('substr', [1,2], 3);       //-> ['bcd','xyz']
+s.method('substr', 1, [2,3]);       //-> ['bc','wxy']
+s.method('substr', [1,2], [2,3]);   //-> ['bc','xyz'], no broadcasting required
+```
+
+Many methods broadcast one or more arguments, but only [[operator-like methods|Entrywise#method_op_like]] broadcast the original array:
+
+```js
+[3,4].add(5);     //-> [8,9], 5 is broadcast
+[3].add([4,5]);   //-> [7,8], 3 is broadcast
+```
+
+Also, when passed a truthy second argument, operator-like methods return an array with the shape, keys and labels of the first argument rather than the original array.
+
+DataCube currently only broadcasts singletons. Use `to` in other cases:
+
+```js
+v = [3,4];                 //vector
+m = [5,6,7,8].$shape(2);   //2-by-2 matrix
+v.add(m);                  //-> error
+v.to(m).add(m)             //add v to each column of m
+```
