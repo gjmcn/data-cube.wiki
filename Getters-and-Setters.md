@@ -1,12 +1,12 @@
 Each setter method has the same name as the corresponding getter, but prefixed with `$` &mdash; e.g. `row` is a getter, `$row` is the corresponding setter.
 
-Setters return the modified array; this allows setters to be chained.
+Setters return the modified cube; this allows setters to be chained.
 
 A setter takes the same arguments as the corresponding getter, plus one additional argument: the new value for the thing being set. A setter always uses the last argument passed as the new value; this allows getter arguments to be omitted. The default value for each omitted argument is used correctly, even when the new value is passed in an omitted argument's slot.
 
 ### Entries
 
-These methods get or set a single entry of an array.
+These methods get or set a single entry.
 
 ---
 
@@ -20,7 +20,7 @@ Returns the entry at row `r`, column `c` and page `p`.
 
 Set the corresponding entry (see `at`) to `val`.
 
-Returns the modified array.
+Returns the modified cube.
 
 ---
 
@@ -34,19 +34,19 @@ As `at`, but negative indices do not work(**???**) and returns `undefined` if an
 
 <a name="method_set_rat" href="#method_set_rat">#</a> **$rat:** `Array.$rat(r = 0, c = 0, p = 0, val)` **--- to do ---**
 
-As `$at`, but negative indices do not work(**???**) and returns the unmodified array if any of the given indices/keys are unused (i.e. does not throw an error).
+As `$at`, but negative indices do not work(**???**) and returns the unmodified array/cube if any of the given indices/keys are unused (i.e. does not throw an error).
 
 `$rat` is faster than `$at`.
 
-Returns the modified array.
+Returns the modified cube.
 
 ---
 
-**square brackets:** `someArray[index] = val`
+**square brackets:** `someCube[index] = val`
 
-Square brackets work as normal when getting/setting entries. `index` is a vector index; neither negative indices nor keys can be used. For example, `x['k']` (or `x.k`) will get property `k` of the array rather than use `k` as a row, column or page key to look up an entry.
+Square brackets work as normal when getting/setting entries. `index` is a vector index; neither negative indices nor keys can be used. For example, `x['k']` (or `x.k`) will get property `k` of the array instance rather than use `k` as a row, column or page key to look up an entry.
 
-New properties (array entries or otherwise) cannot be added to a cube. Given a cube `x` with 3 entries, setting `x[5] = 99` will not change the array and will not produce an error. For a non-cube array, `x[5] = 99` will have the standard effect: the length of the array will be increased to 6 and the final entry will be 99. Using square brackets to get a non-existent entry will return `undefined` for both cubes and non-cube arrays.
+New properties (entries or otherwise) cannot be added to a cube. Given a cube `x` with 3 entries, setting `x[5] = 99` will not change the cube and will not produce an error. For a non-cube array, `x[5] = 99` will have the standard effect: the length of the array will be increased to 6 and the final entry will be 99. Using square brackets to get a non-existent entry will return `undefined` for both cubes and non-cube arrays.
 
 Square brackets are faster than `at`, `$at`, `rat`, `$rat`.
 
@@ -64,7 +64,7 @@ When passing indices/keys, the argument can be an array or a single index/key.
 **col:** `Array.col(s, f)`<br>
 **page:** `Array.page(s, f)`
 
-Returns an array containing the specified rows, columns or pages.
+Returns a cube containing the specified rows, columns or pages.
 
 If `f` is omitted  (or `undefined`) `s` is the indices/keys of the rows, columns or pages to get.
 
@@ -81,7 +81,7 @@ Set rows, columns or pages (see `row`, `col` and `page`) to `val`.
 
 `val` is broadcast.
 
-Returns the modified array.
+Returns the modified cube.
 
 ---
 
@@ -103,12 +103,11 @@ x.row([0,2]);      //-> [5,7]
 x.notRow([0,2]);   //-> [6,8,9]
 ```
 
-
 ---
 
 <a name="method_subcube" href="#method_subcube">#</a> **subcube:** `Array.subcube(r = null, c = null, p = null)` **--- to do ---**
 
-Returns an array containing the specified rows (`r`), columns (`c`) and pages (`p`).
+Returns a cube containing the specified rows (`r`), columns (`c`) and pages (`p`).
 
 Pass `null` to indicate that all indices of a given dimension should be used.
 
@@ -120,7 +119,7 @@ Set the corresponding subcube (see `subcube`) to `val`.
 
 `val` is broadcast.
 
-Returns the modified array.
+Returns the modified cube.
 
 ---
 
@@ -142,9 +141,9 @@ Set the entries that would be selected by `vec`.
 
 `val` is broadcast.
 
-Note that `$vec` can be used to set every value of an array without changing its shape, keys or labels. E.g. `x.$vec(5)`.
+Note that `$vec` can be used to set every entry of a cube without affecting its shape, keys or labels. E.g. `x.$vec(5)`.
 
-Returns the modified array.
+Returns the modified cube.
 
 ---
 
@@ -164,7 +163,7 @@ Set the entries that would be selected by `rcp`.
 
 `val` is broadcast.
 
-Returns the modified array.
+Returns the modified cube.
 
 ---
 
@@ -180,7 +179,7 @@ Set main diagonal to `val`.
 
 `val` is broadcast.
 
-Returns the modified array.
+Returns the modified cube.
 
 ---
 
@@ -190,19 +189,19 @@ Returns the modified array.
 
 <a name="method_shape" href="#method_shape">#</a> **shape** `Array.shape()` **--- to do ---**
 
-Returns a 3-entry vector: the number of rows, columns and pages of the array.
+Returns a 3-entry vector: the number of rows, columns and pages.
 
 ---
 
 <a name="method_set_shape" href="#method_set_shape">#</a> **$shape** `Array.$shape(nr, nc, np)` **--- to do ---**
 
-Set the shape of the array. The number of entries must not change.
+Set the shape. The number of entries must not change.
 
 `nr`, `nc`, and `np` are the new number of rows, columns and pages respectively. Arguments can be omitted. The first omitted argument is caclulated to ensure that the number of entries does not change &mdash; based on the other arguments and using `1` for any further omitted arguments.
 
 `$shape` removes all keys and labels.
 
-Returns the modified array.
+Returns the modified cube.
 
 ---
 
@@ -224,11 +223,11 @@ Returns the keys on dimension `dim` at indices `i` as an array. If the dimension
 
 Set selected keys (see `key`) to `val`. `val` should be an array if setting more than one key.
 
-These methods can be used to change exising keys and to add keys to a dimension.
+`$key` can be used to change exising keys and to add keys to a dimension.
 
 Keys are automatically converted to strings.
 
-Returns the modified array.
+Returns the modified cube.
 
 ---
 
@@ -254,7 +253,7 @@ Get label of dimension `dim`. Returns `undefined` if the dimension does not have
 
 Set label of dimension `dim` to `val`.
 
-Returns the modified array.
+Returns the modified cube.
 
 ---
 
@@ -270,6 +269,6 @@ If `dim` is `undefined` or omitted, `delete` applies to all dimensions.
 
 `what` can be `'key'` or `'label'`. If `what` is omitted, the keys and the label are removed.
 
-Returns the modified array.
+Returns the modified cube.
 
 ---
