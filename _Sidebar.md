@@ -6,3 +6,4 @@
 &nbsp;&nbsp;[[Getters and Setters|Getters-and-Setters]]<br>
 &nbsp;&nbsp;[[Entrywise|Entrywise]]<br>
 &nbsp;&nbsp;[[Create, Copy and Convert|Create-Copy-and-Convert]]<br>
+&nbsp;&nbsp;[[Reduce and Cumulative|Reduce and Cumulative]]<br>
