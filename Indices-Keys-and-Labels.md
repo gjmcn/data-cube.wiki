@@ -30,4 +30,4 @@ Other notes on indices and keys:
 
 ## Labels
 
-Each dimension can have a string label. Labels are useful for keeping track of what each dimension represents and also, when printing or plotting arrays. However, labels are not used to the same extent that keys are. Whereas (many) methods will accept keys instead of indices, methods will not accept a dimension's label instead of its number.
+Each dimension can have a string label. Labels are useful for keeping track of what each dimension represents and also, when printing or plotting cubes. However, labels are not used to the same extent that keys are. Whereas (many) methods will accept keys instead of indices, methods will not accept a dimension's label instead of its number.
