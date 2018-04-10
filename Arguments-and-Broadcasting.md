@@ -35,6 +35,6 @@ DataCube currently only broadcasts singletons. Use `to` in other cases:
 ```js
 v = [3,4];                 //vector
 m = [5,6,7,8].$shape(2);   //2-by-2 matrix
-v.add(m);                  //-> error
+v.add(m);                  //-> error: shape mismatch
 v.to(m).add(m)             //add v to each column of m
 ```
