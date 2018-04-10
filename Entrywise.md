@@ -1,4 +1,4 @@
-Entrywise methods return a new array with the same shape, keys and labels as the original array (though [[operator-like methods|Entrywise#method_op_like]] can behave differently).
+Entrywise methods return a new cube with the same shape, keys and labels as the original (though [[operator-like methods|Entrywise#method_op_like]] can behave differently).
 
 ---
 
@@ -81,7 +81,7 @@ For `and` and `or`, all arguments are evaluated; there is no short-circuit evalu
 
 The first argument is broadcast. However, operator-like methods are unique in that the original array is also broadcast &mdash; allowing code such as `[3].add([4,5])`.
 
-If a truthy second argument is passed, the returned array has the shape, keys and labels of the first argument.
+If a truthy second argument is passed, the returned cube has the same shape, keys and labels as the first argument.
 
 Example:
 
@@ -134,7 +134,7 @@ All arguments are broadcast.
 
 `$prop` 'looks inside' `val_0`, `val_1`, ... if they are arrays. For example, `x.$prop(2,5)` and `x.$prop(2,[5])` are equivalent. Hence, to set a property to an array, it must be wrapped in an extra array, e.g. `x.$prop(2,[[5,6]])`.
 
-Returns the modified array.
+Returns the modified cube.
 
 ```js
 let x = [{a:1, b:2}, {b:3, c:4}];
@@ -152,9 +152,9 @@ y.$prop(0, 11, 1, [12,13]);   //-> [[11,12], [11,13,8]]
 
 As the native array method `map`, but:
 
-* `do` returns an array with the same shape, keys and labels as the original array.
+* `do` returns a cube with the same shape, keys and labels as the original array.
 
-* `map` returns a vector with no keys or labels.
+* `map` returns a non-cube array.
 
 ---
 
