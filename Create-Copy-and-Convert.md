@@ -4,7 +4,7 @@
 
 <a name="method_cube" href="#method_cube">#</a> **cube:** `Array.cube(val)` **--- to do ---**
 
-Returns a new array with shape specified by the original array and entries set to `val`.
+Returns a new cube with shape specified by the original array and entries set to `val`.
 
 `val` is broadcast.
 
@@ -12,19 +12,19 @@ Returns a new array with shape specified by the original array and entries set t
 
 <a name="method_rand" href="#method_rand">#</a> **rand:** `Array.rand(mx)` **--- to do ---**
 
-Returns a new array with shape specified by the original array.
+Returns a new cube with shape specified by the original array.
 
-If called with no arguments, each entry of the returned array is a sample from a uniform distribution: *x &isin; [0,1)*.
+If called with no arguments, each entry of the returned cube is a sample from a uniform distribution: *x &isin; [0,1)*.
 
-If passed, `mx` should be a positive integer. Each entry of the returned array is a sample from a _discrete_ uniform distribution: *x &isin; {0, 1, ..., mx}*.
+If passed, `mx` should be a positive integer. Each entry of the returned cube is a sample from a _discrete_ uniform distribution: *x &isin; {0, 1, ..., mx}*.
 
 ---
 
 <a name="method_normal" href="#method_normal">#</a> **normal:** `Array.normal(mu = 0, sigma = 1)` **--- to do ---**
 
-Returns a new array with shape specified by the original array.
+Returns a new cube with shape specified by the original array.
 
-Each entry of the returned array is a sample from a normal distribution with mean `mu` and standard deviation `sigma`.
+Each entry of the returned cube is a sample from a normal distribution with mean `mu` and standard deviation `sigma`.
 
 ---
 
@@ -66,19 +66,19 @@ Uses `Object.getOwnPropertyNames(obj)` to get property names.
 
 <a name="method_copy" href="#method_copy">#</a> **copy:** `Array.copy()` **--- to do ---**
 
-Returns a shallow copy of the array.
+Shallow copy. The copy is a cube even if the original array is not.
 
 ---
 
 <a name="method_core" href="#method_core">#</a> **core:** `Array.core()` **--- to do ---**
 
-Returns a shallow copy of the array, but without keys or labels.
+As `copy`, but the copy does not have keys or labels.
 
 ---
 
 <a name="method_shell" href="#method_shell">#</a> **shell:** `Array.shell(val)` **--- to do ---**
 
-Returns a new array with the same shape, keys and labels as the original array and entries set to `val`.
+Returns a new cube with the same shape, keys and labels as the original array and entries set to `val`.
 
 `val` is broadcast.
 
@@ -92,6 +92,6 @@ Returns a new array with the same shape, keys and labels as the original array a
 
 Convert a standard array to a cube (if it is not one already).
 
-Returns the converted array.
+Returns the cube.
 
 ---
