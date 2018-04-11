@@ -79,7 +79,7 @@ Name | Operator/Function
 
 For `and` and `or`, all arguments are evaluated; there is no short-circuit evaluation as with `&&` and `||`.
 
-The first argument is broadcast. However, operator-like methods are unique in that the original array is also broadcast &mdash; allowing code such as `[3].add([4,5])`.
+The original array and the first argument are broadcast.
 
 If a truthy second argument is passed, the returned cube has the same shape, keys and labels as the first argument.
 
