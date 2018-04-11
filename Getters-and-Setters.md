@@ -130,7 +130,7 @@ If `f` is passed, both `s` and `f` are treated as singletons and the contiguous 
 <a name="method_set_row" href="#method_set_row">#</a> **--- to do ---**<br>
 **$row:** `Array.$row(s, f, val)`<br>
 **$col:** `Array.$col(s, f, val)`<br>
-**$page:**`Array.$page(s, f, val)`
+**$page:** `Array.$page(s, f, val)`
 
 Set rows, columns or pages (see `row`, `col` and `page`) to `val`.
 
