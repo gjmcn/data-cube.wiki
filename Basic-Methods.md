@@ -132,3 +132,18 @@ Alternatively, `how` can be a 'comparison function': `order` will behave like th
 * `'rank'`: ranks of entries
 
 Returns a new cube (a vector).
+
+---
+
+<a name="method_order_key" href="#method_order_key">#</a> **orderKey:** `Array.orderKey(dim = 0, how = 'asc', type = 'str')` **--- to do ---**
+
+Sort dimension `dim` by its keys.
+
+As with `order`, `how` can be `'asc'`, `'desc'` or a comparison function.
+
+`type` specifies what type the string keys should be converted to for the purpose of sorting. Valid values are `'string'`,  `'number'` and `'date'`.
+
+Returns a new cube.
+
+---
+
