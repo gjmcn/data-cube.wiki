@@ -21,7 +21,7 @@ s.method('substr', 1, [2,3]);       //-> ['bc','wxy']
 s.method('substr', [1,2], [2,3]);   //-> ['bc','xyz'], no broadcasting required
 ```
 
-Many methods broadcast one or more arguments, but only [[operator-like methods|Entrywise#method_op_like]] broadcast the original array:
+Many methods broadcast one or more arguments; [[operator-like methods|Entrywise#method_op_like]] also broadcast the original array:
 
 ```js
 [3,4].add(5);     //-> [8,9], 5 is broadcast
@@ -30,7 +30,7 @@ Many methods broadcast one or more arguments, but only [[operator-like methods|E
 
 Also, when passed a truthy second argument, operator-like methods return an array with the shape, keys and labels of the first argument.
 
-DataCube currently only broadcasts singletons. Use `to` in other cases:
+Except for [[concatenation|Basic-Methods#method_concatenate]], DataCube only broadcasts singletons. Use `to` in other cases:
 
 ```js
 v = [3,4];                 //vector
