@@ -1,6 +1,8 @@
 
 The first argument of these methods (`dim`) indicates the dimension to act along. If `dim` is `-1`, the original array is treated as a vector with no keys or labels.
 
+---
+
 ### Reduce
 
 Reduce methods act along a given dimension, reducing it to length 1.
