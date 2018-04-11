@@ -1,18 +1,18 @@
 Set methods ignore the shape, keys and labels of a cube.
 
-Comparison between 'set elements' is based on string equality. I.e. entries are converted to strings before being compared. For example, the following are considered equal:
+Comparison between 'set elements' is based on string equality: entries are converted to strings and compared using `===`. For example, the following are 'string-equal':
 
 * `5` and `'5'`
 
 * `NaN` and `NaN`
 
-* any two objects
+* `{a:5}` and `{b:6}`
 
-* any two functions
+---
 
 ### Basic Set Methods
 
-These operators return a vector with no duplicate entries, i.e. no entries that are string-equal to each other. The order of entries is preserved: the entries of the returned vector appear in the same order as they do in the arguments (starting with the first argument). Consequently, when there are 'different duplicates' in the arguments (e.g. `5` and `'5'`), only the entry that appears first can appear in the result.
+These methods return a vector with no duplicate entries, i.e. no entries that are string-equal to each other. The order of entries is preserved: the entries of the returned vector appear in the same order as they do in the arguments (starting with the first argument). Consequently, when there are 'different duplicates' in the arguments (e.g. `5` and `'5'`), only the entry that appears first can appear in the result.
 
 ---
 
@@ -30,7 +30,9 @@ Returns a new cube (a vector).
 **diff:** `Array.diff(b)`<br>
 **symmDiff:** `Array.symmDiff(b)`<br>
 
-Standard set theory functions: intersection (`inter`), union (`union`), difference (`diff`) and symmetric difference (`symmDiff`).
+Standard set theory: intersection (`inter`), union (`union`), difference (`diff`) and symmetric difference (`symmDiff`).
+
+If `b` is not an array, it is treated as a 1-entry array.
 
 Returns a new cube (a vector).
 
@@ -42,13 +44,15 @@ Returns a new cube (a vector).
 
 <a name="method_is_unique" href="#method_is_unique">#</a> **isUnique:** `Array.isUnique()` **--- to do ---**
 
-Returns true if no two entries are string-equal to each other.
+Returns `true` if no two entries are string-equal to each other, otherwise returns `false`.
 
 ---
 
 <a name="method_in" href="#method_in">#</a> **in:** `Array.in(b)` **--- to do ---**
 
-Returns a vector with the same number of entries as the original array. An entry of the returned vector is `true` if the corresponding entry of the original array is string-equal to an entry of `b`.
+Returns a vector of booleans with the same number of entries as the original array. An entry of the returned vector is `true` if the corresponding entry of the original array is string-equal to an entry of `b`.
+
+If `b` is not an array, it is treated as a 1-entry array.
 
 ---
 
