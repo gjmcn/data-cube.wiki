@@ -58,11 +58,11 @@ Minimum/Maximum.
 
 `ret` specifies what should be returned:
 
-* `value`: the minimum/maximum value
+* `'value'`: the minimum/maximum value
 
-* `index`: the index of the minimum/maximum value
+* `'index'`: the index of the minimum/maximum value
 
-* `key`: the key of the minimum/maximum value
+* `'key'`: the key of the minimum/maximum value
 
 These methods return a new cube.
 
@@ -78,11 +78,11 @@ If passed, `cb` should be a function. `first`/`last` finds the first/last entry 
 
 `ret` specifies what should be returned:
 
-* `value`: the value of the found entry
+* `'value'`: the value of the found entry
 
-* `index`: the index of the found entry
+* `'index'`: the index of the found entry
 
-* `key`: the key of the found entry
+* `'key'`: the key of the found entry
 
 These methods return a new cube.
 
