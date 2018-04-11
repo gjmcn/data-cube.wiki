@@ -247,13 +247,13 @@ If passed, `vi` should be a valid vector index of the original array, or an arra
 
 ---
 
-<a name="method_keyIndex" href="#method_keyIndex">#</a> **keyIndex:** `Array.keyIndex(dim = 0, k)` **--- to do ---**
+<a name="method_key_index" href="#method_key_index">#</a> **keyIndex:** `Array.keyIndex(dim = 0, k)` **--- to do ---**
 
 `k` should be a key of the original array on dimension `dim`, or an array of keys on dimension `dim`. The returned vector contains the corresponding indices.
 
 ---
 
-<a name="method_keyIndexAt" href="#method_keyIndexAt">#</a> **keyIndexAt:** `Array.keyIndexAt(dim = 0, k)` **--- to do ---**
+<a name="method_key_index_at" href="#method_key_index_at">#</a> **keyIndexAt:** `Array.keyIndexAt(dim = 0, k)` **--- to do ---**
 
 As `keyIndex`, but returns the index corresponding to a single key `k` (`keyIndex` always returns an array).
 
