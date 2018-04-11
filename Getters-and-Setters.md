@@ -205,7 +205,7 @@ Returns the modified cube.
 
 ---
 
-### Keys
+### Keys and Indices
 
 ---
 
@@ -213,7 +213,7 @@ Returns the modified cube.
 
 Returns the keys on dimension `dim` at indices `i` as an array. If the dimension does not have keys, `undefined` is returned.
 
-`i` can be single index or an array. `i` (or the entries of `i`) are converted to numbers. Pass `null` to get all keys on the given dimension.
+`i` can be a single index or an array. `i` (or the entries of `i`) are converted to numbers. Pass `null` to get all keys on the given dimension.
 
 `key` throws an error if `i` contains an unused index.
 
@@ -233,9 +233,31 @@ Returns the modified cube.
 
 <a name="method_key_at" href="#method_key_at">#</a> **keyAt** `Array.keyAt(dim = 0, i)` **--- to do ---**
 
-Like `key`, but returns the key corresponding to a single index `i` (`key` always returns an array).
+As `key`, but returns the key corresponding to a single index `i` (`key` always returns an array).
 
 `i` can be an index or a 1-entry array.
+
+---
+
+<a name="method_index" href="#method_index">#</a> **index:** `Array.index(dim = 0, vi)` **--- to do ---**
+
+If `vi` is omitted, returns a vector containing the indices on dimension `dim`.
+
+If passed, `vi` should be a valid vector index of the original array, or an array of valid vector indices. The returned vector contains the corresponding indices of the original array on the given dimension. The entries of `vi` are converted to numbers; negative integers are permitted.
+
+---
+
+<a name="method_keyIndex" href="#method_keyIndex">#</a> **keyIndex:** `Array.keyIndex(dim = 0, k)` **--- to do ---**
+
+`k` should be a key of the original array on dimension `dim`, or an array of keys on dimension `dim`. The returned vector contains the corresponding indices.
+
+---
+
+<a name="method_keyIndexAt" href="#method_keyIndexAt">#</a> **keyIndexAt:** `Array.keyIndexAt(dim = 0, k)` **--- to do ---**
+
+As `keyIndex`, but returns the index corresponding to a single key `k` (`keyIndex` always returns an array).
+
+`k` can be a key or a 1-entry array.
 
 ---
 
