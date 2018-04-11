@@ -95,11 +95,11 @@ If `k` is passed, `hasKey` returns `true` if the original array has the key `k` 
 
 Concatenate rows (`r`), columns (`c`) or pages (`p`).
 
-These methods have their own broadcasting rules. Specifically, the original array and any arguments that have length 1 on dimension `dim` are 'stretched' to match arguments (or the original array) that do not have length 1 &mdash; these must all have the same length. In contrast to other methods, even non-singletons can be stretched. For example, in `[4,5,6].c([7,8].tp())`, the 'row vector' `[7,8].tp()` is stretched to have 3 rows.
+These methods have their own broadcasting rules. Specifically, the original array and any arguments that have length 1 on the given dimension are repeated to match arguments (or the original array) that do not have length 1 &mdash; these must all have the same length. In contrast to other methods, even non-singletons can be stretched. For example, in `[4,5,6].c([7,8].tp())`, the 'row vector' `[7,8].tp()` is stretched to have 3 rows.
 
-Any argument that is not an array is treated as a 1-entry array.
+The original array and all arguments must have the same shape except on the given dimension.
 
-The orignal array and all arguments must have the same length on dimensions other than `dim`.
+Any argument that is not an array behaves like a 1-entry array.
 
 Returns a new cube.
 
