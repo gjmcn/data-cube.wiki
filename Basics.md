@@ -1,0 +1,106 @@
+---
+
+<a name="method_n" href="#method_n">#</a> **n:** `Array.n(dim = 0)` **--- to do ---**
+
+Length of dimension `dim`.
+
+Returns a non-negative integer.
+
+(Note: use the `length` property as normal to get the total number of entries.)
+
+---
+
+<a name="method_tp" href="#method_tp">#</a> **tp:** `Array.tp(r = 1, c = 0, p = 2)` **--- to do ---**
+
+Transpose.
+
+The arguments should be a permutation of 0, 1 and 2 that specifies how the dimensions should be rearranged. The default arguments correspond to swapping the rows and columns.
+
+Returns a new cube.
+
+---
+
+<a name="method_squeeze" href="#method_squeeze">#</a> **squeeze:** `Array.squeeze()` **--- to do ---**
+
+Move dimensions of length greater than 1 'to the front'.
+
+Returns a new cube.
+
+---
+
+<a name="method_flip" href="#method_flip">#</a> **flip:** `Array.flip(dim = 0)` **--- to do ---**
+
+Reverse the order of dimension `dim`.
+
+Returns a new cube.
+
+---
+
+<a name="method_shuffle" href="#method_shuffle">#</a> **shuffle:** `Array.shuffle(dim = 0)` **--- to do ---**
+
+Shuffle dimension `dim`.
+
+Returns a new cube.
+
+---
+
+<a name="method_sample" href="#method_sample">#</a> **sample:** `Array.sample(dim = 0, ns = 1)` **--- to do ---**
+
+Sample `ns` rows, columns or pages with replacement.
+
+Returns a new cube.
+
+---
+
+<a name="method_roll" href="#method_roll">#</a> **roll:** `Array.roll(dim = 0, shift = 1)` **--- to do ---**
+
+Circular shift dimension `dim` by `shift`. Use a negative `shift` to shift backwards.
+
+Returns a new cube.
+
+---
+
+<a name="method_times" href="#method_times">#</a> **times:** `Array.times(dim = 0, mult = 2)` **--- to do ---**
+
+Repeat along dimension `dim` `mult` times.
+
+Returns a new cube.
+
+---
+
+<a name="method_to" href="#method_to">#</a> **to:** `Array.to(target)` **--- to do ---**
+
+Repeat dimensions of the original array that have length 1 to match the shape of `target`. Dimensions of the original array that do not have length 1 must have the same length as the corresponding dimensions of `target`. 
+
+Returns a new cube.
+
+---
+
+<a name="method_has_key" href="#method_has_key">#</a> **hasKey:** `Array.hasKey(dim = 0, k)` **--- to do ---**
+
+If `k` is omitted, returns `true` if the original array has keys on dimension `dim`, otherwise returns `false`.
+
+If `k` is passed, `hasKey` returns `true` if the original array has the key `k` on dimension `dim`, otherwise `hasKey` returns `false` &mdash; including when the dimension `dim` does not have keys.
+
+`k` can be a (possible) key or a 1-entry array. The key is converted to a string.
+
+(Note: `hasKey` cannot be used to test multiple keys; use e.g. `['a','b'].in(x.key())` for this.)
+
+---
+
+<a name="method_concatenate" href="#method_concatenate">#</a> **--- to do ---**<br>
+**r:** `Array.r(arg_0, arg_1, arg_2, ...)`<br>
+**c:** `Array.c(arg_0, arg_1, arg_2, ...)`<br>
+**p:** `Array.p(arg_0, arg_1, arg_2, ...)`
+
+Concatenate rows (`r`), columns (`c`) or pages (`p`).
+
+These methods have their own broadcasting rules. Specifically, the original array and any arguments that have length 1 on dimension `dim` are 'stretched' to match arguments (or the original array) that do not have length 1 &mdash; these must all have the same length. In contrast to other methods, even non-singletons can be stretched. For example, in `[4,5,6].c([7,8].tp())`, the 'row vector' `[7,8].tp()` is stretched to have 3 rows.
+
+Any argument that is not an array is treated as a 1-entry array.
+
+The orignal array and all arguments must have the same length on dimensions other than `dim`.
+
+Returns a new cube.
+
+---
