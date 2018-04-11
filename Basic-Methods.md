@@ -104,3 +104,31 @@ Any argument that is not an array behaves like a 1-entry array.
 Returns a new cube.
 
 ---
+
+<a name="method_order" href="#method_order">#</a> **order:** `Array.order(how = 'asc', ret = 'value')` **--- to do ---**
+
+Sort entries.
+
+The original array is treated as a vector; keys and labels are ignored.
+
+`how` can be `'asc'` (ascending) or `'desc'` (descending). All entries of the original array must be of the same type:
+
+* string: sorting is based on Unicode character values
+
+* number: `order` throws an error if any entries are `NaN`
+
+* date: `order` throws an error if any entries are invalid dates
+
+* boolean: `true` is greater than `false`
+
+Alternatively, `how` can be a 'comparison function': `order` will behave like the native array method `sort` except that `order` returns a new vector rather than sorting in place. When a comparison function is used, there are no type restrictions.
+
+`ret` specifies what the returned vector should contain:
+
+* `'value'`: sorted entry values
+
+* `'index'`: original indices of entries
+
+* `'rank'`: ranks of entries
+
+Returns a new cube (a vector).
