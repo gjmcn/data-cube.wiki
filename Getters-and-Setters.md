@@ -4,6 +4,8 @@ Setters return the modified cube; this allows setters to be chained.
 
 A setter takes the same arguments as the corresponding getter, plus one additional argument: the new value for the thing being set. A setter always uses the last argument passed as the new value; this allows getter arguments to be omitted. The default value for each omitted argument is used correctly, even when the new value is passed in an omitted argument's slot.
 
+Note: the following [[query|Query]] methods are also getters/setters: [[where|Query#method_where]], [[$where|Query#method_set_where]], [[unless|Query#method_unless]], [[$unless|Query#method_set_unless]].
+
 ---
 
 ### Individual Entries
