@@ -21,7 +21,6 @@ Name | Description
 `mean` | mean
 `geoMean` | geometric mean
 `range` | range
-`wrap` | wrap in a cube, e.g. the entries of `x.wrap(1)` are 'row vectors'
 `same` | type (uses `typeof`); `false` if not all same type; `undefined` if dimension has zero length
 
 These methods take the dimension to reduce as an argument (default `0`) and return a new cube.
@@ -90,6 +89,16 @@ These methods return a new cube.
 
 ---
 
+<a name="method_wrap" href="#method_wrap">#</a> **wrap:** `Array.wrap(dim = 0, f)` **--- to do ---**
+
+If `f` is omitted, each entry of the returned cube is a subcube where all dimensions except `dim` (possibly) have length 1. For example, the entries of `x.wrap(1)` are 'row vectors'
+
+If passed, `f` should be a function. The function is applied to each subcube (see behavior when `f` omitted) and the returned values are used as the entries of the returned cube.
+
+Returns a new cube.
+
+---
+
 ### Pseudo-Reduce
 
 These methods do not typically reduce the length of the relevant dimension to 1.
@@ -108,7 +117,7 @@ Returns a new cube.
 
 <a name="method_summary" href="#method_summary">#</a> **summary:** `Array.summary(dim = 0)` **--- to do ---**
 
-Summarize entries: type and (if all entries are finite numbers) summary statistics. [`same`](#method_reduce_one) is used to get type.
+Summarize entries: type and (if all entries are finite numbers) summary statistics. [same](#method_reduce_one) is used to get type.
 
 ---
 
