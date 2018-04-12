@@ -30,7 +30,7 @@ Returns the modified cube.
 
 <a name="method_pat" href="#method_pat">#</a> **pat:** `Array.pat(r = 0, c = 0, p = 0)` **--- to do ---**
 
-'permissive at'. As `at`, but returns `undefined` if any of the given indices/keys are unused (i.e. does not throw an error).
+'permissive-at'. As `at`, but returns `undefined` if any of the given indices/keys are unused (i.e. does not throw an error).
 
 `pat` is faster than `at`.
 
@@ -90,7 +90,7 @@ Returns the modified cube.
 
 <a name="method_mat" href="#method_mat">#</a> **mat:** `Array.mat(r = 0, c = 0, p = 0)` **--- to do ---**
 
-'multiple at'. Returns a vector containing the entries of the original array at the given row (`r`), column (`c`) and page (`p`) indices/keys.
+'multi-at'. Returns a vector containing the entries of the original array at the given row (`r`), column (`c`) and page (`p`) indices/keys.
 
 The returned vector has no keys or labels.
 
