@@ -1,0 +1,159 @@
+Query methods can only be used when the original array has at least one column and exactly one page.
+
+The first argument of query methods specifies one or more *focal columns* of the original array. Indices (positive or negative) or keys can be used to specify focal columns.
+
+---
+
+### Sort-Based
+
+---
+
+<a name="method_by" href="#method_by">#</a> **by:** `Array.by(focal = 0, how = 'asc')` **--- to do ---**
+
+Sort rows based on the focal columns in `focal`.
+
+`focal` can be a single column index/key or an array.
+
+`how` can be `'asc'` (ascending) or `'desc'` (descending) or a comparison function (see [[`order`|Basic-Methods#order]]). Each focal column is subject to the type constraints enforced by `order`. The constraints only apply within focal columns that do not use a comparison function and different focal columns can be of different types.
+
+`how` is broadcast to the length of `focal`. I.e. `how` can be a scalar, 1-entry array or have the same number of entries as `focal`.
+
+Returns a new cube.
+
+---
+
+<a name="method_bin" href="#method_bin">#</a> **bin:** `Array.bin(focal = null, limits, format, ret = 'tally')` **--- to do ---**
+
+Rows in each bin.
+
+`focal` specifies the columns to be binned. `focal` can be a single column index/key or an array. If `focal` is `null`, all columns are included.
+
+`limits` is an array with increasing entries that define the bins. The first bin includes its lower and upper limits; the other bins include their upper limit, but not their lower limit.
+
+The entries of the focal columns and those of `limits` are treated as numbers and must not convert to `NaN`. Note that `bin` *can* be used with dates since it is natural to convert dates to numbers for binning.
+
+The keys of the returned cube indicate the bin limits associated with each row. Pass a function `format` to use custom keys. `format` is passed a lower bin limit, an upper bin limit and a bin index; the returned value is used as the corresponding key. The original limits are passed to `format`, i.e. before they are converted to numbers.
+
+`ret` specifies what each entry of the returned cube represents:
+
+* `'tally'`: counts
+
+* `'row'`: subtable containing the rows in the corresponding bin &mdash; can only be used with a single focal column
+
+---
+
+### String Equality-Based
+
+These methods are based on string equality: entries are converted to strings and compared using `===`.
+
+---
+
+<a name="method_where" href="#method_where">#</a> **where:** `Array.where(focal = 0, allow)` **--- to do ---**
+
+Filter rows on the focal column `focal`.
+
+`where` loops over the row indices of the original array and hence, the order of selected rows is preserved.
+
+If `allow` is a function, it is evaluated once for each entry in the focal column. The function is passed the entry, the row index and the original array; the corresponding row is selected if the returned value is truthy.
+
+If `allow` is not a function, rows of the original array with focal column entries string-equal to `allow` are selected. If `allow` is an array, rows of the original array with focal column entries string-equal to any entry of `allow` are selected.
+
+Returns a new cube.
+
+---
+
+<a name="method_set_where" href="#method_set_where">#</a> **$where:** `Array.$where(focal = 0, allow, val)` **--- to do ---**
+
+Set entries of the selected rows (see `where`) in column `focal`.
+
+If `val` is a function, it is evaluated once for each selected row. The function is passed the focal column entry, the row index and the original array. The result is the new value of the entry.
+
+If `val` is not a function, it is used as the new value(s). `val` is broadcast to the length of `allow`: the same 'new value' is used for all selected entries if `val` is a 1-entry array or a non-array; if `val` has the same number of entries as `allow`, a different new value is associated with each entry of `allow`.
+
+Returns the modified cube.
+
+---
+
+<a name="method_unless" href="#method_unless">#</a> **unless:** `Array.unless(focal = 0, allow)` **--- to do ---**
+
+Filter rows.
+
+Same as `where` except that:
+
+* If `allow` is a function, rows are selected if the returned value is falsy.
+
+* If `allow` is not a function, rows are selected if their focal column entries are not string-equal to `allow` (or any entries of `allow` if it is an array).
+
+Returns a new cube.
+
+---
+
+<a name="method_set_unless" href="#method_set_unless">#</a> **$unless:** `Array.$unless(focal = 0, allow, val)` **--- to do ---**
+
+Set entries of the selected rows (see `unless`) in column `focal`.
+
+`val` behaves as in `$where`, except that with `$unless`, `val` must be a single new value or a 1-entry array.
+
+Returns the modified cube.
+
+---
+
+<a name="method_count" href="#method_count">#</a> **count:** `Array.count(focal = null)` **--- to do ---**
+
+Count occurrences of each unique value in the focal columns `focal`.
+
+`focal` can be a single column index/key or an array. If `focal` is `null`, all columns are included.
+
+The rows of the returned cube are not guaranteed to be in any particular order; sort them explicitly if required.
+
+---
+
+<a name="method_group" href="#method_group">#</a> **group:** `Array.group(focal = 0, ret = 'tally')` **--- to do ---**
+
+Group rows on the focal columns in `focal`.
+
+`focal` can be a single column index/key or an array with up to 3 entries.
+
+A 'group' is a subset of rows of the original array the have string-equal entries in all focal columns. The subcube associated with a group does not include the focal columns.
+
+`ret` dictates what each entry of the returned cube represents:
+
+* `'tally'`: number of rows in the group
+
+* `'group'`: the group (subcube)
+
+* a function: is passed the group and the corresponding values of the focal columns (as strings); the result is used as the entry
+
+Within groups, the original row order is preserved. However, the rows of the returned cube are not guaranteed to be in any particular order; sort them explicitly if required. The same holds for the columns and pages when multiple focal columns are used.
+
+(Note: `group` throws an error if a focal column has an empty string as its key &mdash; `group` uses the focal column keys as dimension labels for the returned cube, but labels cannot be empty strings.)
+
+---
+
+<a name="method_merge" href="#method_merge">#</a> **merge:** `Array.merge(focal, b, focal_b, ops = {join: 'inner', leftPrefix: '', rightPrefix: ''})` **--- to do ---**
+
+Join the original array and `b` on columns `focal` and `focal_b` respectively.
+
+Pass `undefined` as `focal` or `focal_b` to use the row keys of the respective cubes as the focal column. The row indices are used if the cube has no row keys.
+
+The 'options' object `ops` can have the following properties:
+
+* `join`: type of join; valid values are `'inner'`, `'left'`, `'right'`, `'outer'` or `'cross'` (for `'cross'`, `focal` and `focal_b` are neither used nor checked)
+
+* `leftPrefix`: column keys of the original array are given this prefix in the returned cube
+
+* `rightPrefix`: column keys of `b` are given this prefix in the returned cube
+
+Notes:
+
+* Typically, one of the focal columns will have unique entries (no two entries will be string-equal to each other), but this is not a requirement.
+
+* If the join type is `'cross'`, row order of the original array and `b` are preserved in the returned cube'. This is not guaranteed for other types of join so sort the rows explicitly if required.
+
+* The prefix options can be used to avoid a duplicate key error when the original array and `b` have an identical column key.
+
+* If the join type is 'inner' or 'left' and `focal_b` is `undefined`, the returned cube inherits the row keys and label of the original array.
+
+Returns a new cube.
+
+---
