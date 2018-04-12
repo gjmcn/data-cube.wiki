@@ -22,9 +22,9 @@ Returns a new cube.
 
 ---
 
-<a name="method_bin" href="#method_bin">#</a> **bin:** `Array.bin(focal = null, limits, format)` **--- to do ---**
+<a name="method_bin" href="#method_bin">#</a> **bin:** `Array.bin(focal = null, limits, ret = 'tally', format)` **--- to do ---**
 
-Count rows in each bin.
+Bin rows.
 
 `focal` specifies the columns to be binned. `focal` can be a single column index/key or an array. If `focal` is `null`, all columns are included.
 
@@ -32,7 +32,13 @@ Count rows in each bin.
 
 The entries of the focal columns and those of `limits` are treated as numbers and must not convert to `NaN`. Note that `bin` *can* be used with dates since it is natural to convert dates to numbers for binning.
 
-The row keys of the returned cube indicate the bin limits associated with each row. Pass a function `format` to use custom keys. `format` is passed the lower bin limit, the upper bin limit and the bin index; the returned value is used as the corresponding key. The original limits are passed to `format`, i.e. before they are converted to numbers.
+`ret` specifies what to return:
+
+* `'tally'`: number of rows in each bin for each focal column
+
+* `'index'`: bin index of each row for each focal column
+
+When `ret` is `'tally'`, the row keys of the returned cube indicate the bin limits associated with each row. Pass a function as `format` to use custom keys. `format` is passed the lower bin limit, the upper bin limit and the bin index; the returned value is used as the corresponding key. The original limits are passed to `format`, i.e. before they are converted to numbers.
 
 ---
 
@@ -102,7 +108,7 @@ The rows of the returned cube are not guaranteed to be in any particular order; 
 
 ---
 
-<a name="method_group" href="#method_group">#</a> **group:** `Array.group(focal = 0, ret = 'tally')` **--- to do ---**
+<a name="method_group" href="#method_group">#</a> **group:** `Array.group(focal = 0, ret = 'group')` **--- to do ---**
 
 Group rows on the focal columns in `focal`.
 
@@ -112,15 +118,31 @@ A 'group' is a subset of rows of the original array the have string-equal entrie
 
 `ret` dictates what each entry of the returned cube represents:
 
-* `'tally'`: number of rows in the group
-
 * `'group'`: the group (subcube)
+
+* `'tally'`: number of rows in the group
 
 * a function: is passed the group and the corresponding values of the focal columns (as strings); the result is used as the entry
 
 Within groups, the original row order is preserved. However, the rows of the returned cube are not guaranteed to be in any particular order; sort them explicitly if required. The same holds for the columns and pages when multiple focal columns are used.
 
 (Note: `group` throws an error if a focal column has an empty string as its key &mdash; `group` uses the focal column keys as dimension labels for the returned cube, but labels cannot be empty strings.)
+
+---
+
+<a name="method_partition" href="#method_partition">#</a> **partition:** `Array.partition(category, ret = 'group')` **--- to do ---**
+
+Partition rows into groups.
+
+As `group`, but uses `category` to group the rows of the original array (rather than some columns of the array itself).
+
+`category` must have 1, 2 or 3 columns and the same number of rows as the original array. The rows of `category` correspond to the rows of the original array.
+
+Notes:
+
+* As with `group`, `ret` can be  `'group'` or a function. `ret` cannot be `'tally'` since e.g. `x.partition(category, 'tally')` would have no dependence on `x` &mdash; use e.g. `category.group([0,1,2], 'tally')` for this.
+
+* Use `partition` and `bin` to partition rows based on bin limits, e.g. `x.partition(x.bin(focal, limits, 'index'))`. 
 
 ---
 
