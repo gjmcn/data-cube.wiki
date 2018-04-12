@@ -1,6 +1,6 @@
-Query methods can only be used when the original array has at least one column and exactly one page.
+To use these methods, the original array must have at least one column and exactly one page.
 
-The first argument of query methods specifies one or more *focal columns* of the original array. Indices (positive or negative) or keys can be used to specify focal columns.
+The first argument of each query method specifies one or more *focal columns* of the original array. Indices (positive or negative) or keys can be used to specify focal columns.
 
 ---
 
@@ -14,31 +14,25 @@ Sort rows based on the focal columns in `focal`.
 
 `focal` can be a single column index/key or an array.
 
-`how` can be `'asc'` (ascending) or `'desc'` (descending) or a comparison function (see [[`order`|Basic-Methods#order]]). Each focal column is subject to the type constraints enforced by `order`. The constraints only apply within focal columns that do not use a comparison function and different focal columns can be of different types.
+`how` can be `'asc'` (ascending) or `'desc'` (descending) or a comparison function (see [[order|Basic#method_order]]). Each focal column is subject to the type constraints enforced by `order`. The constraints only apply within focal columns that do not use a comparison function and different focal columns can be of different types.
 
-`how` is broadcast to the length of `focal`. I.e. `how` can be a scalar, 1-entry array or have the same number of entries as `focal`.
+`how` is broadcast to the length of `focal`.
 
 Returns a new cube.
 
 ---
 
-<a name="method_bin" href="#method_bin">#</a> **bin:** `Array.bin(focal = null, limits, format, ret = 'tally')` **--- to do ---**
+<a name="method_bin" href="#method_bin">#</a> **bin:** `Array.bin(focal = null, limits, format)` **--- to do ---**
 
-Rows in each bin.
+Count rows in each bin.
 
 `focal` specifies the columns to be binned. `focal` can be a single column index/key or an array. If `focal` is `null`, all columns are included.
 
-`limits` is an array with increasing entries that define the bins. The first bin includes its lower and upper limits; the other bins include their upper limit, but not their lower limit.
+`limits` is an array of bin limits. The first bin includes its lower and upper limits; the other bins include their upper limit, but not their lower limit.
 
 The entries of the focal columns and those of `limits` are treated as numbers and must not convert to `NaN`. Note that `bin` *can* be used with dates since it is natural to convert dates to numbers for binning.
 
-The keys of the returned cube indicate the bin limits associated with each row. Pass a function `format` to use custom keys. `format` is passed a lower bin limit, an upper bin limit and a bin index; the returned value is used as the corresponding key. The original limits are passed to `format`, i.e. before they are converted to numbers.
-
-`ret` specifies what each entry of the returned cube represents:
-
-* `'tally'`: counts
-
-* `'row'`: subtable containing the rows in the corresponding bin &mdash; can only be used with a single focal column
+The row keys of the returned cube indicate the bin limits associated with each row. Pass a function `format` to use custom keys. `format` is passed the lower bin limit, the upper bin limit and the bin index; the returned value is used as the corresponding key. The original limits are passed to `format`, i.e. before they are converted to numbers.
 
 ---
 
