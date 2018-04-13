@@ -105,6 +105,26 @@ Returns a new cube.
 
 ---
 
+<a name="method_which" href="#method_which">#</a> **which:** `Array.prototype.which(f)` **--- to do ---**
+
+Vector indices of entries that satisfy a given condition.
+
+If `f` is omitted, `which` returns the vector indices of the truthy entries.
+
+If `f` is a function, it is called once for each entry of the original array. `f` is passed the entry, the vector index of the entry and the original array. If the returned value is truthy, the vector index is included in the returned cube.
+
+Notes:
+
+* Entries are visited in vector index order.
+
+* If `f` changes the values of still-to-be-visited entries, `which` will see the new values.
+
+* It is sometimes more convenient (and can be faster) to do the 'test' before calling `which` rather than using `f` for the test. For example, `x.gt(5).which()` rather than `x.which(a => a > 5)`. 
+
+Returns a new cube (a vector).
+
+---
+
 <a name="method_order" href="#method_order">#</a> **order:** `Array.prototype.order(how = 'asc', ret = 'value')` **--- to do ---**
 
 Sort entries.
