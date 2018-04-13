@@ -154,7 +154,7 @@ Pass `undefined` as `focal` or `focal_b` to use the row keys of the respective c
 
 The 'options' object `ops` can have the following properties:
 
-* `join`: type of join; valid values are `'inner'`, `'left'`, `'right'`, `'outer'` or `'cross'` (for `'cross'`, `focal` and `focal_b` are neither used nor checked)
+* `join`: type of join; valid values are `'inner'`, `'left'`, `'right'`, `'outer'` and `'cross'` (for `'cross'`, `focal` and `focal_b` are neither used nor checked)
 
 * `leftPrefix`: column keys of the original array are given this prefix in the returned cube
 
@@ -164,11 +164,11 @@ Notes:
 
 * Typically, one of the focal columns will have unique entries (no two entries will be string-equal to each other), but this is not a requirement.
 
-* If the join type is `'cross'`, row order of the original array and `b` are preserved in the returned cube'. This is not guaranteed for other types of join so sort the rows explicitly if required.
+* If the join type is `'cross'`, the row order of the original array and of `b` are preserved in the returned cube. This is not guaranteed for other types of join so sort the rows explicitly if required.
 
 * The prefix options can be used to avoid a duplicate key error when the original array and `b` have an identical column key.
 
-* If the join type is 'inner' or 'left' and `focal_b` is `undefined`, the returned cube inherits the row keys and label of the original array.
+* If the join type is `'inner'` or `'left'` and `focal_b` is `undefined` (i.e. the row keys are used as the focal column), the returned cube inherits the row keys and label of the original array.
 
 Returns a new cube.
 
