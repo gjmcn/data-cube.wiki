@@ -64,13 +64,13 @@ Returns a vector with entries set to `val` and the entries of the original array
 
 ---
 
-<a name="method_from_obj" href="#method_from_obj">#</a> **fromObj:** `Array.fromObj(obj)` **--- to do ---**
+<a name="method_from_object" href="#method_from_object">#</a> **fromObject:** `Array.fromObject(obj)` **--- to do ---**
 
 Returns a vector with row keys. The property names of the object `obj` are the row keys, the property values are the entries.
 
 Uses `Object.getOwnPropertyNames(obj)` to get property names.
 
-`fromObj` is called as a method of `Array`, e.g. `Array.fromObj({a:5, b:6})`.
+`fromObject` is called as a method of `Array`, e.g. `Array.fromObject({a:5, b:6})`.
 
 ---
 
