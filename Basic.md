@@ -167,3 +167,18 @@ Returns a new cube.
 
 ---
 
+<a name="method_each" href="#method_each">#</a> **each:** `Array.prototype.each(dim = 0, f)` **--- to do ---**
+
+Apply the function `f` to each row, column or page.
+
+`each`  loops over dimension `dim` applying  [[row|Getters-and-Setters#method_row]], [[col|Getters-and-Setters#method_row]] or [[page|Getters-and-Setters#method_row]] at each step and passing the returned subcube to `f`. `f` is also passed the row/column/page index and the original array.
+
+Notes:
+
+* The number of loop steps is fixed; changing the shape of the original array from inside `f` will not effect the number of loop steps.
+
+* If `f` changes the still-to-be-visited entries of the original array or the keys or labels, subsequent applications of `f` will see the changes.
+
+Returns the original array.
+
+---
