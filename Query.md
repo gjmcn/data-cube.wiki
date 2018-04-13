@@ -50,15 +50,13 @@ These methods are based on string equality: entries are converted to strings and
 
 <a name="method_where" href="#method_where">#</a> **where:** `Array.where(focal = 0, allow)` **--- to do ---**
 
-Filter rows on the focal column `focal`.
-
-`where` loops over the row indices of the original array and hence, the order of selected rows is preserved.
+Filter rows using the focal column `focal`.
 
 If `allow` is a function, it is evaluated once for each entry in the focal column. The function is passed the entry, the row index and the original array; the corresponding row is selected if the returned value is truthy.
 
 If `allow` is not a function, rows of the original array with focal column entries string-equal to `allow` are selected. If `allow` is an array, rows of the original array with focal column entries string-equal to any entry of `allow` are selected.
 
-Returns a new cube.
+Returns a new cube. The order of selected rows is preserved.
 
 ---
 
