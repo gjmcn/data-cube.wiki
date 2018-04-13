@@ -10,3 +10,4 @@
 &nbsp;&nbsp;[[Reduce and Cumulative|Reduce and Cumulative]]<br>
 &nbsp;&nbsp;[[Sets|Sets]]<br>
 &nbsp;&nbsp;[[Query|Query]]<br>
+&nbsp;&nbsp;[[Other|Other]]<br>
