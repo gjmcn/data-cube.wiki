@@ -28,7 +28,7 @@ Each entry of the returned cube is a sample from a normal distribution with mean
 
 ---
 
-<a name="method_step" href="#method_step">#</a> **step:** `Array.prototype.step(start, finish, jump = 1, unit = 'day', utc = false)` **--- to do ---**
+<a name="method_step" href="#method_step">#</a> **step:** `Array.step(start, finish, jump = 1, unit = 'day', utc = false)` **--- to do ---**
 
 Returns a vector with entries ranging from `start` to `finish` in steps of `jump`.
 
@@ -50,7 +50,7 @@ Returns a vector with entries set to `val` and the entries of the original array
 
 ---
 
-<a name="method_from_obj" href="#method_from_obj">#</a> **fromObj:** `Array.prototype.fromObj(obj)` **--- to do ---**
+<a name="method_from_obj" href="#method_from_obj">#</a> **fromObj:** `Array.fromObj(obj)` **--- to do ---**
 
 Returns a vector with row keys. The property names of the object `obj` are the row keys, the property values are the entries.
 
