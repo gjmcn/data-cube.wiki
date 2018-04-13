@@ -24,6 +24,8 @@ Name | Description
 
 These methods take the dimension to reduce as an argument (default `0`) and return a new cube.
 
+Note: Do not use `sum` with strings &mdash; the resulting strings will have an unexpected `'0'` at the beginning. Use [[fuse|Reduce-and-Cumulative#method_fuse]] or the native array method [join](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join) with strings.
+
 ---
 
 <a name="method_var" href="#method_var">#</a> **var:** `Array.prototype.var(dim = 0, n)` **--- to do ---**
