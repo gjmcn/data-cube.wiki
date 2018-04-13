@@ -95,6 +95,12 @@ If `f` is omitted, each entry of the returned cube is a subcube where all dimens
 
 If passed, `f` should be a function. The function is applied to each subcube (see behavior when `f` omitted) and the returned values are used as the entries of the returned cube.
 
+Notes:
+
+* If `f` changes still-to-be-visited entries of the original array, subsequent applications of `f` will use the new values.
+
+* If `f` changes the shape, keys or labels of the original array, subsequent applications of `f` will not see the changes.
+
 Returns a new cube.
 
 ---
