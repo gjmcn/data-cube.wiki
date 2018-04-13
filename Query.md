@@ -46,6 +46,8 @@ When `ret` is `'tally'`, the row keys of the returned cube indicate the bin limi
 
 These methods are based on string equality: entries are converted to strings and compared using `===`.
 
+Note: string equality is not used by `where`, `$where`, `unless` or `$unless` when the `allow` argument is a function.
+
 ---
 
 <a name="method_where" href="#method_where">#</a> **where:** `Array.where(focal = 0, allow)` **--- to do ---**
@@ -62,11 +64,11 @@ Returns a new cube. The order of selected rows is preserved.
 
 <a name="method_set_where" href="#method_set_where">#</a> **$where:** `Array.$where(focal = 0, allow, val)` **--- to do ---**
 
-Set entries of the selected rows (see `where`) in column `focal`.
+Set entries of the focal column `focal` for selected rows (see `where`).
 
-If `val` is a function, it is evaluated once for each selected row. The function is passed the focal column entry, the row index and the original array. The result is the new value of the entry.
+If `val` is a function, it is evaluated once for each selected row. The function is passed the focal column entry, the row index and the original array. The returned value is used as the new value of the focal column entry.
 
-If `val` is not a function, it is used as the new value(s). `val` is broadcast to the length of `allow`: the same 'new value' is used for all selected entries if `val` is a 1-entry array or a non-array; if `val` has the same number of entries as `allow`, a different new value is associated with each entry of `allow`.
+If `val` is not a function, it is used as the new value(s). `val` is broadcast to the length of `allow`: if `val` is a 1-entry array or a non-array, the same 'new value' is used for the focal column entries of all selected rows; if `val` has the same number of entries as `allow`, a different new value is associated with each entry of `allow`.
 
 Returns the modified cube.
 
@@ -88,9 +90,9 @@ Returns a new cube.
 
 <a name="method_set_unless" href="#method_set_unless">#</a> **$unless:** `Array.$unless(focal = 0, allow, val)` **--- to do ---**
 
-Set entries of the selected rows (see `unless`) in column `focal`.
+Set entries of the focal column `focal` for selected rows (see `unless`).
 
-`val` behaves as in `$where`, except that with `$unless`, `val` must be a single new value or a 1-entry array.
+`val` behaves as in `$where`, except that with `$unless`, `val` cannot be an array with multiple entries.
 
 Returns the modified cube.
 
@@ -114,15 +116,15 @@ Group rows on the focal columns in `focal`.
 
 A 'group' is a subset of rows of the original array the have string-equal entries in all focal columns. The subcube associated with a group does not include the focal columns.
 
-`ret` dictates what each entry of the returned cube represents:
+`ret` specifies what each entry of the returned cube contains:
 
 * `'group'`: the group (subcube)
 
-* `'tally'`: number of rows in the group
+* `'tally'`: the number of rows in the group
 
-* a function: is passed the group and the corresponding values of the focal columns (as strings); the result is used as the entry
+* if `ret` is a function, it is passed the group and the corresponding values of the focal columns (as strings); the returned value is used as the entry
 
-Within groups, the original row order is preserved. However, the rows of the returned cube are not guaranteed to be in any particular order; sort them explicitly if required. The same holds for the columns and pages when multiple focal columns are used.
+Within groups, the original row order is preserved. However, the rows, columns and pages of the returned cube are not guaranteed to be in any particular order; sort them explicitly if required.
 
 (Note: `group` throws an error if a focal column has an empty string as its key &mdash; `group` uses the focal column keys as dimension labels for the returned cube, but labels cannot be empty strings.)
 
@@ -148,7 +150,7 @@ Notes:
 
 Join the original array and `b` on columns `focal` and `focal_b` respectively.
 
-Pass `undefined` as `focal` or `focal_b` to use the row keys of the respective cubes as the focal column. The row indices are used if the cube has no row keys.
+Pass `undefined` as `focal` or `focal_b` to use the row keys of the respective cube as the focal column. The row indices are used if the cube has no row keys.
 
 The 'options' object `ops` can have the following properties:
 
