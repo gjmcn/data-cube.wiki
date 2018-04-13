@@ -93,6 +93,18 @@ Example:
 
 ---
 
+<a name="method_sew" href="#method_sew">#</a> **sew:** `Array.prototype.sew(arg0, arg1, arg2, ...)` **--- to do ---**
+
+`sew` is a convenience method: `x.sew(arg0,arg1,arg2)` is equivalent to  `x.add(arg0).add(arg1).add(arg2)`.
+
+Example:
+
+```js
+['a','b'].sew('c',['d','e'],'f'); //-> ['acdf','bcef'] 
+```
+
+---
+
 <a name="method_method" href="#method_method">#</a> **method:** `Array.prototype.method(name, arg1, arg2, arg3, ...)` **--- to do ---**
 
 Call the method `name` of each entry of an array. `arg1`, `arg2`, `arg3`, ... are passed to the named method.
