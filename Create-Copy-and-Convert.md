@@ -28,6 +28,20 @@ Each entry of the returned cube is a sample from a normal distribution with mean
 
 ---
 
+<a name="method_categ" href="#method_categ">#</a> **categ:** `Array.prototype.categ(prob, ret = 'index')` **--- to do ---**
+
+Returns a new cube with shape specified by the original array.
+
+Each entry of the returned cube is a sample from the categorical distribution `prob`. The entries of `prob` must be non-negative and finite, but need not sum to 1 since `categ` will normalize them.
+
+`ret` specifies what each entry of the returned cube should contain:
+
+* `index`: vector index of the corresponding entry of `prob`
+
+* `key`: row key of the corresponding entry of `prob` &mdash; `prob` must be a dictionary when this option is used
+
+---
+
 <a name="method_step" href="#method_step">#</a> **step:** `Array.step(start, finish, jump = 1, unit = 'day', utc = false)` **--- to do ---**
 
 Returns a vector with entries ranging from `start` to `finish` in steps of `jump`.
