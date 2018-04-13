@@ -8,7 +8,7 @@ The first argument of each query method specifies one or more *focal columns* of
 
 ---
 
-<a name="method_by" href="#method_by">#</a> **by:** `Array.by(focal = 0, how = 'asc')` **--- to do ---**
+<a name="method_by" href="#method_by">#</a> **by:** `Array.prototype.by(focal = 0, how = 'asc')` **--- to do ---**
 
 Sort rows based on the focal columns in `focal`.
 
@@ -22,7 +22,7 @@ Returns a new cube.
 
 ---
 
-<a name="method_bin" href="#method_bin">#</a> **bin:** `Array.bin(focal = null, limits, ret = 'tally', format)` **--- to do ---**
+<a name="method_bin" href="#method_bin">#</a> **bin:** `Array.prototype.bin(focal = null, limits, ret = 'tally', format)` **--- to do ---**
 
 Bin rows.
 
@@ -50,7 +50,7 @@ Note: string equality is not used by `where`, `$where`, `unless` or `$unless` wh
 
 ---
 
-<a name="method_where" href="#method_where">#</a> **where:** `Array.where(focal = 0, allow)` **--- to do ---**
+<a name="method_where" href="#method_where">#</a> **where:** `Array.prototype.where(focal = 0, allow)` **--- to do ---**
 
 Filter rows using the focal column `focal`.
 
@@ -62,7 +62,7 @@ Returns a new cube. The order of selected rows is preserved.
 
 ---
 
-<a name="method_set_where" href="#method_set_where">#</a> **$where:** `Array.$where(focal = 0, allow, val)` **--- to do ---**
+<a name="method_set_where" href="#method_set_where">#</a> **$where:** `Array.prototype.$where(focal = 0, allow, val)` **--- to do ---**
 
 Set entries of the focal column `focal` for selected rows (see `where`).
 
@@ -74,7 +74,7 @@ Returns the modified cube.
 
 ---
 
-<a name="method_unless" href="#method_unless">#</a> **unless:** `Array.unless(focal = 0, allow)` **--- to do ---**
+<a name="method_unless" href="#method_unless">#</a> **unless:** `Array.prototype.unless(focal = 0, allow)` **--- to do ---**
 
 Filter rows.
 
@@ -88,7 +88,7 @@ Returns a new cube.
 
 ---
 
-<a name="method_set_unless" href="#method_set_unless">#</a> **$unless:** `Array.$unless(focal = 0, allow, val)` **--- to do ---**
+<a name="method_set_unless" href="#method_set_unless">#</a> **$unless:** `Array.prototype.$unless(focal = 0, allow, val)` **--- to do ---**
 
 Set entries of the focal column `focal` for selected rows (see `unless`).
 
@@ -98,7 +98,7 @@ Returns the modified cube.
 
 ---
 
-<a name="method_count" href="#method_count">#</a> **count:** `Array.count(focal = null)` **--- to do ---**
+<a name="method_count" href="#method_count">#</a> **count:** `Array.prototype.count(focal = null)` **--- to do ---**
 
 Count occurrences of each unique value in the focal columns `focal`.
 
@@ -108,7 +108,7 @@ The rows of the returned cube are not guaranteed to be in any particular order; 
 
 ---
 
-<a name="method_group" href="#method_group">#</a> **group:** `Array.group(focal = 0, ret = 'group')` **--- to do ---**
+<a name="method_group" href="#method_group">#</a> **group:** `Array.prototype.group(focal = 0, ret = 'group')` **--- to do ---**
 
 Group rows on the focal columns in `focal`.
 
@@ -130,7 +130,7 @@ Within groups, the original row order is preserved. However, the rows, columns a
 
 ---
 
-<a name="method_partition" href="#method_partition">#</a> **partition:** `Array.partition(category, ret = 'group')` **--- to do ---**
+<a name="method_partition" href="#method_partition">#</a> **partition:** `Array.prototype.partition(category, ret = 'group')` **--- to do ---**
 
 Partition rows into groups.
 
@@ -146,7 +146,7 @@ Notes:
 
 ---
 
-<a name="method_merge" href="#method_merge">#</a> **merge:** `Array.merge(focal, b, focal_b, ops = {join: 'inner', leftPrefix: '', rightPrefix: ''})` **--- to do ---**
+<a name="method_merge" href="#method_merge">#</a> **merge:** `Array.prototype.merge(focal, b, focal_b, ops = {join: 'inner', leftPrefix: '', rightPrefix: ''})` **--- to do ---**
 
 Join the original array and `b` on columns `focal` and `focal_b` respectively.
 

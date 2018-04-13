@@ -2,7 +2,7 @@
 
 ---
 
-<a name="method_cube" href="#method_cube">#</a> **cube:** `Array.cube(val)` **--- to do ---**
+<a name="method_cube" href="#method_cube">#</a> **cube:** `Array.prototype.cube(val)` **--- to do ---**
 
 Returns a new cube with shape specified by the original array and entries set to `val`.
 
@@ -10,7 +10,7 @@ Returns a new cube with shape specified by the original array and entries set to
 
 ---
 
-<a name="method_rand" href="#method_rand">#</a> **rand:** `Array.rand(mx)` **--- to do ---**
+<a name="method_rand" href="#method_rand">#</a> **rand:** `Array.prototype.rand(mx)` **--- to do ---**
 
 Returns a new cube with shape specified by the original array.
 
@@ -20,7 +20,7 @@ If passed, `mx` should be a positive integer. Each entry of the returned cube is
 
 ---
 
-<a name="method_normal" href="#method_normal">#</a> **normal:** `Array.normal(mu = 0, sigma = 1)` **--- to do ---**
+<a name="method_normal" href="#method_normal">#</a> **normal:** `Array.prototype.normal(mu = 0, sigma = 1)` **--- to do ---**
 
 Returns a new cube with shape specified by the original array.
 
@@ -28,7 +28,7 @@ Each entry of the returned cube is a sample from a normal distribution with mean
 
 ---
 
-<a name="method_step" href="#method_step">#</a> **step:** `Array.step(start, finish, jump = 1, unit = 'day', utc = false)` **--- to do ---**
+<a name="method_step" href="#method_step">#</a> **step:** `Array.prototype.step(start, finish, jump = 1, unit = 'day', utc = false)` **--- to do ---**
 
 Returns a vector with entries ranging from `start` to `finish` in steps of `jump`.
 
@@ -42,7 +42,7 @@ Returns a vector with entries ranging from `start` to `finish` in steps of `jump
 
 ---
 
-<a name="method_dict" href="#method_dict">#</a> **dict:** `Array.dict(val)` **--- to do ---**
+<a name="method_dict" href="#method_dict">#</a> **dict:** `Array.prototype.dict(val)` **--- to do ---**
 
 Returns a vector with entries set to `val` and the entries of the original array as row keys.
 
@@ -50,7 +50,7 @@ Returns a vector with entries set to `val` and the entries of the original array
 
 ---
 
-<a name="method_from_obj" href="#method_from_obj">#</a> **fromObj:** `Array.fromObj(obj)` **--- to do ---**
+<a name="method_from_obj" href="#method_from_obj">#</a> **fromObj:** `Array.prototype.fromObj(obj)` **--- to do ---**
 
 Returns a vector with row keys. The property names of the object `obj` are the row keys, the property values are the entries.
 
@@ -64,19 +64,19 @@ Uses `Object.getOwnPropertyNames(obj)` to get property names.
 
 ---
 
-<a name="method_copy" href="#method_copy">#</a> **copy:** `Array.copy()` **--- to do ---**
+<a name="method_copy" href="#method_copy">#</a> **copy:** `Array.prototype.copy()` **--- to do ---**
 
 Shallow copy. The copy is a cube even if the original array is not.
 
 ---
 
-<a name="method_core" href="#method_core">#</a> **core:** `Array.core()` **--- to do ---**
+<a name="method_core" href="#method_core">#</a> **core:** `Array.prototype.core()` **--- to do ---**
 
 As `copy`, but the copy does not have keys or labels.
 
 ---
 
-<a name="method_shell" href="#method_shell">#</a> **shell:** `Array.shell(val)` **--- to do ---**
+<a name="method_shell" href="#method_shell">#</a> **shell:** `Array.prototype.shell(val)` **--- to do ---**
 
 Returns a new cube with the same shape, keys and labels as the original array and entries set to `val`.
 
@@ -88,7 +88,7 @@ Returns a new cube with the same shape, keys and labels as the original array an
 
 ---
 
-<a name="method_to_cube" href="#method_to_cube">#</a> **toCube:** `Array.toCube()` **--- to do ---**
+<a name="method_to_cube" href="#method_to_cube">#</a> **toCube:** `Array.prototype.toCube()` **--- to do ---**
 
 Convert a standard array to a cube (if it is not one already).
 

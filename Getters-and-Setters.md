@@ -16,13 +16,13 @@ When passing indices/keys, the argument can be a 1-entry array or a single index
 
 ---
 
-<a name="method_at" href="#method_at">#</a> **at:** `Array.at(r = 0, c = 0, p = 0)` **--- to do ---**
+<a name="method_at" href="#method_at">#</a> **at:** `Array.prototype.at(r = 0, c = 0, p = 0)` **--- to do ---**
 
 Returns the entry at row `r`, column `c` and page `p`.
 
 ---
 
-<a name="method_set_at" href="#method_set_at">#</a> **$at:** `Array.$at(r = 0, c = 0, p = 0, val)` **--- to do ---**
+<a name="method_set_at" href="#method_set_at">#</a> **$at:** `Array.prototype.$at(r = 0, c = 0, p = 0, val)` **--- to do ---**
 
 Set the corresponding entry (see `at`) to `val`.
 
@@ -30,7 +30,7 @@ Returns the modified cube.
 
 ---
 
-<a name="method_pat" href="#method_pat">#</a> **pat:** `Array.pat(r = 0, c = 0, p = 0)` **--- to do ---**
+<a name="method_pat" href="#method_pat">#</a> **pat:** `Array.prototype.pat(r = 0, c = 0, p = 0)` **--- to do ---**
 
 'permissive-at'. As `at`, but returns `undefined` if any of the given indices/keys are unused (i.e. does not throw an error).
 
@@ -38,7 +38,7 @@ Returns the modified cube.
 
 ---
 
-<a name="method_set_pat" href="#method_set_pat">#</a> **$pat:** `Array.$pat(r = 0, c = 0, p = 0, val)` **--- to do ---**
+<a name="method_set_pat" href="#method_set_pat">#</a> **$pat:** `Array.prototype.$pat(r = 0, c = 0, p = 0, val)` **--- to do ---**
 
 As `$at`, but returns the unmodified array/cube if any of the given indices/keys are unused (i.e. does not throw an error).
 
@@ -66,7 +66,7 @@ When passing indices/keys, the argument can be an array or a single index/key.
 
 ---
 
-<a name="method_vec" href="#method_vec">#</a> **vec:** `Array.vec(i)` **--- to do ---**
+<a name="method_vec" href="#method_vec">#</a> **vec:** `Array.prototype.vec(i)` **--- to do ---**
 
 Returns a vector with no keys or labels.
 
@@ -78,7 +78,7 @@ If `i` is omitted, the result has the same entries as the original array. Otherw
 
 ---
 
-<a name="method_set_vec" href="#method_set_vec">#</a> **$vec:** `Array.$vec(i, val)` **--- to do ---**
+<a name="method_set_vec" href="#method_set_vec">#</a> **$vec:** `Array.prototype.$vec(i, val)` **--- to do ---**
 
 Set the entries that would be selected by `vec`.
 
@@ -90,7 +90,7 @@ Returns the modified cube.
 
 ---
 
-<a name="method_mat" href="#method_mat">#</a> **mat:** `Array.mat(r = 0, c = 0, p = 0)` **--- to do ---**
+<a name="method_mat" href="#method_mat">#</a> **mat:** `Array.prototype.mat(r = 0, c = 0, p = 0)` **--- to do ---**
 
 'multi-at'. Returns a vector containing the entries of the original array at the given row (`r`), column (`c`) and page (`p`) indices/keys.
 
@@ -100,7 +100,7 @@ Arguments are broadcast to the length of the longest argument.
 
 ---
 
-<a name="method_set_mat" href="#method_set_mat">#</a> **$mat:** `Array.$mat(r = 0, c = 0, p = 0, val)` **--- to do ---**
+<a name="method_set_mat" href="#method_set_mat">#</a> **$mat:** `Array.prototype.$mat(r = 0, c = 0, p = 0, val)` **--- to do ---**
 
 Set the entries that would be selected by `mat`.
 
@@ -119,9 +119,9 @@ When passing indices/keys, the argument can be an array or a single index/key.
 ---
 
 <a name="method_row" href="#method_row">#</a> **--- to do ---**<br>
-**row:** `Array.row(s, f)`<br>
-**col:** `Array.col(s, f)`<br>
-**page:** `Array.page(s, f)`
+**row:** `Array.prototype.row(s, f)`<br>
+**col:** `Array.prototype.col(s, f)`<br>
+**page:** `Array.prototype.page(s, f)`
 
 Returns a cube containing the specified rows, columns or pages.
 
@@ -132,9 +132,9 @@ If `f` is passed, both `s` and `f` are treated as singletons and the contiguous 
 ---
 
 <a name="method_set_row" href="#method_set_row">#</a> **--- to do ---**<br>
-**$row:** `Array.$row(s, f, val)`<br>
-**$col:** `Array.$col(s, f, val)`<br>
-**$page:** `Array.$page(s, f, val)`
+**$row:** `Array.prototype.$row(s, f, val)`<br>
+**$col:** `Array.prototype.$col(s, f, val)`<br>
+**$page:** `Array.prototype.$page(s, f, val)`
 
 Set rows, columns or pages (see `row`, `col` and `page`) to `val`.
 
@@ -145,12 +145,12 @@ Returns the modified cube.
 ---
 
 <a name="method_not_row" href="#method_not_row">#</a> **--- to do ---**<br>
-**notRow:** `Array.notRow(s, f)`<br>
-**notCol:** `Array.notCol(s, f)`<br>
-**notPage:** `Array.notPage(s, f)`<br>
-**$notRow:** `Array.$notRow(s, f, val)`<br>
-**$notCol:** `Array.$notCol(s, f, val)`<br>
-**$notPage:**`Array.$notPage(s, f, val)`
+**notRow:** `Array.prototype.notRow(s, f)`<br>
+**notCol:** `Array.prototype.notCol(s, f)`<br>
+**notPage:** `Array.prototype.notPage(s, f)`<br>
+**$notRow:** `Array.prototype.$notRow(s, f, val)`<br>
+**$notCol:** `Array.prototype.$notCol(s, f, val)`<br>
+**$notPage:**`Array.prototype.$notPage(s, f, val)`
 
 Each method behaves like the corresponding method without the 'not' (e.g. `row` for `notRow`), but acts on whatever that corresponding method would not have selected.
 
@@ -164,7 +164,7 @@ x.notRow([0,2]);   //-> [6,8,9]
 
 ---
 
-<a name="method_subcube" href="#method_subcube">#</a> **subcube:** `Array.subcube(r = null, c = null, p = null)` **--- to do ---**
+<a name="method_subcube" href="#method_subcube">#</a> **subcube:** `Array.prototype.subcube(r = null, c = null, p = null)` **--- to do ---**
 
 Returns a cube containing the specified rows (`r`), columns (`c`) and pages (`p`).
 
@@ -172,7 +172,7 @@ Pass `null` to indicate that all indices of a given dimension should be used.
 
 ---
 
-<a name="method_set_subcube" href="#method_set_subcube">#</a> **$subcube:** `Array.$subcube(r = null, c = null, p = null, val)` **--- to do ---**
+<a name="method_set_subcube" href="#method_set_subcube">#</a> **$subcube:** `Array.prototype.$subcube(r = null, c = null, p = null, val)` **--- to do ---**
 
 Set the corresponding subcube (see `subcube`) to `val`.
 
@@ -186,13 +186,13 @@ Returns the modified cube.
 
 ---
 
-<a name="method_shape" href="#method_shape">#</a> **shape** `Array.shape()` **--- to do ---**
+<a name="method_shape" href="#method_shape">#</a> **shape** `Array.prototype.shape()` **--- to do ---**
 
 Returns a 3-entry vector: the number of rows, columns and pages.
 
 ---
 
-<a name="method_set_shape" href="#method_set_shape">#</a> **$shape** `Array.$shape(nr, nc, np)` **--- to do ---**
+<a name="method_set_shape" href="#method_set_shape">#</a> **$shape** `Array.prototype.$shape(nr, nc, np)` **--- to do ---**
 
 Set the shape. The number of entries must not change.
 
@@ -208,7 +208,7 @@ Returns the modified cube.
 
 ---
 
-<a name="method_key" href="#method_key">#</a> **key** `Array.key(dim = 0, j = null)` **--- to do ---**
+<a name="method_key" href="#method_key">#</a> **key** `Array.prototype.key(dim = 0, j = null)` **--- to do ---**
 
 Returns the keys on dimension `dim` at indices/keys `j` as an array. If the dimension does not have keys, `undefined` is returned.
 
@@ -218,7 +218,7 @@ Returns the keys on dimension `dim` at indices/keys `j` as an array. If the dime
 
 ---
 
-<a name="method_set_key" href="#method_set_key">#</a> **$key** `Array.$key(dim = 0, j = null, val)` **--- to do ---**
+<a name="method_set_key" href="#method_set_key">#</a> **$key** `Array.prototype.$key(dim = 0, j = null, val)` **--- to do ---**
 
 Set selected keys (see `key`) to `val`. `val` should be an array if setting more than one key.
 
@@ -230,7 +230,7 @@ Returns the modified cube.
 
 ---
 
-<a name="method_key_at" href="#method_key_at">#</a> **keyAt** `Array.keyAt(dim = 0, j)` **--- to do ---**
+<a name="method_key_at" href="#method_key_at">#</a> **keyAt** `Array.prototype.keyAt(dim = 0, j)` **--- to do ---**
 
 As `key`, but returns the key corresponding to a single index/key `j` (`key` always returns an array).
 
@@ -238,7 +238,7 @@ As `key`, but returns the key corresponding to a single index/key `j` (`key` alw
 
 ---
 
-<a name="method_index" href="#method_index">#</a> **index:** `Array.index(dim = 0, vi)` **--- to do ---**
+<a name="method_index" href="#method_index">#</a> **index:** `Array.prototype.index(dim = 0, vi)` **--- to do ---**
 
 If `vi` is omitted, returns a vector containing the indices on dimension `dim`.
 
@@ -246,7 +246,7 @@ If passed, `vi` should be a valid vector index of the original array, or an arra
 
 ---
 
-<a name="method_key_index" href="#method_key_index">#</a> **keyIndex:** `Array.keyIndex(dim = 0, k)` **--- to do ---**
+<a name="method_key_index" href="#method_key_index">#</a> **keyIndex:** `Array.prototype.keyIndex(dim = 0, k)` **--- to do ---**
 
 `k` should be a key of the original array on dimension `dim`, or an array of keys on dimension `dim`. The key(s) are converted to strings.
 
@@ -254,7 +254,7 @@ The returned vector contains the indices that correspond to the keys.
 
 ---
 
-<a name="method_key_index_at" href="#method_key_index_at">#</a> **keyIndexAt:** `Array.keyIndexAt(dim = 0, k)` **--- to do ---**
+<a name="method_key_index_at" href="#method_key_index_at">#</a> **keyIndexAt:** `Array.prototype.keyIndexAt(dim = 0, k)` **--- to do ---**
 
 As `keyIndex`, but returns the index corresponding to a single key `k` (`keyIndex` always returns an array).
 
@@ -266,13 +266,13 @@ As `keyIndex`, but returns the index corresponding to a single key `k` (`keyInde
 
 ---
 
-<a name="method_label" href="#method_label">#</a> **label** `Array.label(dim = 0)` **--- to do ---**
+<a name="method_label" href="#method_label">#</a> **label** `Array.prototype.label(dim = 0)` **--- to do ---**
 
 Get label of dimension `dim`. Returns `undefined` if the dimension does not have a label.
 
 ---
 
-<a name="method_set_label" href="#method_set_label">#</a> **$label** `Array.$label(dim = 0, val)` **--- to do ---**
+<a name="method_set_label" href="#method_set_label">#</a> **$label** `Array.prototype.$label(dim = 0, val)` **--- to do ---**
 
 Set label of dimension `dim` to `val`.
 
@@ -284,13 +284,13 @@ Returns the modified cube.
 
 ---
 
-<a name="method_diag" href="#method_diag">#</a> **diag:** `Array.diag()` **--- to do ---**
+<a name="method_diag" href="#method_diag">#</a> **diag:** `Array.prototype.diag()` **--- to do ---**
 
 Get main diagonal.
 
 ---
 
-<a name="method_set_diag" href="#method_set_diag">#</a> **$diag:** `Array.$diag(val)` **--- to do ---**
+<a name="method_set_diag" href="#method_set_diag">#</a> **$diag:** `Array.prototype.$diag(val)` **--- to do ---**
 
 Set main diagonal to `val`.
 
@@ -300,7 +300,7 @@ Returns the modified cube.
 
 ---
 
-<a name="method_delete" href="#method_delete">#</a> **delete** `Array.delete(dim, what)` **--- to do ---**
+<a name="method_delete" href="#method_delete">#</a> **delete** `Array.prototype.delete(dim, what)` **--- to do ---**
 
 Remove the keys and/or label of dimension `dim`.
 

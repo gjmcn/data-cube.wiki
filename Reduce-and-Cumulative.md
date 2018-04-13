@@ -1,4 +1,3 @@
-
 The first argument of these methods (`dim`) indicates the dimension to act along. If `dim` is `-1`, the original array is treated as a vector with no keys or labels.
 
 ---
@@ -27,7 +26,7 @@ These methods take the dimension to reduce as an argument (default `0`) and retu
 
 ---
 
-<a name="method_var" href="#method_var">#</a> **var:** `Array.var(dim = 0, n)` **--- to do ---**
+<a name="method_var" href="#method_var">#</a> **var:** `Array.prototype.var(dim = 0, n)` **--- to do ---**
 
 Variance. If `n` is truthy, the number of observations (the length of the relevant dimension) is used for normalization. Otherwise, one less than the number of observations is used.
 
@@ -35,7 +34,7 @@ Returns a new cube.
 
 ---
 
-<a name="method_sd" href="#method_sd">#</a> **sd:** `Array.sd(dim = 0, n)` **--- to do ---**
+<a name="method_sd" href="#method_sd">#</a> **sd:** `Array.prototype.sd(dim = 0, n)` **--- to do ---**
 
 Standard deviation. `x.sd()` is equivalent to `x.var().sqrt()`.
 
@@ -43,7 +42,7 @@ Returns a new cube.
 
 ---
 
-<a name="method_fuse" href="#method_fuse">#</a> **fuse:** `Array.fuse(dim = 0, sep = ',')` **--- to do ---**
+<a name="method_fuse" href="#method_fuse">#</a> **fuse:** `Array.prototype.fuse(dim = 0, sep = ',')` **--- to do ---**
 
 Like the native array method `join`, but works along a given dimension.
 
@@ -52,8 +51,8 @@ Returns a new cube.
 ---
 
 <a name="method_min_max" href="#method_min_max">#</a>**--- to do ---**<br>
-**min:** `Array.min(dim = 0, ret = 'value')`<br>
-**max:** `Array.max(dim = 0, ret = 'value')`<br>
+**min:** `Array.prototype.min(dim = 0, ret = 'value')`<br>
+**max:** `Array.prototype.max(dim = 0, ret = 'value')`<br>
 
 Minimum/Maximum.
 
@@ -70,8 +69,8 @@ These methods return a new cube.
 ---
 
 <a name="method_first_last" href="#method_first_last">#</a>**--- to do ---**<br>
-**first:** `Array.first(dim = 0, cb, ret = 'value')`<br>
-**last:** `Array.last(dim = 0, cb, ret = 'value')`<br>
+**first:** `Array.prototype.first(dim = 0, cb, ret = 'value')`<br>
+**last:** `Array.prototype.last(dim = 0, cb, ret = 'value')`<br>
 
 If `cb` is omitted, finds the first/last truthy entry.
 
@@ -89,7 +88,7 @@ These methods return a new cube.
 
 ---
 
-<a name="method_wrap" href="#method_wrap">#</a> **wrap:** `Array.wrap(dim = 0, f)` **--- to do ---**
+<a name="method_wrap" href="#method_wrap">#</a> **wrap:** `Array.prototype.wrap(dim = 0, f)` **--- to do ---**
 
 If `f` is omitted, each entry of the returned cube is a subcube  of the original array where all dimensions except `dim` (possibly) have length 1. For example, the entries of `x.wrap(1)` are 'row vectors'.
 
@@ -111,7 +110,7 @@ These methods do not typically reduce the length of the relevant dimension to 1.
 
 ---
 
-<a name="method_quantile" href="#method_quantile">#</a> **quantile:** `Array.quantile(dim = 0, prob = [0, 0.25, 0.5, 0.75, 1])` **--- to do ---**
+<a name="method_quantile" href="#method_quantile">#</a> **quantile:** `Array.prototype.quantile(dim = 0, prob = [0, 0.25, 0.5, 0.75, 1])` **--- to do ---**
 
 Quantiles corresponding to the probabilities `prob`.
 
@@ -121,7 +120,7 @@ Returns a new cube.
 
 ---
 
-<a name="method_summary" href="#method_summary">#</a> **summary:** `Array.summary(dim = 0)` **--- to do ---**
+<a name="method_summary" href="#method_summary">#</a> **summary:** `Array.prototype.summary(dim = 0)` **--- to do ---**
 
 Summarize entries: type and (if all entries are finite numbers) summary statistics. [same](#method_reduce_one) is used to get type.
 

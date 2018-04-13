@@ -16,7 +16,7 @@ These methods return a vector with no duplicate entries, i.e. no entries that ar
 
 ---
 
-<a name="method_unique" href="#method_unique">#</a> **unique:** `Array.unique()` **--- to do ---**
+<a name="method_unique" href="#method_unique">#</a> **unique:** `Array.prototype.unique()` **--- to do ---**
 
 Remove duplicates.
 
@@ -25,10 +25,10 @@ Returns a new cube (a vector).
 ---
 
 <a name="method_set_classic" href="#method_set_classic">#</a> **--- to do ---**<br>
-**inter:** `Array.inter(b)`<br>
-**union:** `Array.union(b)`<br>
-**diff:** `Array.diff(b)`<br>
-**symmDiff:** `Array.symmDiff(b)`<br>
+**inter:** `Array.prototype.inter(b)`<br>
+**union:** `Array.prototype.union(b)`<br>
+**diff:** `Array.prototype.diff(b)`<br>
+**symmDiff:** `Array.prototype.symmDiff(b)`<br>
 
 Standard set theory: intersection (`inter`), union (`union`), difference (`diff`) and symmetric difference (`symmDiff`).
 
@@ -42,13 +42,13 @@ Returns a new cube (a vector).
 
 ---
 
-<a name="method_is_unique" href="#method_is_unique">#</a> **isUnique:** `Array.isUnique()` **--- to do ---**
+<a name="method_is_unique" href="#method_is_unique">#</a> **isUnique:** `Array.prototype.isUnique()` **--- to do ---**
 
 Returns `true` if no two entries are string-equal to each other, otherwise returns `false`.
 
 ---
 
-<a name="method_in" href="#method_in">#</a> **in:** `Array.in(b)` **--- to do ---**
+<a name="method_in" href="#method_in">#</a> **in:** `Array.prototype.in(b)` **--- to do ---**
 
 Returns a vector of booleans with the same number of entries as the original array. An entry of the returned vector is `true` if the corresponding entry of the original array is string-equal to an entry of `b`.
 
@@ -56,7 +56,7 @@ If `b` is not an array, it is treated as a 1-entry array.
 
 ---
 
-<a name="method_freq" href="#method_freq">#</a> **freq:** `Array.freq(ret = 'matrix')` **--- to do ---**
+<a name="method_freq" href="#method_freq">#</a> **freq:** `Array.prototype.freq(ret = 'matrix')` **--- to do ---**
 
 Count occurrences of each unique value.
 

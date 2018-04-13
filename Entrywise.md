@@ -93,7 +93,7 @@ Example:
 
 ---
 
-<a name="method_method" href="#method_method">#</a> **method:** `Array.method(name, arg1, arg2, arg3, ...)` **--- to do ---**
+<a name="method_method" href="#method_method">#</a> **method:** `Array.prototype.method(name, arg1, arg2, arg3, ...)` **--- to do ---**
 
 Call the method `name` of each entry of an array. `arg1`, `arg2`, `arg3`, ... are passed to the named method.
 
@@ -108,7 +108,7 @@ s.method('substr', 1, [2,3]);   //-> ['bc','wxy']
 
 ---
 
-<a name="method_prop" href="#method_prop">#</a> **prop:** `Array.prop(name)` **--- to do ---**
+<a name="method_prop" href="#method_prop">#</a> **prop:** `Array.prototype.prop(name)` **--- to do ---**
 
 Get the property `name` of each entry.
 
@@ -124,7 +124,7 @@ Often used with an array-of-objects or an array-of-arrays.
 
 ---
 
-<a name="method_set_prop" href="#method_set_prop">#</a> **$prop:** `Array.$prop(name_0, val_1, name_1, val_1, ...)` **--- to do ---**
+<a name="method_set_prop" href="#method_set_prop">#</a> **$prop:** `Array.prototype.$prop(name_0, val_1, name_1, val_1, ...)` **--- to do ---**
 
 Set the property `name_0` inside each entry to `val_0`, and the property `name_1` to `val_1`, ...
 
@@ -148,7 +148,7 @@ y.$prop(0, 11, 1, [12,13]);   //-> [[11,12], [11,13,8]]
 
 ---
 
-<a name="method_do" href="#method_do">#</a> **do:** `Array.do(f)` **--- to do ---**
+<a name="method_do" href="#method_do">#</a> **do:** `Array.prototype.do(f)` **--- to do ---**
 
 As the native array method `map`, but:
 
