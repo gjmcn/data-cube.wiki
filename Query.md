@@ -30,7 +30,7 @@ Bin rows.
 
 `limits` is an array of bin limits. The first bin includes its lower and upper limits; the other bins include their upper limit, but not their lower limit.
 
-The entries of the focal columns and those of `limits` are treated as numbers and must not convert to `NaN`. Note that `bin` can be used with dates since it is natural to convert dates to numbers for binning.
+The entries of the focal columns and those of `limits` are treated as numbers and must not convert to `NaN`. Note that `bin` _can_ be used with dates since it is natural to convert dates to numbers for binning.
 
 `ret` specifies what to return:
 
