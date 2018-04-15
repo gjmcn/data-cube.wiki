@@ -192,15 +192,23 @@ Returns a 3-entry vector: the number of rows, columns and pages.
 
 ---
 
-<a name="method_set_shape" href="#method_set_shape">#</a> **$shape** `Array.prototype.$shape(nr, nc, np)` **--- to do ---**
+<a name="method_set_shape" href="#method_set_shape">#</a> **$shape** `Array.prototype.$shape(shp)` **--- to do ---**
 
-Set the shape. The number of entries must not change.
+Set the shape (see `shape`). The number of entries must not change.
 
-`nr`, `nc`, and `np` are the new number of rows, columns and pages respectively. Arguments can be omitted. The first omitted argument is caclulated to ensure that the number of entries does not change &mdash; based on the other arguments and using `1` for any further omitted arguments.
+`shp` can be a:
 
-`$shape` removes all keys and labels.
+* non-array: the number of rows is set to `shp`; the number of pages is set to `1`; the number of columns is set automatically (to ensure that the number of entries does not change)
 
-Returns the modified cube.
+* 1-entry array: the number of rows is set to the entry of `shp`; the number of pages is set to `1`; the number of columns is set automatically
+
+* 2-entry array: the number of rows and columns are set to the entries of `shp`; the number of pages is set automatically
+
+* 3-entry array: the number of rows, columns and pages are set to the entries of `shp` 
+
+`shp` (or its entries) are converted to numbers.
+
+`$shape` removes all keys and labels and returns the modified cube.
 
 ---
 
