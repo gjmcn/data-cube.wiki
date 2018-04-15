@@ -30,15 +30,17 @@ Bin rows.
 
 `limits` is an array of bin limits. The first bin includes its lower and upper limits; the other bins include their upper limit, but not their lower limit.
 
-The entries of the focal columns and those of `limits` are treated as numbers and must not convert to `NaN`. Note that `bin` *can* be used with dates since it is natural to convert dates to numbers for binning.
+The entries of the focal columns and those of `limits` are treated as numbers and must not convert to `NaN`. Note that `bin` can be used with dates since it is natural to convert dates to numbers for binning.
 
 `ret` specifies what to return:
 
-* `'tally'`: number of rows in each bin for each focal column
+* `'tally'`: rows represent bins; columns represent focal columns; entries are bin counts
 
-* `'index'`: bin index of each row for each focal column
+* `'bin'`: rows correspond to the original array; columns correspond to focal columns; entries are bin descriptions (see below)
 
-When `ret` is `'tally'`, the row keys of the returned cube indicate the bin limits associated with each row. Pass a function as `format` to use custom keys. `format` is passed the lower bin limit, the upper bin limit and the bin index; the returned value is used as the corresponding key. The original limits are passed to `format`, i.e. before they are converted to numbers.
+* `'index'`: as `'bin'`, but entries are bin indices
+
+When `ret` is `'tally'` or `'bin'`, each bin is described by a string. Pass a function as `format` to use a custom description. `format` is passed the lower bin limit, the upper bin limit and the bin index; the returned value is used as the description. The original limits are passed to `format`, i.e. before they are converted to numbers.
 
 ---
 
