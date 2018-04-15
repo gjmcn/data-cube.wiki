@@ -78,23 +78,19 @@ Uses `Object.getOwnPropertyNames(obj)` to get property names.
 
 ---
 
-<a name="method_copy" href="#method_copy">#</a> **copy:** `Array.prototype.copy()` **--- to do ---**
+<a name="method_copy" href="#method_copy">#</a> **copy:** `Array.prototype.copy(ret = 'cube')` **--- to do ---**
 
-Shallow copy. The copy is a cube even if the original array is not.
+Shallow copy.
 
----
+`ret` specifies what to return:
 
-<a name="method_core" href="#method_core">#</a> **core:** `Array.prototype.core()` **--- to do ---**
+* `'cube'`: cube with the same entries, shape, keys and labels as the original array
 
-As `copy`, but the copy does not have keys or labels.
+* `'core'`: cube with the same entries and shape as the original array, but no keys or labels
 
----
+* `'shell'`: cube with the same shape, keys and labels as the original array, but the entries are not set
 
-<a name="method_shell" href="#method_shell">#</a> **shell:** `Array.prototype.shell(val)` **--- to do ---**
-
-Returns a new cube with the same shape, keys and labels as the original array and entries set to `val`.
-
-`val` is broadcast.
+* `'array'`: standard array; only the entries are copied
 
 ---
 
