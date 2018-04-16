@@ -30,7 +30,7 @@ Many methods broadcast one or more arguments; [[operator-like methods|Entrywise#
 
 Also, when passed a truthy second argument, operator-like methods return an array with the shape, keys and labels of the first argument.
 
-Except for [[concatenation|Basic-Methods#method_concatenate]], DataCube only broadcasts singletons. Use `to` in other cases:
+Except for [[concatenation|Basic#method_concatenate]], DataCube only broadcasts singletons. Use `to` in other cases:
 
 ```js
 v = [3,4];                 //vector
