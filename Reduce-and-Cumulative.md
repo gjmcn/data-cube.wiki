@@ -126,6 +126,8 @@ Returns a new cube.
 
 Summarize entries: type and (if all entries are finite numbers) summary statistics. [same](#method_reduce_one) is used to get type.
 
+Returns a new cube.
+
 ---
 
 ### Cumulative
