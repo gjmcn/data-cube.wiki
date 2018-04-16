@@ -111,7 +111,7 @@ Vector indices of entries that satisfy a given condition.
 
 If `f` is omitted, `which` returns the vector indices of the truthy entries.
 
-If `f` is a function, it is called once for each entry of the original array. `f` is passed the entry, the vector index of the entry and the original array. If the returned value is truthy, the vector index is included in the returned cube.
+If `f` is a function, it is called once for each entry of the original array. `f` is passed the entry, the vector index of the entry and the original array. If the returned value is truthy, the vector index is included in the returned array.
 
 Notes:
 
@@ -121,7 +121,7 @@ Notes:
 
 * It is sometimes more convenient (and can be faster) to do the 'test' before calling `which` rather than using `f` for the test. For example, `x.gt(5).which()` rather than `x.which(a => a > 5)`. 
 
-Returns a new cube (a vector).
+Returns a new array.
 
 ---
 
@@ -141,9 +141,9 @@ The original array is treated as a vector; keys and labels are ignored.
 
 * boolean: `true` is greater than `false`
 
-Alternatively, `how` can be a 'comparison function': `order` will behave like the native array method [sort](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort) except that `order` returns a new vector rather than sorting in place. When a comparison function is used, there are no type restrictions.
+Alternatively, `how` can be a 'comparison function': `order` will behave like the native array method [sort](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort) except that `order` returns a new array rather than sorting in place. When a comparison function is used, there are no type restrictions.
 
-`ret` specifies what the returned vector should contain:
+`ret` specifies what the returned array should contain:
 
 * `'value'`: sorted entry values
 
@@ -151,7 +151,7 @@ Alternatively, `how` can be a 'comparison function': `order` will behave like th
 
 * `'rank'`: ranks of entries
 
-Returns a new cube (a vector).
+Returns a new array.
 
 ---
 
