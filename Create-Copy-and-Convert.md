@@ -44,7 +44,7 @@ Each entry of the returned cube is a sample from the categorical distribution `p
 
 <a name="method_step" href="#method_step">#</a> **step:** `Array.step(start, finish, jump = 1, unit = 'day', utc = false)` **--- to do ---**
 
-Returns a vector with entries ranging from `start` to `finish` in steps of `jump`.
+Returns an array with entries ranging from `start` to `finish` in steps of `jump`.
 
 `start` and `finish` must be of the same type and can be numbers, dates or strings (individual letters).
 
