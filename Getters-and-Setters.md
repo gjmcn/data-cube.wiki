@@ -68,7 +68,7 @@ When passing indices/keys, the argument can be an array or a single index/key.
 
 <a name="method_vec" href="#method_vec">#</a> **vec:** `Array.prototype.vec(i)` **--- to do ---**
 
-Returns a vector with no keys or labels.
+Returns a new array (so no keys or labels).
 
 If `i` is omitted, the result has the same entries as the original array. Otherwise, the result contains only the entries specifed by `i`:
 
@@ -92,9 +92,7 @@ Returns the modified cube.
 
 <a name="method_mat" href="#method_mat">#</a> **mat:** `Array.prototype.mat(r = 0, c = 0, p = 0)` **--- to do ---**
 
-'multi-at'. Returns a vector containing the entries of the original array at the given row (`r`), column (`c`) and page (`p`) indices/keys.
-
-The returned vector has no keys or labels.
+'multi-at'. Returns a new array (so no keys or labels) containing the entries of the original array at the given row (`r`), column (`c`) and page (`p`) indices/keys.
 
 Arguments are broadcast to the length of the longest argument.
 
@@ -188,7 +186,7 @@ Returns the modified cube.
 
 <a name="method_shape" href="#method_shape">#</a> **shape** `Array.prototype.shape()` **--- to do ---**
 
-Returns a 3-entry vector: the number of rows, columns and pages.
+Returns a 3-entry array: the number of rows, columns and pages.
 
 ---
 
@@ -209,6 +207,8 @@ Set the shape (see `shape`). The number of entries must not change.
 `shp` (or its entries) are converted to numbers.
 
 `$shape` removes all keys and labels and returns the modified cube.
+
+Returns the modified cube.
 
 ---
 
@@ -248,9 +248,9 @@ As `key`, but returns the key corresponding to a single index/key `j` (`key` alw
 
 <a name="method_index" href="#method_index">#</a> **index:** `Array.prototype.index(dim = 0, vi)` **--- to do ---**
 
-If `vi` is omitted, returns a vector containing the indices on dimension `dim`.
+If `vi` is omitted, returns an array containing the indices on dimension `dim`.
 
-If passed, `vi` should be a valid vector index of the original array, or an array of valid vector indices. The returned vector contains the corresponding indices of the original array on the given dimension. The entries of `vi` are converted to numbers; negative integers are permitted.
+If passed, `vi` should be a valid vector index of the original array, or an array of valid vector indices. The returned array contains the corresponding indices of the original array on the given dimension. The entries of `vi` are converted to numbers; negative integers are permitted.
 
 ---
 
@@ -258,7 +258,7 @@ If passed, `vi` should be a valid vector index of the original array, or an arra
 
 `k` should be a key of the original array on dimension `dim`, or an array of keys on dimension `dim`. The key(s) are converted to strings.
 
-The returned vector contains the indices that correspond to the keys.
+The returned array contains the indices that correspond to the keys.
 
 ---
 
@@ -295,6 +295,8 @@ Returns the modified cube.
 <a name="method_diag" href="#method_diag">#</a> **diag:** `Array.prototype.diag()` **--- to do ---**
 
 Get main diagonal.
+
+Returns a new cube.
 
 ---
 
