@@ -1,5 +1,3 @@
-Set methods ignore the shape, keys and labels of a cube.
-
 Comparison between 'set elements' is based on string equality: entries are converted to strings and compared using `===`. For example, the following are 'string-equal':
 
 * `5` and `'5'`
@@ -12,15 +10,13 @@ Comparison between 'set elements' is based on string equality: entries are conve
 
 ### Basic Set Methods
 
-These methods return a vector with no duplicate entries, i.e. no entries that are string-equal to each other. The order of entries is preserved: the entries of the returned vector appear in the same order as they do in the arguments (starting with the first argument). Consequently, when there are 'different duplicates' in the arguments (e.g. `5` and `'5'`), only the entry that appears first can appear in the result.
+These methods ignore shape, keys and labels and return a new array with no duplicate entries, i.e. no entries that are string-equal to each other. The order of entries is preserved: the entries of the returned array appear in the same order as they do in the arguments (starting with the first argument). Consequently, when there are 'different duplicates' in the arguments (e.g. `5` and `'5'`), only the entry that appears first can appear in the result.
 
 ---
 
 <a name="method_unique" href="#method_unique">#</a> **unique:** `Array.prototype.unique()` **--- to do ---**
 
 Remove duplicates.
-
-Returns a new cube (a vector).
 
 ---
 
@@ -33,8 +29,6 @@ Returns a new cube (a vector).
 Standard set theory: intersection (`inter`), union (`union`), difference (`diff`) and symmetric difference (`symmDiff`).
 
 If `b` is not an array, it is treated as a 1-entry array.
-
-Returns a new cube (a vector).
 
 ---
 
@@ -50,7 +44,7 @@ Returns `true` if no two entries are string-equal to each other, otherwise retur
 
 <a name="method_in" href="#method_in">#</a> **in:** `Array.prototype.in(b)` **--- to do ---**
 
-Returns a vector of booleans with the same number of entries as the original array. An entry of the returned vector is `true` if the corresponding entry of the original array is string-equal to an entry of `b`.
+Returns a new cube with boolean entries and the same shape, keys and labels as the original array. An entry of the returned cube is `true` if the corresponding entry of the original array is string-equal to any entry of `b`.
 
 If `b` is not an array, it is treated as a 1-entry array.
 
