@@ -16,7 +16,7 @@ Returns a new cube.
 
 Test if the original array is 'the same as' `b`:
 
-* both are cubes or both are standard arrays
+* both cubes or both standard arrays
 
 * same shape, keys and labels
 
