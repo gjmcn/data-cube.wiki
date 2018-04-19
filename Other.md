@@ -24,6 +24,6 @@ Test if the original array is 'the same as' `b`:
 
 If `throw` is `true`, `assert` returns the original array if it is the same as `b` and throws an error if it is not the same (the error message indicates the difference).
 
-If `throw` is `false`, `assert` returns the original array if it is the same as `b` and returns `false` if is not the same. Since the original must (like all arrays) be truthy, `assert` behaves as an 'is equal' test when `throw` is `false`.
+If `throw` is `false`, `assert` returns the original array if it is the same as `b` and returns `false` if it is not the same. Since the original array will (like all arrays) be truthy, `assert` behaves as an 'is equal' test when `throw` is `false`.
 
 ---
