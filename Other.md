@@ -20,10 +20,10 @@ Test if the original array is 'the same as' `b`:
 
 * same shape, keys and labels
 
-* same entries: arrays and cubes are compared recursively using `compare`; everything else is compared with `===` (so for non-array objects, corresponding entries are only 'the same' if they reference the same object)
+* same entries (`===`)
 
 If `behav` is `'assert'`, `compare` returns the original array if it is the same as `b` and throws an error if it is not the same (the error message indicates the difference).
 
-If `bahav` is `'test'`, `compare` returns the original array (which is always truthy) if it is the same as `b` and returns `false` if it is not the same.
+If `behav` is `'test'`, `compare` returns the original array (which is always truthy) if it is the same as `b` and returns `false` if it is not the same.
 
 ---
