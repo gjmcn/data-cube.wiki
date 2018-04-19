@@ -14,13 +14,9 @@ Returns a new cube.
 
 <a name="method_compare" href="#method_compare">#</a> **compare:** `Array.prototype.compare(b, behav = 'assert')` **--- to do ---**
 
-Test if the original array is 'the same as' `b`:
+Test if the original array is 'the same as' `b`, i.e. has the same shape, keys, labels and entries (`===`).
 
-* both cubes or both standard arrays
-
-* same shape, keys and labels
-
-* same entries (`===`)
+A cube *can* be the same as a standard array. Specifically, a vector with no keys or labels is the same as a standard array with matching length and entries. Note that `compare` (like all cube methods) converts the original array to a cube.
 
 If `behav` is `'assert'`, `compare` returns the original array if it is the same as `b` and throws an error if it is not the same (the error message indicates the difference).
 
