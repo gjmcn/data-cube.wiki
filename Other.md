@@ -12,7 +12,7 @@ Returns a new cube.
 
 ---
 
-<a name="method_assert" href="#method_assert">#</a> **assert:** `Array.prototype.assert(b, throw = true)` **--- to do ---**
+<a name="method_compare" href="#method_compare">#</a> **compare:** `Array.prototype.compare(b, behav = 'assert')` **--- to do ---**
 
 Test if the original array is 'the same as' `b`:
 
@@ -20,10 +20,10 @@ Test if the original array is 'the same as' `b`:
 
 * same shape, keys and labels
 
-* same entries: arrays and cubes are compared recursively using `assert`; everything else is compared with `===` (so for non-array objects, corresponding entries are only 'the same' if they reference the same object)
+* same entries: arrays and cubes are compared recursively using `compare`; everything else is compared with `===` (so for non-array objects, corresponding entries are only 'the same' if they reference the same object)
 
-If `throw` is `true`, `assert` returns the original array if it is the same as `b` and throws an error if it is not the same (the error message indicates the difference).
+If `behav` is `'assert'`, `compare` returns the original array if it is the same as `b` and throws an error if it is not the same (the error message indicates the difference).
 
-If `throw` is `false`, `assert` returns the original array if it is the same as `b` and returns `false` if it is not the same. Since the original array will (like all arrays) be truthy, `assert` behaves as an 'is equal' test when `throw` is `false`.
+If `bahav` is `'test'`, `compare` returns the original array (which is always truthy) if it is the same as `b` and returns `false` if it is not the same.
 
 ---
