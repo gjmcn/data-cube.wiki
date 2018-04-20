@@ -84,7 +84,7 @@ If `k` is passed, `hasKey` returns `true` if the original array has the key `k` 
 
 `k` can be a (possible) key or a 1-entry array. The key is converted to a string.
 
-(Note: `hasKey` cannot be used to test multiple keys; use e.g. `['a','b'].in(x.key())` for this.)
+(Note: `hasKey` cannot be used to test multiple keys; use e.g. `['a','b'].isIn(x.key())` for this.)
 
 ---
 
