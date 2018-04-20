@@ -42,7 +42,7 @@ Returns `true` if no two entries are string-equal to each other, otherwise retur
 
 ---
 
-<a name="method_in" href="#method_in">#</a> **in:** `Array.prototype.in(b)` **--- to do ---**
+<a name="method_is_in" href="#method_is_in">#</a> **isIn:** `Array.prototype.isIn(b)` **--- to do ---**
 
 Returns a new cube with boolean entries and the same shape, keys and labels as the original array. An entry of the returned cube is `true` if the corresponding entry of the original array is string-equal to any entry of `b`.
 
