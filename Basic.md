@@ -155,7 +155,7 @@ Returns a new array.
 
 ---
 
-<a name="method_order_key" href="#method_order_key">#</a> **orderKey:** `Array.prototype.orderKey(dim = 0, how = 'asc', type = 'str')` **--- to do ---**
+<a name="method_order_key" href="#method_order_key">#</a> **orderKey:** `Array.prototype.orderKey(dim = 0, how = 'asc', type = 'string')` **--- to do ---**
 
 Sort dimension `dim` by its keys.
 
@@ -171,7 +171,7 @@ Returns a new cube.
 
 Apply the function `f` to each row, column or page.
 
-`each`  loops over dimension `dim` applying  [[row|Getters-and-Setters#method_row]], [[col|Getters-and-Setters#method_row]] or [[page|Getters-and-Setters#method_row]] at each step and passing the returned subcube to `f`. `f` is also passed the row/column/page index and the original array.
+`each`  loops over dimension `dim` applying  [[row|Getters-and-Setters#method_row]], [[col|Getters-and-Setters#method_row]] or [[page|Getters-and-Setters#method_row]] at each step and passing the returned subcube to `f`. `f` is also passed the row/column/page index or key and the original array.
 
 Notes:
 
