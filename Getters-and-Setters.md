@@ -130,7 +130,7 @@ When passing indices/keys, the argument can be an array or a single index/key.
 
 Returns a cube containing the specified rows, columns or pages.
 
-`j` specifies the keys/indices of the rows, columns or pages to get. Alternatively, `j` can contain Boolean indices. In this case, the number of entries of `j` must be equal to the length of the given dimension.
+`j` specifies the keys/indices of the rows, columns or pages to get. Alternatively, `j` can contain Booleans. In this case, the number of entries of `j` must be equal to the length of the given dimension.
 
 If `drop` is truthy, the returned cube does not contain any keys or labels. Common uses of `drop` are:
 
@@ -184,7 +184,7 @@ Returns the modified cube.
 
 Returns a cube containing the specified rows (`r`), columns (`c`) and pages (`p`).
 
-`r`, `c` and `p` can be indices/keys or Boolean indices. If e.g. `c` contains Boolean indices, it must have the same number of entries as the original array has columns.
+`r`, `c` and `p` can be indices/keys or Booleans. If e.g. `c` contains Booleans, it must have the same number of entries as the original array has columns.
 
 Pass `null` to indicate that all indices/keys of a given dimension should be used.
 
@@ -214,7 +214,9 @@ Returns a 3-entry array: the number of rows, columns and pages.
 
 Set the shape (see `shape`). The number of entries must not change.
 
-`shp` can be a:
+`shp` can be:
+
+* omitted (or `undefined`): the number of rows is set to the number of entries; the number of columns and number of pages are set to `1`
 
 * non-array: the number of rows is set to `shp`; the number of pages is set to `1`; the number of columns is set automatically (to ensure that the number of entries does not change)
 
@@ -228,69 +230,23 @@ Set the shape (see `shape`). The number of entries must not change.
 
 `$shape` removes all keys and labels and returns the modified cube.
 
-Returns the modified cube.
+---
+
+### Keys and Labels
 
 ---
 
-### Keys and Indices
+<a name="method_key" href="#method_key">#</a> **key** `Array.prototype.key(dim = 0)` **--- to do ---**
+
+Returns an array containing the keys on dimension `dim`. The keys are in the same order as in the original array.
 
 ---
 
-<a name="method_key" href="#method_key">#</a> **key** `Array.prototype.key(dim = 0, j = null)` **--- to do ---**
+<a name="method_set_key" href="#method_set_key">#</a> **$key** `Array.prototype.$key(dim = 0, val)` **--- to do ---**
 
-Returns the keys on dimension `dim` at indices/keys `j` as an array. If the dimension does not have keys, `undefined` is returned.
-
-`j` can be a single index/key or an array. Pass `null` to get all keys on the given dimension.
-
-`key` throws an error if `j` contains an unused index/key.
-
----
-
-<a name="method_set_key" href="#method_set_key">#</a> **$key** `Array.prototype.$key(dim = 0, j = null, val)` **--- to do ---**
-
-Set selected keys (see `key`) to `val`. `val` should be an array if setting more than one key.
-
-`$key` can be used to change exising keys and to add keys to a dimension.
-
-The new key(s) `val` are converted to strings.
+Set keys on dimension `dim` to `val`.
 
 Returns the modified cube.
-
----
-
-<a name="method_key_at" href="#method_key_at">#</a> **keyAt** `Array.prototype.keyAt(dim = 0, j)` **--- to do ---**
-
-As `key`, but returns the key corresponding to a single index/key `j` (`key` always returns an array).
-
-`j` can be an index/key or a 1-entry array.
-
----
-
-<a name="method_index" href="#method_index">#</a> **index:** `Array.prototype.index(dim = 0, vi)` **--- to do ---**
-
-If `vi` is omitted, returns an array containing the indices on dimension `dim`.
-
-If passed, `vi` should be a valid vector index of the original array, or an array of valid vector indices. The returned array contains the corresponding indices of the original array on the given dimension. The entries of `vi` are converted to numbers; negative integers are permitted.
-
----
-
-<a name="method_key_index" href="#method_key_index">#</a> **keyIndex:** `Array.prototype.keyIndex(dim = 0, k)` **--- to do ---**
-
-`k` should be a key of the original array on dimension `dim`, or an array of keys on dimension `dim`. The key(s) are converted to strings.
-
-The returned array contains the indices that correspond to the keys.
-
----
-
-<a name="method_key_index_at" href="#method_key_index_at">#</a> **keyIndexAt:** `Array.prototype.keyIndexAt(dim = 0, k)` **--- to do ---**
-
-As `keyIndex`, but returns the index corresponding to a single key `k` (`keyIndex` always returns an array).
-
-`k` can be a key or a 1-entry array.
-
----
-
-### Labels
 
 ---
 
