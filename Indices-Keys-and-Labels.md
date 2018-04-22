@@ -5,11 +5,11 @@ If a dimension is given keys, these are used instead of indices (though [[square
 
 Notes:
 
-* A key can be anything (string, number, function, object etc.) except for `undefined` or `null`. These restrictions are used since many methods:
+* A key can be anything (string, number, function, object etc.) except `undefined` and `null`. The reasons for the restrictions:
 
-    * have a default value for an index/key that is used if an argument is omitted or is `undefined`.
-
-    * use `null` to indicate that all indices of a dimension should be used
+    * keys are frequently passed as arguments, but most methods interpret `undefined` as an omitted argument (and use a default value if appropriate)
+    
+    * `null` can be passed instead of indices/keys to many methods to indicate that all indices/keys of a dimension should be used
 
 * Keys on the same dimension must be unique (internally, they are the keys of a [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)).
 
