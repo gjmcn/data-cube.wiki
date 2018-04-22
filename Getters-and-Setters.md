@@ -48,7 +48,7 @@ Returns the modified cube.
 
 ---
 
-**square brackets:** `someCube[index] = val`
+<a name="square_brackets" href="#square_brackets">#</a> **square brackets:** `someCube[index] = val`
 
 Square brackets work as normal when getting/setting entries. `index` is a vector index; neither negative indices nor keys can be used. For example, `x['k']` (or `x.k`) will get property `k` of the array instance rather than use `k` as a row, column or page key to look up an entry.
 
