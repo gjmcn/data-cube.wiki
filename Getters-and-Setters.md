@@ -184,7 +184,9 @@ Returns the modified cube.
 
 Returns a cube containing the specified rows (`r`), columns (`c`) and pages (`p`).
 
-Pass `null` to indicate that all indices of a given dimension should be used.
+`r`, `c` and `p` can be indices/keys or Boolean indices. If e.g. `c` contains Boolean indices, it must have the same number of entries as the original array has columns.
+
+Pass `null` to indicate that all indices/keys of a given dimension should be used.
 
 ---
 
