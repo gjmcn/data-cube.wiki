@@ -14,6 +14,8 @@ Get or set a single entry.
 
 When passing indices/keys, the argument can be a 1-entry array or a single index/key.
 
+Where `0` is shown as the default index, the first row/col/page is used by default regardless of whether a dimension has indices or keys.
+
 ---
 
 <a name="method_at" href="#method_at">#</a> **at:** `Array.prototype.at(r = 0, c = 0, p = 0)` **--- to do ---**
@@ -70,11 +72,13 @@ When passing indices/keys, the argument can be an array or a single index/key.
 
 Returns a new array (so no keys or labels).
 
-If `i` is omitted, the result has the same entries as the original array. Otherwise, the result contains only the entries specifed by `i`:
+If `i` is omitted, the result has the same entries as the original array. Otherwise, the result contains the entries specified by `i`:
 
-* Indices in `i` are vector indices.
+* vector indices: `i` (or each entry of `i`) must be a valid vector index; negative indices count back from the largest valid vector index
 
-* Keys in `i` are row keys; entries are taken from the first column and first page.
+* Boolean indices: `i` must have the same number of entries as the original array
+
+Dimensions of the original array may have keys. However, keys cannot be used for `i` since `vec` is based on vector indices rather than rows, columns and pages.
 
 ---
 
