@@ -2,9 +2,9 @@
 Many methods combine each entry of the original array with the corresponding entry of an argument (or arguments). When this is the case, the argument must be a singleton (see below) or have the same number of entries as the original array. Unless stated otherwise in a method's documentation, the shape of the argument is not important:
 
 ```js
-v = [3,4];              //-> vector
-rv = [5,6].$shape(1);   //-> 'row vector'
-v.add(rv);              //-> [8,10], vector
+let v = [3,4];              //-> vector
+let rv = [5,6].$shape(1);   //-> 'row vector'
+v.add(rv);                  //-> [8,10], vector
 ```
 
 ## Broadcasting
@@ -33,8 +33,8 @@ Also, when passed a truthy second argument, operator-like methods return an arra
 Except for [[concatenation|Basic#method_concatenate]], DataCube only broadcasts singletons. Use `to` in other cases:
 
 ```js
-v = [3,4];                 //vector
-m = [5,6,7,8].$shape(2);   //2-by-2 matrix
-v.add(m);                  //-> error: shape mismatch
-v.to(m).add(m)             //add v to each column of m
+let v = [3,4];                 //vector
+let m = [5,6,7,8].$shape(2);   //2-by-2 matrix
+v.add(m);                      //-> error: shape mismatch
+v.to(m).add(m)                 //add v to each column of m
 ```
