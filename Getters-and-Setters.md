@@ -4,7 +4,12 @@ Setters return the modified cube; this allows setters to be chained.
 
 A setter takes the same arguments as the corresponding getter, plus one additional argument: the new value for the thing being set. A setter always uses the last argument passed as the new value; this allows getter arguments to be omitted. The default value for each omitted argument is used correctly, even when the new value is passed in an omitted argument's slot.
 
-Note: the following [[query|Query]] methods are also getters/setters: [[where|Query#method_where]], [[$where|Query#method_set_where]], [[unless|Query#method_unless]], [[$unless|Query#method_set_unless]].
+Notes:
+
+* For the methods in this section that have `0` as the default index, the first row/col/page is used by default even when the corresponding dimension has keys. Similarly, if `-1` is the default, the last row/col/page is used.
+Passing `0` or `-1` explicitly for dimensions that have keys will not produce this behavior &mdash; `0` and `-1` will be used as keys.
+
+* The following [[query|Query]] methods are also getters/setters: [[where|Query#method_where]], [[$where|Query#method_set_where]], [[unless|Query#method_unless]], [[$unless|Query#method_set_unless]].
 
 ---
 
@@ -13,8 +18,6 @@ Note: the following [[query|Query]] methods are also getters/setters: [[where|Qu
 Get or set a single entry.
 
 When passing indices/keys, the argument can be a 1-entry array or a single index/key.
-
-Where `0` is shown as the default index, the first row/col/page is used by default regardless of whether a dimension has indices or keys.
 
 ---
 
@@ -78,7 +81,7 @@ If `i` is omitted, the result has the same entries as the original array. Otherw
 
 * Boolean indices: `i` must have the same number of entries as the original array
 
-Dimensions of the original array may have keys. However, keys cannot be used for `i` since `vec` is based on vector indices rather than rows, columns and pages.
+Regardless of whether the original array has keys, `i` cannot contain keys since `vec` is based on vector indices rather than rows, columns and pages.
 
 ---
 
@@ -121,48 +124,59 @@ When passing indices/keys, the argument can be an array or a single index/key.
 ---
 
 <a name="method_row" href="#method_row">#</a> **--- to do ---**<br>
-**row:** `Array.prototype.row(s, f)`<br>
-**col:** `Array.prototype.col(s, f)`<br>
-**page:** `Array.prototype.page(s, f)`
+**row:** `Array.prototype.row(j, drop)`<br>
+**col:** `Array.prototype.col(j, drop)`<br>
+**page:** `Array.prototype.page(j, drop)`
 
 Returns a cube containing the specified rows, columns or pages.
 
-If `f` is omitted  (or `undefined`) `s` is the indices/keys of the rows, columns or pages to get.
+`j` specifies the keys/indices of the rows, columns or pages to get. Alternatively, `j` can contain Boolean indices. In this case, the number of entries of `j` must be equal to the length of the given dimension.
 
-If `f` is passed, both `s` and `f` are treated as singletons and the contiguous slice of rows/columns/pages from `s` to `f` *inclusive* is returned. Pass `-1` as `f` to get the slice from `s` to the end of the relevant dimension. 
+If `drop` is truthy, the returned cube does not contain any keys or labels. Common uses of `drop` are:
+
+* to improve performance
+
+* if the returned cube would otherwise have a duplicate key:
+  ```js
+  let color = Array.fromObject({red:'#f32', blue:'#12f'});
+  color.row(['red','blue','blue']);         //-> duplicate key error
+  color.row(['red','blue','blue'], true);   //-> ['#f32','#12f','#12f']
+  ```
 
 ---
 
 <a name="method_set_row" href="#method_set_row">#</a> **--- to do ---**<br>
-**$row:** `Array.prototype.$row(s, f, val)`<br>
-**$col:** `Array.prototype.$col(s, f, val)`<br>
-**$page:** `Array.prototype.$page(s, f, val)`
+**$row:** `Array.prototype.$row(j, wrap, val)`<br>
+**$col:** `Array.prototype.$col(j, wrap, val)`<br>
+**$page:** `Array.prototype.$page(j, wrap, val)`
 
 Set rows, columns or pages (see `row`, `col` and `page`) to `val`.
 
 `val` is broadcast.
 
+`wrap` is ignored and is only included above for consistency &mdash; setters always take the same arguments as getters plus the new value. In practice, `row`, `col` and `page` are called with two arguments and the method description is effectively `Array.prototype.$row(j, val)`.
+
 Returns the modified cube.
 
 ---
 
-<a name="method_not_row" href="#method_not_row">#</a> **--- to do ---**<br>
-**notRow:** `Array.prototype.notRow(s, f)`<br>
-**notCol:** `Array.prototype.notCol(s, f)`<br>
-**notPage:** `Array.prototype.notPage(s, f)`<br>
-**$notRow:** `Array.prototype.$notRow(s, f, val)`<br>
-**$notCol:** `Array.prototype.$notCol(s, f, val)`<br>
-**$notPage:**`Array.prototype.$notPage(s, f, val)`
+<a name="method_piece" href="#method_piece">#</a> **piece:** `Array.prototype.piece(dim = 0, s, f = -1)` **--- to do ---**
 
-Each method behaves like the corresponding method without the 'not' (e.g. `row` for `notRow`), but acts on whatever that corresponding method would not have selected.
+Returns a cube containing the slice of the original array from index/key `s` to index/key `f` *inclusive* on dimension `dim`.
 
-Example:
+`s` and `f` must be a singletons &mdash; an individual index/key or a 1-entry array.
 
-```js
-x = [5,6,7,8,9];
-x.row([0,2]);      //-> [5,7]
-x.notRow([0,2]);   //-> [6,8,9]
-```
+Negative indices can be used as normal.
+
+---
+
+<a name="method_$piece" href="#method_$piece">#</a> **$piece:** `Array.prototype.$piece(dim = 0, s, f = -1, val)` **--- to do ---**
+
+Set the subcube selected by `piece` to `val`.
+
+`val` is broadcast.
+
+Returns the modified cube.
 
 ---
 
