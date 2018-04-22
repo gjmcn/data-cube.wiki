@@ -1,33 +1,25 @@
 ## Indices and Keys
+Rows, columns and pages are referred to by index by default. Negative indices count back from the end of the relevant dimension.
 
-Rows, columns and pages can be referred to by their index or their key (if the given dimension has been given keys). Most methods can be passed indices or keys; the following rules apply:
+If a dimension is given keys, these are used instead of indices. 
 
-* A number is treated as an index; anything else is treated as a string key.
+Notes:
 
-* An index must be an integer. Negative integers count back from the end of the relevant dimension.
-
-* Unless otherwise stated, methods throw an error if passed an unused index or key.
-
-**Important:** some methods do not follow these rules. See the documentation on individual methods for details.
-
-Other notes on indices and keys:
-
-* When multiple indices/keys are passed in an array (e.g. `x.row([2,4,9])`), the shape of the array is unimportant.
-
-* Since indices are numbers and keys are strings, a key can be e.g. `'2'` and need not correspond to the index `2`.
-
-* Keys on the same dimension must be unique (after conversion to strings).
-
-* Keys are not tied to indices. For example, if the rows of a cube are reordered, the row keys are reordered likewise.
-
-* The strings `'undefined'` and `'null'` are valid keys. However, passing `undefined` or `null` as a key to methods may not have the desired effect. In particular, many methods:
+* A key can be anything (string, number, function, object etc.) except for `undefined` or `null`. These restrictions are used since many methods:
 
     * have a default value for an index/key that is used if an argument is omitted or is `undefined`.
 
     * use `null` to indicate that all indices of a dimension should be used 
 
-  To avoid confusion, pass the strings `'undefined'` and `'null'` when using them as keys.
+* Keys on the same dimension must be unique (internally, they are the keys of a [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)).
+
+* Integers can be used as keys, but will no longer behave as indices. For example, if `2` is used as a row key, it need not correspond to row 2. Similarly, `-2` could be used, but need not correspond to the penulitimate row.
+
+* Unless otherwise stated, methods throw an error if passed an unused index or key.
+
+* When multiple indices/keys are passed in an array (e.g. `x.row([2,4,9])`), the shape of the array is unimportant.
+
+* Use [[delete|Getters-and-Setters#method_delete]] to remove keys and revert to using indices.
 
 ## Labels
-
-Each dimension can have a string label. Labels are useful for keeping track of what each dimension represents and also, when printing or plotting cubes. However, labels are not used to the same extent that keys are. Whereas (many) methods will accept keys instead of indices, methods will not accept a dimension's label instead of its number.
+Each dimension can have a string label. Labels are useful for keeping track of what each dimension represents and also, for printing and plotting cubes. However, labels are not used to the same extent that keys are. Whereas keys replace indices, labels *do not* replace dimension numbers &mdash; i.e. methods will not accept a dimension's label instead of its number.
