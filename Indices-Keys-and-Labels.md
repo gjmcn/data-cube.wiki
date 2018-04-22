@@ -9,7 +9,7 @@ Notes:
 
     * have a default value for an index/key that is used if an argument is omitted or is `undefined`.
 
-    * use `null` to indicate that all indices of a dimension should be used 
+    * use `null` to indicate that all indices of a dimension should be used
 
 * Keys on the same dimension must be unique (internally, they are the keys of a [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)).
 
@@ -18,6 +18,16 @@ Notes:
 * Unless otherwise stated, methods throw an error if passed an unused index or key.
 
 * When multiple indices/keys are passed in an array (e.g. `x.row([2,4,9])`), the shape of the array is unimportant.
+
+* Many methods can be passed a single key or multiple keys in an array. With these methods, be careful when using arrays as keys (which is rare in practice):
+
+  ```js
+  let k = ['a','b'];
+  x.row('a');       //-> row with key 'a'
+  x.row(k);         //-> rows with keys 'a' and 'b'
+  x.row([k]);       //-> row with key k
+  x.row([k,'c']);   //-> rows with keys k and 'c'  
+  ``` 
 
 * Use [[delete|Getters-and-Setters#method_delete]] to remove keys and revert to using indices.
 
