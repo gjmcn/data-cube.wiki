@@ -1,5 +1,5 @@
 ## Arguments
-Many methods combine each entry of an argument with the corresponding entry of the original array. When this is the case, the argument must have the same number of entries as the original array, but (unless stated otherwise in a method's documentation) the shape of the argument is not important:
+Many methods combine each entry of the original array with the corresponding entry of an argument (or arguments). When this is the case, the argument must be a singleton (see below) or have the same number of entries as the original array. Unless stated otherwise in a method's documentation, the shape of the argument is not important:
 
 ```js
 v = [3,4];              //-> vector
