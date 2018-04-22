@@ -1,7 +1,7 @@
 **Introduction**<br>
 &nbsp;&nbsp;[[Home|Home]]<br>
-&nbsp;&nbsp;[[Arguments and Broadcasting|Arguments and Broadcasting]]<br>
 &nbsp;&nbsp;[[Indices, Keys and Labels|Indices-Keys-and-Labels]]<br>
+&nbsp;&nbsp;[[Arguments and Broadcasting|Arguments and Broadcasting]]<br>
 &nbsp;&nbsp;[[Implementation|Implementation]]<br>
 **Documentation**<br>
 &nbsp;&nbsp;[[Create, Copy and Convert|Create-Copy-and-Convert]]<br>
