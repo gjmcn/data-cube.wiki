@@ -1,15 +1,19 @@
 ## Indices and Keys
-Rows, columns and pages are referred to by index by default. Negative indices count back from the end of the relevant dimension.
+Rows, columns and pages are referred to by their (integer) index by default. Negative indices count back from the end of the relevant dimension.
 
 If a dimension is given keys, these are used instead of indices (though [[square brackets|Getters-and-Setters#square_brackets]] always use indices).
 
+Boolean indices can also be used where appropriate &mdash; regardless of whether or not a dimension has keys.
+
 Notes:
 
-* A key can be anything (string, number, function, object etc.) except `undefined` and `null`. The reasons for the restrictions:
+* A key can be anything (string, number, function, object etc.) except `undefined`, `null`, `true` or `false`. The reasons for the restrictions:
 
     * keys are frequently passed as arguments, but most methods interpret `undefined` as an omitted argument (and use a default value if appropriate)
     
     * `null` can be passed instead of indices/keys to many methods to indicate that all indices/keys of a dimension should be used
+
+    * `true` and `false` are interpreted as Boolean indices by methods that can use these
 
 * Keys on the same dimension must be unique (internally, they are the keys of a [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)).
 
