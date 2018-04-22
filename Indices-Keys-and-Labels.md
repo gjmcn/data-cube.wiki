@@ -1,7 +1,7 @@
 ## Indices and Keys
 Rows, columns and pages are referred to by index by default. Negative indices count back from the end of the relevant dimension.
 
-If a dimension is given keys, these are used instead of indices. 
+If a dimension is given keys, these are used instead of indices (though [[square brackets|Getters-and-Setters#square_brackets]] always use indices).
 
 Notes:
 
