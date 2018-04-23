@@ -95,7 +95,7 @@ Example:
 
 <a name="method_sew" href="#method_sew">#</a> **sew:** `Array.prototype.sew(arg0, arg1, arg2, ...)` **--- to do ---**
 
-`sew` is a convenience method: `x.sew(arg0,arg1,arg2)` is equivalent to  `x.add(arg0).add(arg1).add(arg2)`.
+`sew` is a convenience method: `x.sew(arg0, arg1, arg2)` is equivalent to  `x.add(arg0).add(arg1).add(arg2)`.
 
 Example:
 
@@ -160,11 +160,11 @@ y.$prop(0, 11, 1, [12,13]);   //-> [[11,12], [11,13,8]]
 
 ---
 
-<a name="method_do" href="#method_do">#</a> **do:** `Array.prototype.do(f)` **--- to do ---**
+<a name="method_cap" href="#method_cap">#</a> **cap:** `Array.prototype.cap(f)` **--- to do ---**
 
-As the native array method `map`, but:
+'cube-map'. As the native array method `map`, but:
 
-* `do` returns a cube with the same shape, keys and labels as the original array.
+* `cap` returns a cube with the same shape, keys and labels as the original array.
 
 * `map` returns a non-cube array.
 
