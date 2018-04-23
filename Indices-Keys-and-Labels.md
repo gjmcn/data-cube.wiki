@@ -33,7 +33,7 @@ Notes:
   x.row([k,'c']);   //-> rows with keys k and 'c'  
   ``` 
 
-* Use [[delete|Getters-and-Setters#method_delete]] to remove keys and revert to using indices.
+* Use [[remove|Getters-and-Setters#method_remove]] to remove keys and revert to using indices.
 
 ## Labels
 Each dimension can have a string label. Labels are useful for keeping track of what each dimension represents and also, for printing and plotting cubes. However, labels are not used to the same extent that keys are. Whereas keys replace indices, labels *do not* replace dimension numbers &mdash; i.e. methods will not accept a dimension's label instead of its number.
