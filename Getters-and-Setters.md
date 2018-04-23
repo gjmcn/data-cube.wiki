@@ -160,6 +160,26 @@ Returns the modified cube.
 
 ---
 
+<a name="method_subcube" href="#method_subcube">#</a> **subcube:** `Array.prototype.subcube(r = null, c = null, p = null)` **--- to do ---**
+
+Returns a cube containing the specified rows (`r`), columns (`c`) and pages (`p`).
+
+`r`, `c` and `p` can be indices/keys or Booleans. If e.g. `c` contains Booleans, it must have the same number of entries as the original array has columns.
+
+Pass `null` to indicate that all indices/keys of a given dimension should be used.
+
+---
+
+<a name="method_set_subcube" href="#method_set_subcube">#</a> **$subcube:** `Array.prototype.$subcube(r = null, c = null, p = null, val)` **--- to do ---**
+
+Set the corresponding subcube (see `subcube`) to `val`.
+
+`val` is broadcast.
+
+Returns the modified cube.
+
+---
+
 <a name="method_piece" href="#method_piece">#</a> **piece:** `Array.prototype.piece(dim = 0, s, f = -1)` **--- to do ---**
 
 Returns a cube containing the slice of the original array from index/key `s` to index/key `f` *inclusive* on dimension `dim`.
@@ -180,19 +200,21 @@ Returns the modified cube.
 
 ---
 
-<a name="method_subcube" href="#method_subcube">#</a> **subcube:** `Array.prototype.subcube(r = null, c = null, p = null)` **--- to do ---**
+<a name="method_head_tail" href="#method_head_tail">#</a> **--- to do ---**<br>
+**head:** `Array.prototype.head(dim = 0, n = 5)`<br>
+**tail:** `Array.prototype.tail(dim = 0, n = 5)`
 
-Returns a cube containing the specified rows (`r`), columns (`c`) and pages (`p`).
+Returns a cube containing the first (`head`) or last (`tail`) `n` rows, columns or pages &mdash; `dim` specifies the dimension.
 
-`r`, `c` and `p` can be indices/keys or Booleans. If e.g. `c` contains Booleans, it must have the same number of entries as the original array has columns.
-
-Pass `null` to indicate that all indices/keys of a given dimension should be used.
+`n` must be (or convert to) a non-negative integer. All rows/columns/pages are included if `n` is greater than the length of dimension `dim`. 
 
 ---
 
-<a name="method_set_subcube" href="#method_set_subcube">#</a> **$subcube:** `Array.prototype.$subcube(r = null, c = null, p = null, val)` **--- to do ---**
+<a name="method_set_head_tail" href="#method_set_head_tail">#</a> **--- to do ---**<br>
+**$head:** `Array.prototype.$head(dim = 0, n = 5, val)`<br>
+**$tail:** `Array.prototype.$tail(dim = 0, n = 5, val)`
 
-Set the corresponding subcube (see `subcube`) to `val`.
+Set the subcube selected by `head` or `tail` to `val`.
 
 `val` is broadcast.
 
