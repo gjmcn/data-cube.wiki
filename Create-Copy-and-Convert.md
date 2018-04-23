@@ -60,14 +60,6 @@ Notes:
 
 ---
 
-<a name="method_dict" href="#method_dict">#</a> **dict:** `Array.prototype.dict(val)` **--- to do ---**
-
-Returns a vector with entries set to `val` and the entries of the original array as row keys.
-
-`val` is broadcast.
-
----
-
 <a name="method_from_object" href="#method_from_object">#</a> **fromObject:** `Array.fromObject(obj)` **--- to do ---**
 
 Returns a vector with row keys. The property names of the object `obj` are the row keys, the property values are the entries.
