@@ -62,11 +62,19 @@ Notes:
 
 <a name="method_from_object" href="#method_from_object">#</a> **fromObject:** `Array.fromObject(obj)` **--- to do ---**
 
-Returns a vector with row keys. The property names of the object `obj` are the row keys, the property values are the entries.
+Returns a dictionary. The property names of the object `obj` are the row keys, the property values are the entries.
 
 Uses `Object.getOwnPropertyNames(obj)` to get property names.
 
 `fromObject` is called as a method of `Array`, e.g. `Array.fromObject({a:5, b:6})`.
+
+---
+
+<a name="method_from_map" href="#method_from_map">#</a> **fromMap:** `Array.fromMap(mp)` **--- to do ---**
+
+Returns a dictionary. The keys of the map  `mp` are the row keys, the values are the entries.
+
+`fromMap` is called as a method of `Array`, e.g. `Array.fromMap(new Map([['a', 5], ['b', 6]]))`.
 
 ---
 
