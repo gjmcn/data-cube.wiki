@@ -70,7 +70,7 @@ These methods return a new cube.
 
 If `cb` is omitted (or `undefined`), these methods find the first/last truthy value.
 
-If passed, `cb` should be a function. These methods find the first/last value where `cb` returns truthy when applied to the value. `cb` is passed the index/key of the entry on dimension `dim` and the original array as the second and third argument respectively.
+If passed, `cb` should be a function. These methods find the first/last value where `cb` returns truthy when applied to the value. `cb` is passed the relevant index/key on dimension `dim` and the original array as the second and third argument respectively.
 
 If `location` is truthy, these methods find the index or key of the first/last truthy value rather than the value itself.
 
