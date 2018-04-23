@@ -53,38 +53,26 @@ Returns a new cube.
 ---
 
 <a name="method_min_max" href="#method_min_max">#</a>**--- to do ---**<br>
-**min:** `Array.prototype.min(dim = 0, ret = 'value')`<br>
-**max:** `Array.prototype.max(dim = 0, ret = 'value')`<br>
+**min:** `Array.prototype.min(dim = 0, location = false)`<br>
+**max:** `Array.prototype.max(dim = 0, location = false)`<br>
 
 Minimum/Maximum.
 
-`ret` specifies what should be returned:
-
-* `'value'`: minimum/maximum value
-
-* `'index'`: index of the minimum/maximum value
-
-* `'key'`: key of the minimum/maximum value
+If `location` is truthy, these methods find the index or key of the minimum/maximum value rather than the value itself.
 
 These methods return a new cube.
 
 ---
 
 <a name="method_first_last" href="#method_first_last">#</a>**--- to do ---**<br>
-**first:** `Array.prototype.first(dim = 0, cb, ret = 'value')`<br>
-**last:** `Array.prototype.last(dim = 0, cb, ret = 'value')`<br>
+**first:** `Array.prototype.first(dim = 0, cb, location = false)`<br>
+**last:** `Array.prototype.last(dim = 0, cb, location = false)`<br>
 
-If `cb` is omitted, finds the first/last truthy entry.
+If `cb` is omitted (or `undefined`), these methods find the first/last truthy value.
 
-If passed, `cb` should be a function. `first`/`last` finds the first/last entry where `cb` returns a truthy value when applied to the entry. `cb` is passed the index of the entry on dimension `dim` and the original array as the second and third argument respectively.
+If passed, `cb` should be a function. These methods find the first/last value where `cb` returns truthy when applied to the value. `cb` is passed the index/key of the entry on dimension `dim` and the original array as the second and third argument respectively.
 
-`ret` specifies what should be returned:
-
-* `'value'`: value of the found entry
-
-* `'index'`: index of the found entry
-
-* `'key'`: key of the found entry
+If `location` is truthy, these methods find the index or key of the first/last truthy value rather than the value itself.
 
 These methods return a new cube.
 
@@ -142,6 +130,6 @@ Name | Description
 `cuMin` | cumulative min
 `cuTruthy` | cumulative count truthy
 
-These methods take the dimension to work along as an argument (default `0`) and return a new cube with the same shape as the original array.
+These methods take the dimension to work along as an argument (default `0`) and return a new cube with the same shape, keys and labels as the original array.
 
 ---
