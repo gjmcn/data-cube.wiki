@@ -9,6 +9,8 @@ Notes:
 * For the methods in this section that have `0` as the default index, the first row/col/page is used by default even when the corresponding dimension has keys. Similarly, if `-1` is the default, the last row/col/page is used.
 Passing `0` or `-1` explicitly for dimensions that have keys will not produce this behavior &mdash; `0` and `-1` will be used as keys.
 
+* Subcube and entry setters do not change keys or labels.
+
 * The following [[query|Query]] methods are also getters/setters: [[where|Query#method_where]], [[$where|Query#method_set_where]], [[unless|Query#method_unless]], [[$unless|Query#method_set_unless]].
 
 ---
