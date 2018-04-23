@@ -42,17 +42,21 @@ Each entry of the returned cube is a sample from the categorical distribution `p
 
 ---
 
-<a name="method_step" href="#method_step">#</a> **step:** `Array.step(start, finish, jump = 1, unit = 'day', utc = false)` **--- to do ---**
+<a name="method_step" href="#method_step">#</a> **step:** `Array.step()` **--- to do ---**
 
-Returns an array with entries ranging from `start` to `finish` in steps of `jump`.
+The entries of the original array are interpreted as: `[start, finish, jump, unit, utc]`.
 
-`start` and `finish` must be of the same type and can be numbers, dates or strings (individual letters).
+`step` returns an array with entries ranging from `start` to `finish` in steps of `jump`.
 
-`unit` is only used with dates. Valid values are `'year'`, `'month'`, `'week'`, `'day'`, `'hour'`, `'minute'`, `'second'`, `'milli'`.
+Notes:
 
-`utc` is only used with dates. If truthy, UTC time is used; if falsy, local time is used.
+* `start` and `finish` must be of the same type and can be numbers, dates or 1-character strings from `'A'`, `'B'`, ..., `'Z'`, `'a'`, ..., `'y'`, `'z'`.
 
-`step` is called as a method of `Array`, e.g. `Array.step(1,10)`.
+* `jump` is `1` by default &mdash; i.e. if omitted or `undefined`.
+
+* `unit` (default: `'day'`)  is only used with dates. Valid values are `'year'`, `'month'`, `'week'`, `'day'`, `'hour'`, `'minute'`, `'second'`, `'milli'`.
+
+* `utc` (default: `false`) is only used with dates. If truthy, UTC time is used; if falsy, local time is used.
 
 ---
 
