@@ -240,6 +240,8 @@ Set the shape (see `shape`). The number of entries must not change.
 
 Returns an array containing the keys on dimension `dim`. The keys are in the same order as in the original array.
 
+Returns `undefined` if dimension `dim` does not have keys.
+
 ---
 
 <a name="method_set_key" href="#method_set_key">#</a> **$key** `Array.prototype.$key(dim = 0, val)` **--- to do ---**
@@ -286,11 +288,11 @@ Returns the modified cube.
 
 ---
 
-<a name="method_delete" href="#method_delete">#</a> **delete** `Array.prototype.delete(dim, what)` **--- to do ---**
+<a name="method_remove" href="#method_remove">#</a> **remove** `Array.prototype.remove(dim, what)` **--- to do ---**
 
 Remove the keys and/or label of dimension `dim`.
 
-If `dim` is `undefined` or omitted, `delete` applies to all dimensions.
+If `dim` is `undefined` or omitted, `remove` applies to all dimensions.
 
 `what` can be `'key'` or `'label'`. If `what` is omitted, the keys and the label are removed.
 
