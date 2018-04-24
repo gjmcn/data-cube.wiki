@@ -1,16 +1,10 @@
-Comparison between 'set elements' is based on string equality: entries are converted to strings and compared using `===`. For example, the following are 'string-equal':
-
-* `5` and `'5'`
-
-* `NaN` and `NaN`
-
-* `{a:5}` and `{b:6}`
+Comparison between 'set elements' is based on `===`.
 
 ---
 
 ### Basic Set Methods
 
-These methods ignore shape, keys and labels and return a new array with no duplicate entries, i.e. no entries that are string-equal to each other. The order of entries is preserved: the entries of the returned array appear in the same order as they do in the arguments (starting with the first argument). Consequently, when there are 'different duplicates' in the arguments (e.g. `5` and `'5'`), only the entry that appears first can appear in the result.
+These methods ignore shape, keys and labels and return a new array with no duplicate entries. The entries of the returned array appear in the same order as they do in the original array and the argument (starting with the original array).
 
 ---
 
@@ -38,28 +32,15 @@ If `b` is not an array, it is treated as a 1-entry array.
 
 <a name="method_is_unique" href="#method_is_unique">#</a> **isUnique:** `Array.prototype.isUnique()` **--- to do ---**
 
-Returns `true` if no two entries are string-equal to each other, otherwise returns `false`.
+Returns `true` if no two entries are equal to each other, otherwise returns `false`.
 
 ---
 
-<a name="method_is_in" href="#method_is_in">#</a> **isIn:** `Array.prototype.isIn(b)` **--- to do ---**
+<a name="method_in" href="#method_in">#</a> **in:** `Array.prototype.in(b)` **--- to do ---**
 
-Returns a new cube with boolean entries and the same shape, keys and labels as the original array. An entry of the returned cube is `true` if the corresponding entry of the original array is string-equal to any entry of `b`.
+Returns a new cube with boolean entries and the same shape, keys and labels as the original array. An entry of the returned cube is `true` if the corresponding entry of the original array is equal to any entry of `b`.
 
 If `b` is not an array, it is treated as a 1-entry array.
 
 ---
-
-<a name="method_freq" href="#method_freq">#</a> **freq:** `Array.prototype.freq(ret = 'matrix')` **--- to do ---**
-
-Count occurrences of each unique value.
-
-If `ret` is `'matrix'`, `freq` returns a 2-column matrix with column keys `'value'` and `'count'`. The entries of the `'value'` column are strings.
-
-If `ret` is `'dict'`, `freq` returns a dictionary: the row keys are the values, the entries are the counts.
-
-The rows of the returned cube are not guaranteed to be in any particular order; sort them explicitly if required.
-
----
-
 
