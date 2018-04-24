@@ -84,7 +84,7 @@ If `k` is passed, `hasKey` returns `true` if the original array has the key `k` 
 
 `k` is the (potential) key or a 1-entry array containing the key.
 
-(Note: `hasKey` cannot be used to test multiple keys; use e.g. `['a','b'].map(k => x.hasKey(0,k))` or `['a','b'].isIn(x.key())`)
+(Note: `hasKey` cannot be used to test multiple keys; use e.g. `['a','b'].map(k => x.hasKey(0,k))` or `['a','b'].in(x.key())`)
 
 ---
 
