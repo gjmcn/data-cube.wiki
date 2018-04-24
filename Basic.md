@@ -182,3 +182,15 @@ Notes:
 Returns the original array.
 
 ---
+
+<a name="method_freq" href="#method_freq">#</a> **freq:** `Array.prototype.freq(dict = false)` **--- to do ---**
+
+Count occurrences of each unique value. `===` is used to compare entries.
+
+If `dict` is falsy, `freq` returns a 2-column matrix with column keys `'value'` and `'count'`.
+
+If `dict` is truthy, `freq` returns a dictionary: the row keys are the values, the entries are the counts.
+
+The rows of the returned cube are not guaranteed to be in any particular order; sort them explicitly if required.
+
+---
