@@ -1,10 +1,14 @@
 ### Create
 
+These are the only cube methods that do not convert the original array to a cube.
+
 ---
 
 <a name="method_cube" href="#method_cube">#</a> **cube:** `Array.prototype.cube(val)` **--- to do ---**
 
-Returns a new cube with shape specified by the original array and entries set to `val`.
+Returns a new cube with shape specified by the original array: `[nRows, nColumns, nPages]`. If a dimension length is omitted or `undefined`, it defaults to 1.
+
+The entries of the returned cube are set to `val`.
 
 `val` is broadcast.
 
@@ -12,9 +16,9 @@ Returns a new cube with shape specified by the original array and entries set to
 
 <a name="method_rand" href="#method_rand">#</a> **rand:** `Array.prototype.rand(mx)` **--- to do ---**
 
-Returns a new cube with shape specified by the original array.
+Returns a new cube with shape specified by the original array: `[nRows, nColumns, nPages]`. If a dimension length is omitted or `undefined`, it defaults to 1.
 
-If called with no arguments, each entry of the returned cube is a sample from a uniform distribution: *x &isin; [0,1)*.
+If `mx` is omitted, each entry of the returned cube is a sample from a uniform distribution: *x &isin; [0,1)*.
 
 If passed, `mx` should be a positive integer. Each entry of the returned cube is a sample from a _discrete_ uniform distribution: *x &isin; {0, 1, ..., mx}*.
 
@@ -22,7 +26,7 @@ If passed, `mx` should be a positive integer. Each entry of the returned cube is
 
 <a name="method_normal" href="#method_normal">#</a> **normal:** `Array.prototype.normal(mu = 0, sigma = 1)` **--- to do ---**
 
-Returns a new cube with shape specified by the original array.
+Returns a new cube with shape specified by the original array: `[nRows, nColumns, nPages]`. If a dimension length is omitted or `undefined`, it defaults to 1.
 
 Each entry of the returned cube is a sample from a normal distribution with mean `mu` and standard deviation `sigma`.
 
@@ -30,7 +34,7 @@ Each entry of the returned cube is a sample from a normal distribution with mean
 
 <a name="method_categ" href="#method_categ">#</a> **categ:** `Array.prototype.categ(prob, ret = 'index')` **--- to do ---**
 
-Returns a new cube with shape specified by the original array.
+Returns a new cube with shape specified by the original array: `[nRows, nColumns, nPages]`. If a dimension length is omitted or `undefined`, it defaults to 1.
 
 Each entry of the returned cube is a sample from the categorical distribution `prob`. The entries of `prob` must be non-negative and finite, but need not sum to 1 since `categ` will normalize them.
 
