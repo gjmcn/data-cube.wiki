@@ -3,9 +3,7 @@ To enable writing code such as `[5,6,7,8].$shape(2)`, we add methods to the arra
 ```
 array instance
    _data_cube_  //truthy property of this name indicates a cube (boolean)
-   _r           //number of rows (integer ≥ 0)
-   _c           //number of columns (integer ≥ 0)
-   _p           //number of pages (integer ≥ 0)
+   _s           //shape, (3-entry array, integers ≥ 0)
    _k           //keys, (only exists if in use, 3-entry array)
    _l           //labels, (only exists if in use, 3-entry array)
 ```
