@@ -146,29 +146,31 @@ Notes:
 
 ---
 
-<a name="method_merge" href="#method_merge">#</a> **merge:** `Array.prototype.merge(focal, b, focal_b, ops = {join: 'inner', leftPrefix: '', rightPrefix: ''})` **--- to do ---**
+<a name="method_merge" href="#method_merge">#</a> **merge:** `Array.prototype.merge(focal, b, focal_b, ops)` **--- to do ---**
 
 Join the original array and `b` on columns `focal` and `focal_b` respectively.
 
-Pass `undefined` as `focal` or `focal_b` to use the row keys of the respective cube as the focal column. The row indices are used if the cube has no row keys.
+Pass `undefined` as `focal` or `focal_b` to use the row indices/keys of the respective cube as the focal column.
 
-The 'options' object `ops` can have the following properties:
+If passed, `ops` must be an object. It can have the following properties:
 
-* `join`: type of join; valid values are `'inner'`, `'left'`, `'right'`, `'outer'` and `'cross'` (for `'cross'`, `focal` and `focal_b` are neither used nor checked)
+* `join`: join type; valid values are `'inner'` (default), `'left'`, `'right'`, `'outer'` and `'cross'` (for `'cross'`, the values of `focal` and `focal_b` are ignored).
 
-* `leftPrefix`: column keys of the original array are given this prefix in the returned cube
+* `leftPrefix`: column indices/keys of the original array are given this prefix in the returned cube. No prefix is used by default.
 
-* `rightPrefix`: column keys of `b` are given this prefix in the returned cube
+* `rightPrefix`: column indices/keys of `b` are given this prefix in the returned cube. No prefix is used by default.
 
 Notes:
 
-* Typically, one of the focal columns will have unique entries (no two entries will be string-equal to each other), but this is not a requirement.
+* Typically, one of the focal columns will have unique entries, but this is not a requirement.
 
 * If the join type is `'cross'`, the row order of the original array and of `b` are preserved in the returned cube. This is not guaranteed for other types of join so sort the rows explicitly if required.
 
-* The prefix options can be used to avoid a duplicate key error when the original array and `b` have an identical column key.
+* If either `leftPrefix` or `rightPrefix` is used, the returned cube will have string column keys.
 
-* If the join type is `'inner'` or `'left'` and `focal_b` is `undefined` (i.e. the row keys are used as the focal column), the returned cube inherits the row keys and label of the original array.
+* `leftPrefix` and `rightPrefix` can be used to avoid a duplicate key error when the original array and `b` have one or more identical column keys.
+
+* The returned cube does not have row keys. The row keys (if they exist) of both the original array and of `b` are included as extra columns. If the returned cube has column keys, the row labels of the original array and of `b` are used as the column keys for the extra columns; if these labels do not exist, the strings `'left_row'` and `'right_row'` are used.
 
 Returns a new cube.
 
