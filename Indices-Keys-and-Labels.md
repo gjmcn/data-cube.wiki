@@ -17,7 +17,7 @@ Notes:
 
 * Keys on the same dimension must be unique (internally, they are the keys of a [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)).
 
-* Integers can be used as keys, but will no longer behave as indices. For example, if `2` is used as a row key, it need not correspond to row 2. Similarly, `-2` could be used, but need not correspond to the penulitimate row.
+* Integers can be used as keys, but will no longer behave as indices. For example, if `2` is used as a row key, it need not correspond to the third row. Similarly, `-2` could be used, but need not correspond to the penulitimate row.
 
 * Unless otherwise stated, methods throw an error if passed an unused index or key.
 
