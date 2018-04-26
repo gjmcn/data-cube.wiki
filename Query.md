@@ -1,6 +1,6 @@
 To use these methods, the original array must have at least one column and exactly one page.
 
-The first argument of each query method specifies one or more *focal columns* of the original array. Indices (positive or negative) or keys can be used to specify focal columns.
+The first argument of each query method specifies one or more *focal columns* of the original array.
 
 ---
 
@@ -44,11 +44,9 @@ When `ret` is `'tally'` or `'bin'`, each bin is described by a string. Pass a fu
 
 ---
 
-### String Equality-Based
+### Equality-Based
 
-These methods are based on string equality: entries are converted to strings and compared using `===`.
-
-Note: string equality is not used by `where`, `$where`, `unless` or `$unless` when the `allow` argument is a function.
+All equality tests use `===`.
 
 ---
 
@@ -56,9 +54,9 @@ Note: string equality is not used by `where`, `$where`, `unless` or `$unless` wh
 
 Filter rows using the focal column `focal`.
 
-If `allow` is a function, it is evaluated once for each entry in the focal column. The function is passed the entry, the row index and the original array; the corresponding row is selected if the returned value is truthy.
+If `allow` is a function, it is evaluated once for each entry in the focal column. The function is passed the entry, the row index/key and the original array; the corresponding row is selected if the returned value is truthy.
 
-If `allow` is not a function, rows of the original array with focal column entries string-equal to `allow` are selected. If `allow` is an array, rows of the original array with focal column entries string-equal to any entry of `allow` are selected.
+If `allow` is not a function, rows of the original array with focal column entries equal to `allow` are selected. If `allow` is an array, rows of the original array with focal column entries equal to any entry of `allow` are selected.
 
 Returns a new cube. The order of selected rows is preserved.
 
@@ -68,7 +66,7 @@ Returns a new cube. The order of selected rows is preserved.
 
 Set entries of the focal column `focal` for selected rows (see `where`).
 
-If `val` is a function, it is evaluated once for each selected row. The function is passed the focal column entry, the row index and the original array. The returned value is used as the new value of the focal column entry.
+If `val` is a function, it is evaluated once for each selected row. The function is passed the focal column entry, the row index/key and the original array. The returned value is used as the new value of the focal column entry.
 
 If `val` is not a function, it is used as the new value(s). `val` is broadcast to the length of `allow`: if `val` is a 1-entry array or a non-array, the same 'new value' is used for the focal column entries of all selected rows; if `val` has the same number of entries as `allow`, a different new value is associated with each entry of `allow`.
 
@@ -84,7 +82,7 @@ Same as `where` except that:
 
 * If `allow` is a function, rows are selected if the returned value is falsy.
 
-* If `allow` is not a function, rows are selected if their focal column entries are not string-equal to `allow` (or any entries of `allow` if it is an array).
+* If `allow` is not a function, rows are selected if their focal column entries are not equal to `allow` (or any entries of `allow` if it is an array).
 
 Returns a new cube.
 
@@ -116,7 +114,7 @@ Group rows on the focal columns in `focal`.
 
 `focal` can be a single column index/key or an array with up to 3 entries.
 
-A 'group' is a subset of rows of the original array the have string-equal entries in all focal columns. The subcube associated with a group does not include the focal columns.
+A 'group' is a subset of rows of the original array that have equal entries in all focal columns. The subcube associated with a group does not include the focal columns.
 
 `ret` specifies what each entry of the returned cube contains:
 
@@ -124,7 +122,7 @@ A 'group' is a subset of rows of the original array the have string-equal entrie
 
 * `'tally'`: the number of rows in the group
 
-* if `ret` is a function, it is passed the group and the corresponding values of the focal columns (as strings); the returned value is used as the entry
+* if `ret` is a function, it is passed the group and the corresponding values of the focal columns; the returned value is used as the entry
 
 Within groups, the original row order is preserved. However, the rows, columns and pages of the returned cube are not guaranteed to be in any particular order; sort them explicitly if required.
 
@@ -136,7 +134,7 @@ Within groups, the original row order is preserved. However, the rows, columns a
 
 Partition rows into groups.
 
-As `group`, but uses `category` to group the rows of the original array (rather than some columns of the array itself).
+As `group`, but uses `category` to group the rows of the original array (rather than some columns of the original array itself).
 
 `category` must have 1, 2 or 3 columns and the same number of rows as the original array. The rows of `category` correspond to the rows of the original array.
 
@@ -144,7 +142,7 @@ Notes:
 
 * As with `group`, `ret` can be  `'group'` or a function. `ret` _cannot_ be `'tally'` since e.g. `x.factor(category, 'tally')` would have no dependence on `x` &mdash; use e.g. `category.group([0,1,2], 'tally')` for this.
 
-* Use `factor` and `bin` to partition rows using bins, e.g. `x.factor(x.bin(focal, limits, 'bin'))`. 
+* Use `factor` and `bin` to partition rows into bins, e.g. `x.factor(x.bin(focal, limits, 'bin'))`. 
 
 ---
 
