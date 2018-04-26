@@ -132,7 +132,7 @@ Within groups, the original row order is preserved. However, the rows, columns a
 
 ---
 
-<a name="method_partition" href="#method_partition">#</a> **partition:** `Array.prototype.partition(category, ret = 'group')` **--- to do ---**
+<a name="method_factor" href="#method_factor">#</a> **factor:** `Array.prototype.factor(category, ret = 'group')` **--- to do ---**
 
 Partition rows into groups.
 
@@ -142,9 +142,9 @@ As `group`, but uses `category` to group the rows of the original array (rather 
 
 Notes:
 
-* As with `group`, `ret` can be  `'group'` or a function. `ret` cannot be `'tally'` since e.g. `x.partition(category, 'tally')` would have no dependence on `x` &mdash; use e.g. `category.group([0,1,2], 'tally')` for this.
+* As with `group`, `ret` can be  `'group'` or a function. `ret` _cannot_ be `'tally'` since e.g. `x.factor(category, 'tally')` would have no dependence on `x` &mdash; use e.g. `category.group([0,1,2], 'tally')` for this.
 
-* Use `partition` and `bin` to partition rows based on bin limits, e.g. `x.partition(x.bin(focal, limits, 'index'))`. 
+* Use `factor` and `bin` to partition rows using bins, e.g. `x.factor(x.bin(focal, limits, 'bin'))`. 
 
 ---
 
