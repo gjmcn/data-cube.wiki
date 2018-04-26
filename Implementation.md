@@ -2,10 +2,10 @@ To enable writing code such as `[5,6,7,8].$shape(2)`, we add methods to the arra
 
 ```
 array instance
-   _data_cube_  //truthy property of this name indicates a cube (boolean)
-   _s           //shape, (3-entry array, integers ≥ 0)
-   _k           //keys, (only exists if in use, 3-entry array)
-   _l           //labels, (only exists if in use, 3-entry array)
+    _data_cube   //truthy property of this name indicates a cube (boolean)
+    _s           //shape, (3-entry array, integers ≥ 0)
+    _k           //keys, (only exists if in use, 3-entry array)
+    _l           //labels, (only exists if in use, 3-entry array)
 ```
 
 The property `_k` only exists if at least one dimension has keys. Each entry of the array `_k` is either `undefined` (the dimension has no keys) or a map. The keys of the map are the keys for the given dimension; the values are the corresponding indices.
