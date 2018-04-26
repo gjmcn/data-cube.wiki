@@ -182,7 +182,7 @@ Returns the modified cube.
 
 ---
 
-<a name="method_piece" href="#method_piece">#</a> **piece:** `Array.prototype.piece(dim = 0, s, f = -1)` **--- to do ---**
+<a name="method_part" href="#method_part">#</a> **part:** `Array.prototype.part(dim = 0, s, f = -1)` **--- to do ---**
 
 Returns a cube containing the slice of the original array from index/key `s` to index/key `f` *inclusive* on dimension `dim`.
 
@@ -192,9 +192,9 @@ Negative indices can be used as normal.
 
 ---
 
-<a name="method_$piece" href="#method_$piece">#</a> **$piece:** `Array.prototype.$piece(dim = 0, s, f = -1, val)` **--- to do ---**
+<a name="method_set_part" href="#method_set_part">#</a> **$part:** `Array.prototype.$part(dim = 0, s, f = -1, val)` **--- to do ---**
 
-Set the subcube selected by `piece` to `val`.
+Set the subcube selected by `part` to `val`.
 
 `val` is broadcast.
 
