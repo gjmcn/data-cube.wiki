@@ -22,8 +22,6 @@ Remove duplicates.
 
 Standard set theory: intersection (`inter`), union (`union`), difference (`diff`) and symmetric difference (`symmDiff`).
 
-If `b` is not an array, it is treated as a 1-entry array.
-
 ---
 
 ### Other
@@ -39,8 +37,6 @@ Returns `true` if no two entries are equal to each other, otherwise returns `fal
 <a name="method_in" href="#method_in">#</a> **in:** `Array.prototype.in(b)` **--- to do ---**
 
 Returns a new cube with boolean entries and the same shape, keys and labels as the original array. An entry of the returned cube is `true` if the corresponding entry of the original array is equal to any entry of `b`.
-
-If `b` is not an array, it is treated as a 1-entry array.
 
 ---
 
