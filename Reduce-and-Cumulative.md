@@ -46,7 +46,7 @@ Returns a new cube.
 
 <a name="method_fuse" href="#method_fuse">#</a> **fuse:** `Array.prototype.fuse(dim = 0, sep = ',')` **--- to do ---**
 
-Like the native array method `join`, but works along a given dimension.
+Like the native array method [join](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join), but works along a given dimension.
 
 Returns a new cube.
 
@@ -104,7 +104,7 @@ These methods do not typically reduce the length of the relevant dimension to 1.
 
 Quantiles corresponding to the probabilities `prob`.
 
-`quantile` throws an error if any values are (or convert to) `NaN`.
+`quantile` throws an error if any values of the original array are (or convert to) `NaN`.
 
 Returns a new cube.
 
