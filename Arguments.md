@@ -23,7 +23,7 @@ Note that on the final line above, `[y]` is unwrapped to the singleton (in this 
 
 The behavior described above applies to most methods. There are cases where an array argument is automatically treated as a singleton rather than a list of values &mdash; and where the shape, keys and labels of the argument are important. These cases are normally intuitive. For example, when joining two tables with [[merge|Query#method_merge]] or when using the [data-cube-linear-algebra](https://github.com/gjmcn/data-cube-linear-algebra) package.
 
-##Corresponding Entries
+## Corresponding Entries
 Many methods combine each entry of the original array with the corresponding entry of an argument (or arguments). When this is the case, the argument must be a singleton (see broadcasting below) or have the same number of entries as the original array. Recall that (unless stated otherwise in a method's documentation) the shape of an argument is not important:
 
 ```js
