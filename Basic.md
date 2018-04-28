@@ -87,9 +87,9 @@ If `k` is passed, `hasKey` returns `true` if the original array has the key `k` 
 ---
 
 <a name="method_concatenate" href="#method_concatenate">#</a> **--- to do ---**<br>
-**r:** `Array.prototype.r(arg_0, arg_1, arg_2, ...)`<br>
-**c:** `Array.prototype.c(arg_0, arg_1, arg_2, ...)`<br>
-**p:** `Array.prototype.p(arg_0, arg_1, arg_2, ...)`
+**r:** `Array.prototype.r(arg0, arg1, arg2, ...)`<br>
+**c:** `Array.prototype.c(arg0, arg1, arg2, ...)`<br>
+**p:** `Array.prototype.p(arg0, arg1, arg2, ...)`
 
 Concatenate rows (`r`), columns (`c`) or pages (`p`).
 
