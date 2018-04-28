@@ -3,7 +3,7 @@
 &nbsp;&nbsp;[[Indices, Keys and Labels|Indices-Keys-and-Labels]]<br>
 &nbsp;&nbsp;[[Arguments|Arguments]]<br>
 &nbsp;&nbsp;[[Implementation|Implementation]]<br>
-**Documentation**<br>
+**Methods**<br>
 &nbsp;&nbsp;[[Create, Copy and Convert|Create-Copy-and-Convert]]<br>
 &nbsp;&nbsp;[[Basic|Basic]]<br>
 &nbsp;&nbsp;[[Getters and Setters|Getters-and-Setters]]<br>
