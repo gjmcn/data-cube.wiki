@@ -17,10 +17,6 @@ Passing `0` or `-1` explicitly for dimensions that have keys will not produce th
 
 ### Individual Entries
 
-Get or set a single entry.
-
-When passing indices/keys, the argument can be a 1-entry array or a single index/key.
-
 ---
 
 <a name="method_at" href="#method_at">#</a> **at:** `Array.prototype.at(r = 0, c = 0, p = 0)` **--- to do ---**
@@ -55,21 +51,19 @@ Returns the modified cube.
 
 ---
 
-<a name="square_brackets" href="#square_brackets">#</a> **square brackets:** `someCube[index] = val`
+<a name="square_brackets" href="#square_brackets">#</a> **square brackets**
 
-Square brackets work as normal when getting/setting entries. `index` is a vector index; neither negative indices nor keys can be used. For example, `x['k']` (or `x.k`) will get property `k` of the array instance rather than use `k` as a row, column or page key to look up an entry.
+Square brackets work as normal when getting/setting entries: a (non-negative) vector index is used; keys cannot be used &mdash; `x['k']` (or `x.k`) will get property `k` of the array instance rather than use `k` as a row, column or page key to look up an entry. Also, singletons that are 1-entry arrays are not unwrapped &mdash; `x[7]` and `x[[7]]` are not equivalent.
 
-New properties (entries or otherwise) cannot be added to a cube. Given a cube `x` with 3 entries, setting `x[5] = 99` will not change the cube and will not produce an error. For a non-cube array, `x[5] = 99` will have the standard effect: the length of the array will be increased to 6 and the final entry will be 99. Using square brackets to get a non-existent entry will return `undefined` for both cubes and non-cube arrays.
+New entries cannot be added to a cube. Given a cube `x` with 3 entries, setting `x[5] = 99` will not change the cube and will not produce an error. For a non-cube array, `x[5] = 99` will have the standard effect: the length of the array will be increased to 6 and the final entry will be 99. Using square brackets to get a non-existent entry will return `undefined` for both cubes and non-cube arrays.
+
+New non-entry properties can be added to a cube. For example, `x['a'] = 99` (or `x.a = 99`) will work as normal. 
 
 Square brackets are faster than `at`, `$at`, `pat`, `$pat`.
 
 ---
 
 ### Multiple Entries
-
-Get or set multiple entries.
-
-When passing indices/keys, the argument can be an array or a single index/key.
 
 ---
 
@@ -119,10 +113,6 @@ Returns the modified cube.
 
 ### Subcubes
 
-Get or set a subcube.
-
-When passing indices/keys, the argument can be an array or a single index/key.
-
 ---
 
 <a name="method_row" href="#method_row">#</a> **--- to do ---**<br>
@@ -141,22 +131,22 @@ If `drop` is truthy, the returned cube does not contain any keys or labels. Comm
 * if the returned cube would otherwise have a duplicate key:
   ```js
   let color = Array.fromObject({red:'#f32', blue:'#12f'});
-  color.row(['red','blue','blue']);         //-> duplicate key error
-  color.row(['red','blue','blue'], true);   //-> ['#f32','#12f','#12f']
+  color.row(['red','blue','blue']);           //-> duplicate key error
+  color.row(['red','blue','blue'], 'drop');   //-> ['#f32','#12f','#12f']
   ```
 
 ---
 
 <a name="method_set_row" href="#method_set_row">#</a> **--- to do ---**<br>
-**$row:** `Array.prototype.$row(j, wrap, val)`<br>
-**$col:** `Array.prototype.$col(j, wrap, val)`<br>
-**$page:** `Array.prototype.$page(j, wrap, val)`
+**$row:** `Array.prototype.$row(j, drop, val)`<br>
+**$col:** `Array.prototype.$col(j, drop, val)`<br>
+**$page:** `Array.prototype.$page(j, drop, val)`
 
 Set rows, columns or pages (see `row`, `col` and `page`) to `val`.
 
 `val` is broadcast.
 
-`wrap` is ignored and is only included above for consistency &mdash; setters always take the same arguments as getters plus the new value. In practice, `row`, `col` and `page` are called with two arguments and the method description is effectively `Array.prototype.$row(j, val)`.
+`drop` is ignored and is only included for consistency &mdash; a setter always takes the same arguments as the corresponding getter plus the new value. In practice, `row`, `col` and `page` are called with two arguments and the method description is effectively `Array.prototype.$row(j, val)`.
 
 Returns the modified cube.
 
@@ -185,10 +175,6 @@ Returns the modified cube.
 <a name="method_part" href="#method_part">#</a> **part:** `Array.prototype.part(dim = 0, s, f = -1)` **--- to do ---**
 
 Returns a cube containing the slice of the original array from index/key `s` to index/key `f` *inclusive* on dimension `dim`.
-
-`s` and `f` must be a singletons &mdash; an individual index/key or a 1-entry array.
-
-Negative indices can be used as normal.
 
 ---
 
@@ -242,15 +228,11 @@ Set the shape (see `shape`). The number of entries must not change.
 
 * omitted (or `undefined`): the number of rows is set to the number of entries; the number of columns and number of pages are set to `1`
 
-* non-array: the number of rows is set to `shp`; the number of pages is set to `1`; the number of columns is set automatically (to ensure that the number of entries does not change)
-
-* 1-entry array: the number of rows is set to the entry of `shp`; the number of pages is set to `1`; the number of columns is set automatically
+* a singleton: the number of rows is set to the value of `shp`; the number of pages is set to `1`; the number of columns is set automatically (to ensure that the number of entries does not change)
 
 * 2-entry array: the number of rows and columns are set to the entries of `shp`; the number of pages is set automatically
 
 * 3-entry array: the number of rows, columns and pages are set to the entries of `shp` 
-
-`shp` (or its entries) are converted to numbers.
 
 `$shape` removes all keys and labels and returns the modified cube.
 
@@ -315,6 +297,8 @@ Returns the modified cube.
 <a name="method_remove" href="#method_remove">#</a> **remove** `Array.prototype.remove(dim, what)` **--- to do ---**
 
 Remove the keys and/or label of dimension `dim`.
+
+Both arguments must be singletons.
 
 If `dim` is `undefined` or omitted, `remove` applies to all dimensions.
 
