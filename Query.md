@@ -12,8 +12,6 @@ The first argument of each query method specifies one or more *focal columns* of
 
 Sort rows based on the focal columns in `focal`.
 
-`focal` can be a single column index/key or an array.
-
 `how` can be `'asc'` (ascending) or `'desc'` (descending) or a comparison function (see [[order|Basic#method_order]]). Each focal column is subject to the type constraints enforced by `order`. The constraints only apply within focal columns that do not use a comparison function and different focal columns can be of different types.
 
 `how` is broadcast to the length of `focal`.
@@ -26,7 +24,7 @@ Returns a new cube.
 
 Bin rows.
 
-`focal` specifies the columns to be binned. `focal` can be a single column index/key or an array. If `focal` is `null`, all columns are included.
+`focal` specifies the columns to be binned. If `focal` is `null`, all columns are included.
 
 `limits` is an array of bin limits. The first bin includes its lower and upper limits; the other bins include their upper limit, but not their lower limit.
 
@@ -54,9 +52,9 @@ All equality tests use `===`.
 
 Filter rows using the focal column `focal`.
 
-If `allow` is a function, it is evaluated once for each entry in the focal column. The function is passed the entry, the row index/key and the original array; the corresponding row is selected if the returned value is truthy.
+If `allow` is a function (must be a singleton), it is evaluated once for each entry in the focal column. The function is passed the entry, the row index/key and the original array; the corresponding row is selected if the returned value is truthy.
 
-If `allow` is not a function, rows of the original array with focal column entries equal to `allow` are selected. If `allow` is an array, rows of the original array with focal column entries equal to any entry of `allow` are selected.
+If `allow` is not a function, rows of the original array with focal column entries equal to any entry of `allow` are selected.
 
 Returns a new cube. The order of selected rows is preserved.
 
@@ -68,7 +66,7 @@ Set entries of the focal column `focal` for selected rows (see `where`).
 
 If `val` is a function, it is evaluated once for each selected row. The function is passed the focal column entry, the row index/key and the original array. The returned value is used as the new value of the focal column entry.
 
-If `val` is not a function, it is used as the new value(s). `val` is broadcast to the length of `allow`: if `val` is a 1-entry array or a non-array, the same 'new value' is used for the focal column entries of all selected rows; if `val` has the same number of entries as `allow`, a different new value is associated with each entry of `allow`.
+If `val` is not a function, it is used as the new value(s). `val` is broadcast to the length of `allow`.
 
 Returns the modified cube.
 
@@ -82,7 +80,7 @@ Same as `where` except that:
 
 * If `allow` is a function, rows are selected if the returned value is falsy.
 
-* If `allow` is not a function, rows are selected if their focal column entries are not equal to `allow` (or any entries of `allow` if it is an array).
+* If `allow` is not a function, rows of the original array with focal column entries not equal to any entry of `allow` are selected.
 
 Returns a new cube.
 
@@ -92,7 +90,7 @@ Returns a new cube.
 
 Set entries of the focal column `focal` for selected rows (see `unless`).
 
-`val` behaves as in `$where`, except that with `$unless`, `val` cannot be an array with multiple entries.
+`val` behaves as in `$where`, except that with `$unless`, `val` must be a singleton.
 
 Returns the modified cube.
 
@@ -102,7 +100,7 @@ Returns the modified cube.
 
 Count occurrences of each unique value in the focal columns `focal`.
 
-`focal` can be a single column index/key or an array. If `focal` is `null`, all columns are included.
+If `focal` is `null`, all columns are included.
 
 The rows of the returned cube are not guaranteed to be in any particular order; sort them explicitly if required.
 
@@ -112,7 +110,7 @@ The rows of the returned cube are not guaranteed to be in any particular order; 
 
 Group rows on the focal columns in `focal`.
 
-`focal` can be a single column index/key or an array with up to 3 entries.
+`focal` can have up to 3 entries.
 
 A 'group' is a subset of rows of the original array that have equal entries in all focal columns. The subcube associated with a group does not include the focal columns.
 
