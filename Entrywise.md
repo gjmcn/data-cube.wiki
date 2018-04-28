@@ -1,4 +1,4 @@
-Entrywise methods return a new cube with the same shape, keys and labels as the original (though [[operator-like methods|Entrywise#method_op_like]] can behave differently).
+Entrywise methods return a new cube with the same shape, keys and labels as the original array (though [[operator-like|Entrywise#method_op_like]] methods can behave differently).
 
 ---
 
@@ -107,7 +107,7 @@ Example:
 
 <a name="method_method" href="#method_method">#</a> **method:** `Array.prototype.method(name, arg1, arg2, arg3, ...)` **--- to do ---**
 
-Call the method `name` of each entry of an array. `arg1`, `arg2`, `arg3`, ... are passed to the named method.
+Call method `name` of each entry of the original array. `arg1`, `arg2`, `arg3`, ... are passed to the named method.
 
 All arguments except `name` are broadcast:
 
@@ -136,15 +136,13 @@ Often used with an array-of-objects or an array-of-arrays.
 
 ---
 
-<a name="method_set_prop" href="#method_set_prop">#</a> **$prop:** `Array.prototype.$prop(name_0, val_1, name_1, val_1, ...)` **--- to do ---**
+<a name="method_set_prop" href="#method_set_prop">#</a> **$prop:** `Array.prototype.$prop(name0, val1, name1, val1, ...)` **--- to do ---**
 
-Set the property `name_0` inside each entry to `val_0`, and the property `name_1` to `val_1`, ...
+Set the property `name0` inside each entry to `val0`, and the property `name1` to `val1`, ...
 
 Often used with an array-of-objects or an array-of-arrays.
 
 All arguments are broadcast.
-
-`$prop` 'looks inside' `val_0`, `val_1`, ... if they are arrays. For example, `x.$prop(2,5)` and `x.$prop(2,[5])` are equivalent. Hence, to set a property to an array, it must be wrapped in an extra array, e.g. `x.$prop(2,[[5,6]])`.
 
 Returns the modified cube.
 
@@ -162,7 +160,7 @@ y.$prop(0, 11, 1, [12,13]);   //-> [[11,12], [11,13,8]]
 
 <a name="method_cap" href="#method_cap">#</a> **cap:** `Array.prototype.cap(f)` **--- to do ---**
 
-'cube-map'. As the native array method `map`, but:
+'cube-map'. As the native array method [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map), but:
 
 * `cap` returns a cube with the same shape, keys and labels as the original array.
 
