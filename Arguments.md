@@ -53,14 +53,14 @@ s.method('substr', 1, [2,3]);       //-> ['bc','wxy']
 s.method('substr', [1,2], [2,3]);   //-> ['bc','xyz'], no broadcasting required
 ```
 
-Many methods broadcast one or more arguments; [[operator-like methods|Entrywise#method_op_like]] also broadcast the original array:
+Many methods broadcast one or more arguments;  [[concatenation|Basic#method_concatenate]] and [[operator-like |Entrywise#method_op_like]] methods also broadcast the original array:
 
 ```js
 [3,4].add(5);     //-> [8,9], 5 is broadcast
 [3].add([4,5]);   //-> [7,8], 3 is broadcast
 ```
 
-Except for [[concatenation|Basic#method_concatenate]], DataCube only broadcasts singletons. Use `to` in other cases:
+DataCube only broadcasts singletons. Use `to` in other cases:
 
 ```js
 let v = [3,4];
