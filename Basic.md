@@ -10,11 +10,11 @@ Returns a non-negative integer.
 
 ---
 
-<a name="method_tp" href="#method_tp">#</a> **tp:** `Array.prototype.tp(r = 1, c = 0, p = 2)` **--- to do ---**
+<a name="method_tp" href="#method_tp">#</a> **tp:** `Array.prototype.tp(perm = [1,0,2])` **--- to do ---**
 
 Transpose.
 
-The arguments should be a permutation of 0, 1 and 2 that specifies how the dimensions should be rearranged. The default arguments correspond to swapping the rows and columns.
+`perm` should be a permutation of `0`, `1` and `2` that specifies how the dimensions should be rearranged. The default `[1,0,2]` corresponds to swapping the rows and columns.
 
 Returns a new cube.
 
@@ -82,9 +82,7 @@ If `k` is omitted, returns `true` if the original array has keys on dimension `d
 
 If `k` is passed, `hasKey` returns `true` if the original array has the key `k` on dimension `dim`, otherwise `hasKey` returns `false` &mdash; including when the dimension `dim` does not have keys.
 
-`k` is the (potential) key or a 1-entry array containing the key.
-
-(Note: `hasKey` cannot be used to test multiple keys; use e.g. `['a','b'].map(k => x.hasKey(0,k))` or `['a','b'].in(x.key())`)
+`k` must be a singleton. `hasKey` cannot be used to test multiple keys; use e.g. `['a','b'].map(k => x.hasKey(0,k))` or `['a','b'].in(x.key())`)
 
 ---
 
@@ -95,11 +93,7 @@ If `k` is passed, `hasKey` returns `true` if the original array has the key `k` 
 
 Concatenate rows (`r`), columns (`c`) or pages (`p`).
 
-These methods have their own broadcasting rules. Specifically, the original array and any arguments that have length 1 on the given dimension are repeated to match arguments (or the original array) that do not have length 1 &mdash; these must all have the same length. Even non-singletons can be repeated. For example, in `[4,5,6].c([7,8].tp())`, the 'row vector' `[7,8].tp()` is stretched to have 3 rows.
-
-Except on the given dimension, the original array and all arguments must have the same shape.
-
-Any argument that is not an array behaves like a 1-entry array.
+`r`, `c` and `p` broadcast all arguments and the original array. Non-singletons must all have the same shape except on the given dimension. For example, matrices with the same number of rows, but different numbers of columns can be concatenated with `c`.
 
 Returns a new cube.
 
@@ -155,13 +149,13 @@ Returns a new array.
 
 ---
 
-<a name="method_order_key" href="#method_order_key">#</a> **orderKey:** `Array.prototype.orderKey(dim = 0, how = 'asc', type = 'string')` **--- to do ---**
+<a name="method_order_key" href="#method_order_key">#</a> **orderKey:** `Array.prototype.orderKey(dim = 0, how = 'asc', convert = 'none')` **--- to do ---**
 
 Sort dimension `dim` by its keys.
 
 As with `order`, `how` can be `'asc'`, `'desc'` or a comparison function.
 
-`type` specifies what type the string keys should be converted to for the purpose of sorting. Valid values are `'string'`,  `'number'` and `'date'`.
+`convert` specifies what type the keys should be converted to for the purpose of sorting. Valid values are `'string'`,  `'number'`, `'date'` and `'none'` (no conversion).
 
 Returns a new cube.
 
