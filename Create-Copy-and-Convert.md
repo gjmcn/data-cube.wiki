@@ -22,7 +22,7 @@ Returns a new cube with shape specified by the original array: `[nRows, nColumns
 
 If `mx` is omitted, each entry of the returned cube is a sample from a uniform distribution: *x &isin; [0,1)*.
 
-If passed, `mx` should be a positive integer. Each entry of the returned cube is a sample from a _discrete_ uniform distribution: *x &isin; {0, 1, ..., mx}*.
+If passed, `mx` must be a positive integer. Each entry of the returned cube is a sample from a _discrete_ uniform distribution: *x &isin; {0, 1, ..., mx}*.
 
 ---
 
