@@ -5,11 +5,11 @@
 &nbsp;&nbsp;[[Getting and Setting|Getting-and-Setting]]<br>
 &nbsp;&nbsp;[[Implementation|Implementation]]<br>
 **Methods**<br>
-&nbsp;&nbsp;[[Create, Copy and Convert|Create-Copy-and-Convert]]<br>
+&nbsp;&nbsp;[[Create and Copy|Create and Copy]]<br>
 &nbsp;&nbsp;[[Basic|Basic]]<br>
 &nbsp;&nbsp;[[Getters and Setters|Getters-and-Setters]]<br>
 &nbsp;&nbsp;[[Entrywise|Entrywise]]<br>
 &nbsp;&nbsp;[[Reduce and Cumulative|Reduce and Cumulative]]<br>
-&nbsp;&nbsp;[[Set Theory|Set Theory]]<br>
+&nbsp;&nbsp;[[Set Theory|Set-Theory]]<br>
 &nbsp;&nbsp;[[Query|Query]]<br>
 &nbsp;&nbsp;[[Other|Other]]<br>
