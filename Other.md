@@ -23,3 +23,11 @@ If `assert` is truthy, `compare` returns the original array if it is the same as
 If `assert` is falsy, `compare` returns the original array (which is always truthy) if it is the same as `b` and returns `false` if it is not the same.
 
 ---
+
+<a name="method_to_cube" href="#method_to_cube">#</a> **toCube:** `Array.prototype.toCube()` **--- to do ---**
+
+Convert a standard array to a cube (if it is not one already).
+
+Returns the cube.
+
+---
