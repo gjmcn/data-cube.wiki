@@ -10,6 +10,6 @@
 &nbsp;&nbsp;[[Getters and Setters|Getters-and-Setters]]<br>
 &nbsp;&nbsp;[[Entrywise|Entrywise]]<br>
 &nbsp;&nbsp;[[Reduce and Cumulative|Reduce and Cumulative]]<br>
-&nbsp;&nbsp;[[Sets|Sets]]<br>
+&nbsp;&nbsp;[[Set Theory|Set Theory]]<br>
 &nbsp;&nbsp;[[Query|Query]]<br>
 &nbsp;&nbsp;[[Other|Other]]<br>
