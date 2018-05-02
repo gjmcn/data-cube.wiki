@@ -2,7 +2,7 @@ Comparison between 'set elements' is based on `===`.
 
 ---
 
-### Basic Set Methods
+### Basic Set Theory
 
 These methods ignore shape, keys and labels and return a new array with no duplicate entries. The entries of the returned array appear in the same order as they do in the original array and the argument (starting with the original array).
 
