@@ -1,8 +1,8 @@
+These are the only methods that do not convert the original array to a cube.
+
 ---
 
 ### Create
-
-These are the only cube methods that do not convert the original array to a cube.
 
 ---
 
@@ -103,17 +103,5 @@ Both entries and keys are shallow copied.
 * `'shell'`: cube with the same shape, keys and labels as the original array, but the entries are not set
 
 * `'array'`: standard array; only the entries are copied
-
----
-
-### Convert
-
----
-
-<a name="method_to_cube" href="#method_to_cube">#</a> **toCube:** `Array.prototype.toCube()` **--- to do ---**
-
-Convert a standard array to a cube (if it is not one already).
-
-Returns the cube.
 
 ---
