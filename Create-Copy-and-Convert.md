@@ -92,6 +92,8 @@ Returns a dictionary. The keys of the map  `mp` are the row keys, the values are
 
 Shallow copy.
 
+Both entries and keys are shallow copied.
+
 `ret` specifies what to return:
 
 * `'cube'`: cube with the same entries, shape, keys and labels as the original array
