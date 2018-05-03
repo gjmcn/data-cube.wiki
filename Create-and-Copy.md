@@ -100,7 +100,7 @@ Both entries and keys are shallow copied.
 
 * `'core'`: cube with the same entries and shape as the original array, but no keys or labels
 
-* `'shell'`: cube with the same shape, keys and labels as the original array, but the entries are not set
+* `'shell'`: cube with the same shape, keys and labels as the original array, but `undefined` entries
 
 * `'array'`: standard array; only the entries are copied
 
