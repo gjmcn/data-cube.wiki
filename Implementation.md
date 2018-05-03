@@ -8,6 +8,8 @@ array instance
     _l           //labels, (only exists if in use, 3-entry array)
 ```
 
+The added properties are non-enumerable and non-writable. Furthermore,  `_data_cube` and `_s` are non-configurable. The entries of `_s`, `_k` and `_l` should only be changed via cube methods, not directly.
+
 The property `_k` only exists if at least one dimension has keys. Each entry of the array `_k` is either `undefined` (the dimension has no keys) or a map. The keys of the map are the keys for the given dimension; the values are the corresponding indices.
 
 The property `_l` only exists if at least one dimension has a label. Each entry of the array `_l` is either `undefined` (the dimension has no label) or a non-empty string.
