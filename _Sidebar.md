@@ -9,6 +9,7 @@
 &nbsp;&nbsp;[[Basic|Basic]]<br>
 &nbsp;&nbsp;[[Getters and Setters|Getters-and-Setters]]<br>
 &nbsp;&nbsp;[[Entrywise|Entrywise]]<br>
+&nbsp;&nbsp;[[Iteration|Iteration]]<br>
 &nbsp;&nbsp;[[Reduce and Cumulative|Reduce and Cumulative]]<br>
 &nbsp;&nbsp;[[Set Theory|Set-Theory]]<br>
 &nbsp;&nbsp;[[Query|Query]]<br>
