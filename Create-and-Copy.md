@@ -6,7 +6,7 @@ These are the only methods that do not convert the original array to a cube.
 
 ---
 
-<a name="method_cube" href="#method_cube">#</a> **cube:** `Array.prototype.cube(val)` **--- to do ---**
+<a name="method_cube" href="#method_cube">#</a> **cube:** `Array.prototype.cube(val)`
 
 Returns a new cube with shape specified by the original array: `[nRows, nColumns, nPages]`. If a dimension length is omitted or `undefined`, it defaults to 1.
 
@@ -16,7 +16,7 @@ The entries of the returned cube are set to `val`.
 
 ---
 
-<a name="method_rand" href="#method_rand">#</a> **rand:** `Array.prototype.rand(mx)` **--- to do ---**
+<a name="method_rand" href="#method_rand">#</a> **rand:** `Array.prototype.rand(mx)`
 
 Returns a new cube with shape specified by the original array: `[nRows, nColumns, nPages]`. If a dimension length is omitted or `undefined`, it defaults to 1.
 
@@ -26,7 +26,7 @@ If passed, `mx` must be a positive integer. Each entry of the returned cube is a
 
 ---
 
-<a name="method_normal" href="#method_normal">#</a> **normal:** `Array.prototype.normal(mu = 0, sigma = 1)` **--- to do ---**
+<a name="method_normal" href="#method_normal">#</a> **normal:** `Array.prototype.normal(mu = 0, sigma = 1)`
 
 Returns a new cube with shape specified by the original array: `[nRows, nColumns, nPages]`. If a dimension length is omitted or `undefined`, it defaults to 1.
 
@@ -88,7 +88,7 @@ Returns a dictionary. The keys of the map  `mp` are the row keys, the values are
 
 ---
 
-<a name="method_copy" href="#method_copy">#</a> **copy:** `Array.prototype.copy(ret = 'full')` **--- to do ---**
+<a name="method_copy" href="#method_copy">#</a> **copy:** `Array.prototype.copy(ret = 'full')`
 
 Shallow copy.
 
