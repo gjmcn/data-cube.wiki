@@ -157,14 +157,3 @@ y.$prop(0, 11, 1, [12,13]);   //-> [[11,12], [11,13,8]]
 ```
 
 ---
-
-<a name="method_cap" href="#method_cap">#</a> **cap:** `Array.prototype.cap(f)` **--- to do ---**
-
-'cube-map'. As the native array method [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map), but:
-
-* `cap` returns a cube with the same shape, keys and labels as the original array.
-
-* `map` returns a non-cube array.
-
----
-
