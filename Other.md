@@ -12,7 +12,7 @@ Returns a new cube.
 
 ---
 
-<a name="method_compare" href="#method_compare">#</a> **compare:** `Array.prototype.compare(b, assert = true)` **--- to do ---**
+<a name="method_compare" href="#method_compare">#</a> **compare:** `Array.prototype.compare(b, assert = true)`
 
 Test if the original array is 'the same as' `b`, i.e. has the same shape, keys, labels and entries (`===`).
 
@@ -24,7 +24,7 @@ If `assert` is falsy, `compare` returns the original array (which is always trut
 
 ---
 
-<a name="method_to_cube" href="#method_to_cube">#</a> **toCube:** `Array.prototype.toCube()` **--- to do ---**
+<a name="method_to_cube" href="#method_to_cube">#</a> **toCube:** `Array.prototype.toCube()`
 
 Convert a standard array to a cube (if it is not one already).
 
