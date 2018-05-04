@@ -1,6 +1,6 @@
 ---
 
-<a name="method_n" href="#method_n">#</a> **n:** `Array.prototype.n(dim = 0)` **--- to do ---**
+<a name="method_n" href="#method_n">#</a> **n:** `Array.prototype.n(dim = 0)`
 
 Length of dimension `dim`.
 
@@ -76,7 +76,7 @@ Returns a new cube.
 
 ---
 
-<a name="method_has_key" href="#method_has_key">#</a> **hasKey:** `Array.prototype.hasKey(dim = 0, k)` **--- to do ---**
+<a name="method_has_key" href="#method_has_key">#</a> **hasKey:** `Array.prototype.hasKey(dim = 0, k)`
 
 If `k` is omitted, returns `true` if the original array has keys on dimension `dim`, otherwise returns `false`.
 
