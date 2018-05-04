@@ -16,11 +16,9 @@ Returns an iterator for dimension `d` that can be used with for-of loops, spread
 
 `ret` specifies what to return each iteration:
 
-* `'full'`: 2-entry array containing the current index/key and the corresponding subcube (a row, column or page); the subcube inherits the keys and labels of the original array
-
-* `'core'`: as `'full'`, but the subcube has no keys or labels
-
 * `'none'`: current index/key only
+
+* otherwise: 2-entry array containing the current index/key and the corresponding subcube: the current index/key and `ret` are passed to [[row|Getters-and-Setters#method_row]], [[col|Getters-and-Setters#method_row]], or [[page|Getters-and-Setters#method_row]] (depending on `d`)
 
 The returned iterator is associated with the indices/keys of dimension `d` at the time `dim` is called.
  
