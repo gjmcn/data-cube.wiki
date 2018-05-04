@@ -20,24 +20,6 @@ Returns the modified cube.
 
 ---
 
-<a name="method_pat" href="#method_pat">#</a> **pat:** `Array.prototype.pat(r = 0, c = 0, p = 0)` **--- to do ---**
-
-'permissive-at'. As `at`, but returns `undefined` if any of the given indices/keys are unused (i.e. does not throw an error).
-
-`pat` is faster than `at`.
-
----
-
-<a name="method_set_pat" href="#method_set_pat">#</a> **$pat:** `Array.prototype.$pat(r = 0, c = 0, p = 0, val)` **--- to do ---**
-
-As `$at`, but returns the unmodified array/cube if any of the given indices/keys are unused (i.e. does not throw an error).
-
-`$pat` is faster than `$at`.
-
-Returns the modified cube.
-
----
-
 <a name="square_brackets" href="#square_brackets">#</a> **square brackets**
 
 Square brackets work as normal when getting/setting entries: a (non-negative) vector index is used; keys cannot be used &mdash; `x['k']` (or `x.k`) will get property `k` of the array instance rather than use `k` as a row, column or page key to look up an entry. Also, singletons that are 1-entry arrays are not unwrapped &mdash; `x[7]` and `x[[7]]` are not equivalent.
@@ -58,13 +40,9 @@ Square brackets are faster than `at`, `$at`, `pat`, `$pat`.
 
 Returns a new array (so no keys or labels).
 
-If `i` is omitted, the result has the same entries as the original array. Otherwise, the result contains the entries specified by `i`:
+If `i` is omitted, the result has the same entries as the original array. Otherwise, the result contains the entries specified by `i`.
 
-* vector indices: `i` (or each entry of `i`) must be a valid vector index; negative indices count back from the largest valid vector index
-
-* Boolean indices: `i` must have the same number of entries as the original array
-
-Regardless of whether the original array has keys, `i` cannot contain keys since `vec` is based on vector indices rather than rows, columns and pages.
+`i` (or each entry of `i`) must be a valid vector index; negative indices count back from the largest valid vector index. Regardless of whether the original array has keys, `i` cannot contain keys since `vec` is based on vector indices rather than rows, columns and pages.
 
 ---
 
@@ -109,7 +87,7 @@ Returns the modified cube.
 
 Get the specified rows, columns or pages.
 
-`j` specifies the indices/keys of the rows, columns or pages to get. Alternatively, `j` can contain Booleans. In this case, the number of entries of `j` must be equal to the length of the given dimension.
+`j` specifies the indices/keys of the rows, columns or pages to get.
 
 `ret` specifies what to return:
 
@@ -151,9 +129,7 @@ Returns the modified cube.
 
 Returns a cube containing the specified rows (`r`), columns (`c`) and pages (`p`).
 
-`r`, `c` and `p` can be indices/keys or Booleans. If e.g. `c` contains Booleans, it must have the same number of entries as the original array has columns.
-
-Pass `null` to indicate that all indices/keys of a given dimension should be used.
+Pass `null` as `r`, `c` or `p` to indicate that all indices/keys of a given dimension should be used.
 
 `ret` behaves as in `row`, `col` and `page`.
 
@@ -180,28 +156,6 @@ Returns a cube containing the slice of the original array from index/key `s` to 
 <a name="method_set_part" href="#method_set_part">#</a> **$part:** `Array.prototype.$part(dim = 0, s, f = -1, val)` **--- to do ---**
 
 Set the subcube selected by `part` to `val`.
-
-`val` is broadcast.
-
-Returns the modified cube.
-
----
-
-<a name="method_head_tail" href="#method_head_tail">#</a> **--- to do ---**<br>
-**head:** `Array.prototype.head(dim = 0, n = 5)`<br>
-**tail:** `Array.prototype.tail(dim = 0, n = 5)`
-
-Returns a cube containing the first (`head`) or last (`tail`) `n` rows, columns or pages &mdash; `dim` specifies the dimension.
-
-`n` must be (or convert to) a non-negative integer. All rows/columns/pages are included if `n` is greater than the length of dimension `dim`. 
-
----
-
-<a name="method_set_head_tail" href="#method_set_head_tail">#</a> **--- to do ---**<br>
-**$head:** `Array.prototype.$head(dim = 0, n = 5, val)`<br>
-**$tail:** `Array.prototype.$tail(dim = 0, n = 5, val)`
-
-Set the subcube selected by `head` or `tail` to `val`.
 
 `val` is broadcast.
 
