@@ -88,7 +88,7 @@ Returns a dictionary. The keys of the map  `mp` are the row keys, the values are
 
 ---
 
-<a name="method_copy" href="#method_copy">#</a> **copy:** `Array.prototype.copy(ret = 'cube')` **--- to do ---**
+<a name="method_copy" href="#method_copy">#</a> **copy:** `Array.prototype.copy(ret = 'full')` **--- to do ---**
 
 Shallow copy.
 
@@ -96,7 +96,7 @@ Both entries and keys are shallow copied.
 
 `ret` specifies what to return:
 
-* `'cube'`: cube with the same entries, shape, keys and labels as the original array
+* `'full'`: cube with the same entries, shape, keys and labels as the original array
 
 * `'core'`: cube with the same entries and shape as the original array, but no keys or labels
 
