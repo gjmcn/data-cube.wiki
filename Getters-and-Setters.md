@@ -103,43 +103,51 @@ Returns the modified cube.
 ---
 
 <a name="method_row" href="#method_row">#</a> **--- to do ---**<br>
-**row:** `Array.prototype.row(j, drop)`<br>
-**col:** `Array.prototype.col(j, drop)`<br>
-**page:** `Array.prototype.page(j, drop)`
+**row:** `Array.prototype.row(j, ret = 'full')`<br>
+**col:** `Array.prototype.col(j, ret = 'full')`<br>
+**page:** `Array.prototype.page(j, ret = 'full')`
 
-Returns a cube containing the specified rows, columns or pages.
+Get the specified rows, columns or pages.
 
-`j` specifies the keys/indices of the rows, columns or pages to get. Alternatively, `j` can contain Booleans. In this case, the number of entries of `j` must be equal to the length of the given dimension.
+`j` specifies the indices/keys of the rows, columns or pages to get. Alternatively, `j` can contain Booleans. In this case, the number of entries of `j` must be equal to the length of the given dimension.
 
-If `drop` is truthy, the returned cube does not contain any keys or labels. Common uses of `drop` are:
+`ret` specifies what to return:
+
+* `'full'`: cube with keys and labels 'inherited' from the original array
+
+* `'core'`: as `'full'`, but the returned cube does not have keys or labels
+
+* `'array'`: standard array; the entries of the selected rows, columns or pages.
+
+Common reasons for using `'core'` or `'array'` are:
 
 * to improve performance
 
 * if the returned cube would otherwise have a duplicate key:
   ```js
   let color = Array.fromObject({red:'#f32', blue:'#12f'});
-  color.row(['red','blue','blue']);           //-> duplicate key error
-  color.row(['red','blue','blue'], 'drop');   //-> ['#f32','#12f','#12f']
+  color.row(['red','blue','blue']);            //-> duplicate key error
+  color.row(['red','blue','blue'], 'array');   //-> ['#f32','#12f','#12f']
   ```
 
 ---
 
 <a name="method_set_row" href="#method_set_row">#</a> **--- to do ---**<br>
-**$row:** `Array.prototype.$row(j, drop, val)`<br>
-**$col:** `Array.prototype.$col(j, drop, val)`<br>
-**$page:** `Array.prototype.$page(j, drop, val)`
+**$row:** `Array.prototype.$row(j, ret, val)`<br>
+**$col:** `Array.prototype.$col(j, ret, val)`<br>
+**$page:** `Array.prototype.$page(j, ret, val)`
 
 Set rows, columns or pages (see `row`, `col` and `page`) to `val`.
 
 `val` is broadcast.
 
-`drop` is ignored and is only included for consistency &mdash; a setter always takes the same arguments as the corresponding getter plus the new value. In practice, `row`, `col` and `page` are called with two arguments and the method description is effectively `Array.prototype.$row(j, val)`.
+`ret` is ignored and is only included for consistency &mdash; a setter always takes the same arguments as the corresponding getter plus the new value. In practice, `$row`, `$col` and `$page` are called with two arguments and the method description is effectively `Array.prototype.$row(j, val)`.
 
 Returns the modified cube.
 
 ---
 
-<a name="method_subcube" href="#method_subcube">#</a> **subcube:** `Array.prototype.subcube(r = null, c = null, p = null)` **--- to do ---**
+<a name="method_subcube" href="#method_subcube">#</a> **subcube:** `Array.prototype.subcube(r = null, c = null, p = null, ret = 'full')` **--- to do ---**
 
 Returns a cube containing the specified rows (`r`), columns (`c`) and pages (`p`).
 
@@ -147,13 +155,17 @@ Returns a cube containing the specified rows (`r`), columns (`c`) and pages (`p`
 
 Pass `null` to indicate that all indices/keys of a given dimension should be used.
 
+`ret` behaves as in `row`, `col` and `page`.
+
 ---
 
-<a name="method_set_subcube" href="#method_set_subcube">#</a> **$subcube:** `Array.prototype.$subcube(r = null, c = null, p = null, val)` **--- to do ---**
+<a name="method_set_subcube" href="#method_set_subcube">#</a> **$subcube:** `Array.prototype.$subcube(r = null, c = null, p = null, ret, val)` **--- to do ---**
 
 Set the corresponding subcube (see `subcube`) to `val`.
 
 `val` is broadcast.
+
+In practice, `ret` is omitted &mdash; see `$row`.
 
 Returns the modified cube.
 
