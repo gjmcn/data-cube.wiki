@@ -10,16 +10,19 @@
 
 ---
 
-<a name="method_dim" href="#method_dim">#</a> **dim:** `Array.prototype.dim(d = 0, ret = 'full')` **--- to do ---**
+<a name="method_rows" href="#method_rows">#</a> **--- to do ---**<br>
+**rows:** `Array.prototype.rows(ret = 'none')`<br>
+**cols:** `Array.prototype.cols(ret = 'none')`<br>
+**pages:** `Array.prototype.pages(ret = 'none')`
 
-Returns an iterator for dimension `d` that can be used with for-of loops, spread syntax etc.
+Returns a generator for the given dimension that can be used with for-of loops, spread syntax etc.
 
 `ret` specifies what to return each iteration:
 
-* `'none'`: current index/key only
+* `'none'`: current index/key
 
-* otherwise: 2-entry array containing the current index/key and the corresponding subcube: the current index/key and `ret` are passed to [[row|Getters-and-Setters#method_row]], [[col|Getters-and-Setters#method_row]], or [[page|Getters-and-Setters#method_row]] (depending on `d`)
+* otherwise: 2-entry array containing the current index/key and the corresponding subcube (the cube that [[row|Getters-and-Setters#method_row]], [[col|Getters-and-Setters#method_row]], or [[page|Getters-and-Setters#method_row]] would return if passed the current index/key and `ret`).
 
-The returned iterator is associated with the indices/keys of dimension `d` at the time `dim` is called.
+The returned generator is associated with the indices/keys of the given dimension at the time when `rows`, `cols` or `pages` is called.
  
 ---
