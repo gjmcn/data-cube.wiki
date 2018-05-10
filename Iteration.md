@@ -10,7 +10,7 @@
 
 ---
 
-<a name="method_rows" href="#method_rows">#</a> **--- to do ---**<br>
+<a name="method_rows" href="#method_rows">#</a><br>
 **rows:** `Array.prototype.rows(ret = 'none')`<br>
 **cols:** `Array.prototype.cols(ret = 'none')`<br>
 **pages:** `Array.prototype.pages(ret = 'none')`
@@ -21,8 +21,8 @@ Returns a generator for the given dimension that can be used with for-of loops, 
 
 * `'none'`: current index/key
 
-* otherwise: 2-entry array containing the current index/key and the corresponding subcube (the cube that [[row|Getters-and-Setters#method_row]], [[col|Getters-and-Setters#method_row]], or [[page|Getters-and-Setters#method_row]] would return if passed the current index/key and `ret`).
+* `'full'`, `'core'` or `'array'`: 2-entry array containing the current index/key and the corresponding subcube: the cube that [[row|Getters-and-Setters#method_row]], [[col|Getters-and-Setters#method_row]], or [[page|Getters-and-Setters#method_row]] would return if passed the current index/key and `ret`
 
-The returned generator copies the shape, indices/keys and labels of the original array when `rows`, `cols` or `pages` is called. In contrast, the generator does not copy the entries &mdash; if still-to-be-visited entries of the original array are changed inside a for-of loop, the new values will be used.
+The indices/keys and subcubes yielded by the generator are based on the shape, indices/keys and labels of the original array when `rows`, `cols` or `pages` was called. In contrast, the generator does not copy the entries of the original array &mdash; if still-to-be-visited entries of the original array are changed inside a for-of loop, the new values will be used.
 
 ---
