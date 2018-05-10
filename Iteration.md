@@ -23,6 +23,6 @@ Returns a generator for the given dimension that can be used with for-of loops, 
 
 * otherwise: 2-entry array containing the current index/key and the corresponding subcube (the cube that [[row|Getters-and-Setters#method_row]], [[col|Getters-and-Setters#method_row]], or [[page|Getters-and-Setters#method_row]] would return if passed the current index/key and `ret`).
 
-The returned generator uses the shape of the original array and the indices/keys of the given dimension from the time when `rows`, `cols` or `pages` is called.
+The returned generator copies the shape, indices/keys and labels of the original array when `rows`, `cols` or `pages` is called. In contrast, the generator does not copy the entries &mdash; if still-to-be-visited entries of the original array are changed inside a for-of loop, the new values will be used.
 
 ---
