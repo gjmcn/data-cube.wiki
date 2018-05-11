@@ -6,15 +6,43 @@ Note: the following [[query|Query]] methods are also getters/setters: [[where|Qu
 
 ---
 
-<a name="method_at" href="#method_at">#</a> **at:** `Array.prototype.at(r = 0, c = 0, p = 0)` **--- to do ---**
+<a name="method_at" href="#method_at">#</a> **at:** `Array.prototype.at(r = null, c = null, p = null)` **--- to do ---**
 
 Returns the entry at row `r`, column `c` and page `p`.
 
+Pass `null` (or `undefined` or omit the argument) to specify the first row/column/page, regardless of whether the corresponding dimension has indices or keys.
+
 ---
 
-<a name="method_set_at" href="#method_set_at">#</a> **$at:** `Array.prototype.$at(r = 0, c = 0, p = 0, val)` **--- to do ---**
+<a name="method_set_at" href="#method_set_at">#</a> **$at:** `Array.prototype.$at(r = null, c = null, p = null, val)` **--- to do ---**
 
 Set the corresponding entry (see `at`) to `val`.
+
+Returns the modified cube.
+
+---
+
+<a name="method_at_" href="#method_at_">#</a> **at_:** `Array.prototype.at_(r = null, c = null, p = null)` **--- to do ---**
+
+As `at`, but:
+
+* all arguments are indices
+
+* 1-entry array arguments are not 'unwrapped' &mdash; `x.at_([7])` will not get entry `7`
+
+* does not check indices are valid &mdash; if passed an invalid index, `at_` returns the wrong value (`undefined` if the vector index corresponding to `r`, `c` and `p` is out of bounds) rather than throwing an error
+
+* faster than `at`
+
+---
+
+<a name="method_set_at_" href="#method_set_at_">#</a> **$at_:** `Array.prototype.$at_)(r = null, c = null, p = null, val)` **--- to do ---**
+
+Set the corresponding entry (see `at_`) to `val`.
+
+Does nothing if the vector index corresponding to `r`, `c` and `p` is out of bounds.
+
+`$at_` is faster than `$at`.
 
 Returns the modified cube.
 
@@ -28,7 +56,7 @@ New entries cannot be added to a cube. Given a cube `x` with 3 entries, setting 
 
 New non-entry properties can be added to a cube. For example, `x['a'] = 99` (or `x.a = 99`) will work as normal. 
 
-Square brackets are faster than `at`, `$at`, `pat`, `$pat`.
+Square brackets are faster than `at`, `$at`, `at_`, and `$at_`.
 
 ---
 
@@ -80,14 +108,11 @@ Returns the modified cube.
 
 ---
 
-<a name="method_row" href="#method_row">#</a> **--- to do ---**<br>
-**row:** `Array.prototype.row(j, ret = 'full')`<br>
-**col:** `Array.prototype.col(j, ret = 'full')`<br>
-**page:** `Array.prototype.page(j, ret = 'full')`
+<a name="method_subcube" href="#method_subcube">#</a> **subcube:** `Array.prototype.subcube(r = null, c = null, p = null, ret = 'full')` **--- to do ---**
 
-Get the specified rows, columns or pages.
+Get the specified rows (`r`), columns (`c`) and pages (`p`).
 
-`j` specifies the indices/keys of the rows, columns or pages to get.
+Pass `null` (or `undefined` or omit the argument) to indicate that all indices/keys of a given dimension should be used.
 
 `ret` specifies what to return:
 
@@ -95,18 +120,30 @@ Get the specified rows, columns or pages.
 
 * `'core'`: as `'full'`, but the returned cube does not have keys or labels
 
-* `'array'`: standard array; the entries of the selected rows, columns or pages.
+* `'array'`: standard array; entries of the selected rows, columns or pages
 
-Common reasons for using `'core'` or `'array'` are:
+---
 
-* to improve performance
+<a name="method_set_subcube" href="#method_set_subcube">#</a> **$subcube:** `Array.prototype.$subcube(r = null, c = null, p = null, val)` **--- to do ---**
 
-* if the returned cube would otherwise have a duplicate key:
-  ```js
-  let color = Array.fromObject({red:'#f32', blue:'#12f'});
-  color.row(['red','blue','blue']);            //-> duplicate key error
-  color.row(['red','blue','blue'], 'array');   //-> ['#f32','#12f','#12f']
-  ```
+Set the corresponding subcube (see `subcube`) to `val`.
+
+`val` is broadcast.
+
+Returns the modified cube.
+
+---
+
+<a name="method_row" href="#method_row">#</a> **--- to do ---**<br>
+**row:** `Array.prototype.row(j, ret = 'full')`<br>
+**col:** `Array.prototype.col(j, ret = 'full')`<br>
+**page:** `Array.prototype.page(j, ret = 'full')`
+
+* `x.row(j, ret)` is equivalent to `x.sc(j, null, null, ret)`
+
+* `x.col(j, ret)` is equivalent to `x.sc(null, j, null, ret)`
+
+* `x.page(j, ret)` is equivalent to `x.sc(null, null, j, ret)`
 
 ---
 
@@ -115,51 +152,51 @@ Common reasons for using `'core'` or `'array'` are:
 **$col:** `Array.prototype.$col(j, ret, val)`<br>
 **$page:** `Array.prototype.$page(j, ret, val)`
 
-Set rows, columns or pages (see `row`, `col` and `page`) to `val`.
+* `x.$row(j, val)` is equivalent to `x.$sc(j, null, null, val)`
 
-`val` is broadcast.
+* `x.$col(j, val)` is equivalent to `x.$sc(null, j, null, val)`
 
-`ret` is ignored and is only included for consistency &mdash; a setter always takes the same arguments as the corresponding getter plus the new value. In practice, `$row`, `$col` and `$page` are called with two arguments and the method description is effectively `Array.prototype.$row(j, val)`.
-
-Returns the modified cube.
+* `x.$page(j, val)` is equivalent to `x.$sc(null, null, j, val)`
 
 ---
 
-<a name="method_subcube" href="#method_subcube">#</a> **subcube:** `Array.prototype.subcube(r = null, c = null, p = null, ret = 'full')` **--- to do ---**
+<a name="method_down" href="#method_down">#</a> **--- to do ---**<br>
+**down:** `Array.prototype.down(s = null, e = null, ret)`<br>
+**along:** `Array.prototype.along(s = null, e = null, ret)`<br>
+**back:** `Array.prototype.back(s = null, e = null, ret)`
 
-Returns a cube containing the specified rows (`r`), columns (`c`) and pages (`p`).
+Get rows (`down`), columns (`along`) or pages (`back`) from index/key `s` to `e` inclusive.
 
-Pass `null` as `r`, `c` or `p` to indicate that all indices/keys of a given dimension should be used.
+Pass `null` or `undefined` as `s` or omit `s` to begin from the start of the relevant dimension.
 
-`ret` behaves as in `row`, `col` and `page`.
+Pass `null` or `undefined` as `e` or omit `e` to finish at the end of the relevant dimension.
 
----
-
-<a name="method_set_subcube" href="#method_set_subcube">#</a> **$subcube:** `Array.prototype.$subcube(r = null, c = null, p = null, ret, val)` **--- to do ---**
-
-Set the corresponding subcube (see `subcube`) to `val`.
-
-`val` is broadcast.
-
-In practice, `ret` is omitted &mdash; see `$row`.
-
-Returns the modified cube.
+`ret` behaves as in `sc`.
 
 ---
 
-<a name="method_part" href="#method_part">#</a> **part:** `Array.prototype.part(dim = 0, s, f = -1)` **--- to do ---**
+<a name="method_set_down" href="#method_set_down">#</a> **--- to do ---**<br>
+**$down:** `Array.prototype.$down(s = null, e = null, val)`<br>
+**$along:** `Array.prototype.$along(s = null = null, e, val)`<br>
+**$back:** `Array.prototype.$back(s = null = null, e, val)`
 
-Returns a cube containing the slice of the original array from index/key `s` to index/key `f` *inclusive* on dimension `dim`.
-
----
-
-<a name="method_set_part" href="#method_set_part">#</a> **$part:** `Array.prototype.$part(dim = 0, s, f = -1, val)` **--- to do ---**
-
-Set the subcube selected by `part` to `val`.
+Set the selected rows, columns or pages (see `down`, `along` and `back`) to `val`.
 
 `val` is broadcast.
 
 Returns the modified cube.
+
+---
+
+<a name="method_head" href="#method_head">#</a> **head:** `Array.prototype.head(nr = null, nc = null, np = null, ret = 'full')` **--- to do ---**
+
+Get the first `nr` rows, `nc` columns and `np` pages.
+
+Each arguments should be a non-negative integer. Pass `null` to return all rows/columns/pages.
+
+If a dimension length is less than the corresponding argument, all rows/columns/pages are returned (in contrast to methods that are passed indices or keys and throw an error if any do not exist).
+
+`ret` behaves as in `sc`.
 
 ---
 
