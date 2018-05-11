@@ -1,23 +1,5 @@
 ---
 
-<a name="method_tp" href="#method_tp">#</a> **tp:** `Array.prototype.tp(perm = [1,0,2])` **--- to do ---**
-
-Transpose.
-
-`perm` should be a permutation of `0`, `1` and `2` that specifies how the dimensions should be rearranged. The default `[1,0,2]` corresponds to swapping the rows and columns.
-
-Returns a new cube.
-
----
-
-<a name="method_squeeze" href="#method_squeeze">#</a> **squeeze:** `Array.prototype.squeeze()` **--- to do ---**
-
-Move dimensions of length greater than 1 'to the front'.
-
-Returns a new cube.
-
----
-
 <a name="method_flip" href="#method_flip">#</a> **flip:** `Array.prototype.flip(dim = 0)` **--- to do ---**
 
 Reverse the order of dimension `dim`.
@@ -61,6 +43,24 @@ Returns a new cube.
 <a name="method_to" href="#method_to">#</a> **to:** `Array.prototype.to(target)` **--- to do ---**
 
 Repeat dimensions of the original array that have length 1 to match the shape of `target`. Dimensions of the original array that do not have length 1 must have the same length as the corresponding dimensions of `target`. 
+
+Returns a new cube.
+
+---
+
+<a name="method_squeeze" href="#method_squeeze">#</a> **squeeze:** `Array.prototype.squeeze()` **--- to do ---**
+
+Move dimensions of length greater than 1 'to the front'.
+
+Returns a new cube.
+
+---
+
+<a name="method_tp" href="#method_tp">#</a> **tp:** `Array.prototype.tp(perm = [1,0,2])` **--- to do ---**
+
+Transpose.
+
+`perm` should be a permutation of `0`, `1` and `2` that specifies how the dimensions should be rearranged. The default `[1,0,2]` corresponds to swapping the rows and columns.
 
 Returns a new cube.
 
