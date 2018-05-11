@@ -2,17 +2,24 @@ Each setter method has the same name as the corresponding getter, but prefixed w
 
 Setters return the modified cube; this allows setters to be chained.
 
-A setter takes the same arguments as the corresponding getter, plus one additional argument: the new value(s) for the thing being set. A setter uses the last argument passed as the new value; this allows getter arguments to be omitted:
+A setter takes the same arguments as the corresponding getter, plus one additional argument: the new value(s) for the thing being set. All setters use the last argument passed as the new value; this allows getter arguments to be omitted:
 
 ```js
-let x = [3,4].rand();   //3-by-4, random numbers
-x.$at(1,2,0,7);         //set entry at row 1, column 2, page 0 to 7
-x.$at(1,2,7);           //same, use default (0) for 3rd argument
+let x = [5,4,3].rand();     //5-by-4-by-3
+x.$sc([0,4], 2, null, 9);   //set subcube entries to 9 (rows 0 and 4, col 2, all pages)
+x.$sc([0,4], 2, 9);         //same, use default null to indicate 'all pages'
+```
+
+In some cases, `null` behaves as `undefined` &mdash; i.e. it indicates that the default argument value should be used. In particular, `null` is used with getters and setters when the default is not a simple value. This is demonstrated in the example above where `null` indicates 'all pages'. Here is another example:
+
+```js
+let x = [5,2].rand().$key(['a','b','c','d','e']);   //5-by-2 with row keys
+x.down(null,'c');   //rows from null to 'c'; null indicates 'first row'
 ```
 
 Notes:
 
-* For getters/setters that have `0` as a default index, the first row/col/page is used by default even when the corresponding dimension has keys. Similarly, if `-1` is the default, the last row/col/page is used.
-Passing `0` or `-1` explicitly for dimensions that have keys will not produce this behavior &mdash; `0` and `-1` will be used as keys.
+
 
 * Subcube and entry setters do not change keys or labels.
+
