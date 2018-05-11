@@ -19,6 +19,8 @@ x.$row([4,6], y);     //set entries of rows 4 and 6 to 1, 3, 5, 7
 x.$row([4,6], [y]);   //set each entry of rows 4 and 6 to the matrix y
 ```
 
+Methods use a default value if they have one when an argument is omitted, `undefined` or `[undefined]`.
+
 The behavior described above applies to most methods. There are cases where an array/cube argument is treated as a 'whole' rather than as a list of values &mdash; and where the shape, keys and labels of the argument are important. These cases are normally intuitive. For example, when joining two tables with [[merge|Query#method_merge]] or when using the [data-cube-linear-algebra](https://github.com/gjmcn/data-cube-linear-algebra) package.
 
 ## Corresponding Entries
