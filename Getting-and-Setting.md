@@ -10,16 +10,17 @@ x.$sc([0,4], 2, null, 9);   //set subcube entries to 9 (rows 0 and 4, col 2, all
 x.$sc([0,4], 2, 9);         //same, use default null to indicate 'all pages'
 ```
 
-In some cases, `null` behaves as `undefined` &mdash; i.e. it indicates that the default argument value should be used. In particular, `null` is used with getters and setters when the default is not a simple value. This is demonstrated in the example above where `null` indicates 'all pages'. Here is another example:
+As demonstrated in the above example, getters and setters use `null` to indicate a 'default behavior' rather than a default value. Here is another example:
 
 ```js
 let x = [5,2].rand().$key(['a','b','c','d','e']);   //5-by-2 with row keys
-x.down(null,'c');   //rows from null to 'c'; null indicates 'first row'
+x.down(null, 'c');   //rows from null to 'c'; null indicates 'first row'
 ```
+
+Formally, `null` is just a default value and passing `undefined` or omitting an argument will result in the same behavior.
 
 Notes:
 
-
-
 * Subcube and entry setters do not change keys or labels.
 
+* The final argument of subcube getters is meaningless for setters so is not included &mdash; despite the 'getter arguments plus one' rule.
