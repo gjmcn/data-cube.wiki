@@ -28,6 +28,16 @@ Set the shape (see `shape`). The number of entries must not change.
 
 ---
 
+<a name="method_n" href="#method_n">#</a> **n:** `Array.prototype.n(dim = 0)`
+
+Length of dimension `dim`.
+
+Returns a non-negative integer.
+
+(Note: use the `length` property as normal to get the total number of entries.)
+
+---
+
 ### Keys and Labels
 
 ---
