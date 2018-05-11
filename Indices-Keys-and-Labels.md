@@ -5,17 +5,20 @@ If a dimension is given keys, these are used instead of indices (though [[square
 
 Notes:
 
-* A key can be anything (string, number, function, object etc.) except `undefined` or `null`. Keys (and indices) are often passed as arguments; the restrictions on `undefined` and `null` are required because:
-
-    * methods interpret `undefined` as an omitted argument and use a default value where appropriate
-    
-    * `null` is often often passed to indicate that all keys/indices should be used
+* A key can be anything (string, number, function, object etc.) except `undefined` or `null`.
 
 * Keys on the same dimension must be unique (internally, they are the keys of a [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)).
 
 * Integers can be used as keys, but will no longer behave as indices. For example, if `2` is used as a row key, it need not correspond to the third row. Similarly, `-2` could be used, but need not correspond to the penulitimate row.
 
 * Unless otherwise stated, methods throw an error if passed an unused index or key.
+
+* Indices are numbers:
+  ```js
+  let x = [5,2].rand();   //-> 5-by-2, random entries
+  x.row(3);               //-> 1-by-2, row 3 of x
+  x.row('3');             //error 
+  ```
 
 ## Labels
 Each dimension can have a string label. Labels are useful for keeping track of what each dimension represents and also, for printing and plotting cubes. However, labels are not used to the same extent that keys are. Whereas keys replace indices, labels *do not* replace dimension numbers &mdash; i.e. methods will not accept a dimension's label instead of its number.
