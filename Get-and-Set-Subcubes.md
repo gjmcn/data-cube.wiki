@@ -86,9 +86,9 @@ Returns the modified cube.
 
 Get the first `nr` rows, `nc` columns and `np` pages.
 
-Each argument should be a non-negative integer. Pass `null` to return all rows/columns/pages.
+Each argument should be a non-negative integer. Pass `null`, `undefined` or omit an argument to get all rows/columns/pages.
 
-If a dimension length is less than the corresponding argument, all rows/columns/pages are returned (in contrast to methods that are passed indices or keys and throw an error if any do not exist).
+If a dimension length is less than the corresponding argument, `head` gets all rows/columns/pages (in contrast to methods that are passed indices/keys and throw an error if an index/key does not exist).
 
 `ret` behaves as in `sc`.
 
