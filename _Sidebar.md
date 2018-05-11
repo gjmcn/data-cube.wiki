@@ -7,7 +7,9 @@
 **Methods**<br>
 &nbsp;&nbsp;[[Create and Copy|Create and Copy]]<br>
 &nbsp;&nbsp;[[Basic|Basic]]<br>
-&nbsp;&nbsp;[[Getters and Setters|Getters-and-Setters]]<br>
+&nbsp;&nbsp;[[Get and Set Entries|Get-and-Set-Entries]]<br>
+&nbsp;&nbsp;[[Get and Set Subcubes|Get-and-Set-Subcubes]]<br>
+&nbsp;&nbsp;[[Get and Set Shape Keys and Labels|Get-and-Set-Shape-Keys-and-Labels]]<br>
 &nbsp;&nbsp;[[Entrywise|Entrywise]]<br>
 &nbsp;&nbsp;[[Iteration|Iteration]]<br>
 &nbsp;&nbsp;[[Reduce and Cumulative|Reduce and Cumulative]]<br>
