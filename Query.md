@@ -124,7 +124,7 @@ A 'group' is a subset of rows of the original array that have equal entries in a
 
 Within groups, the original row order is preserved. However, the rows, columns and pages of the returned cube are not guaranteed to be in any particular order; sort them explicitly if required.
 
-(Note: `group` throws an error if a focal column has an empty string as its key &mdash; `group` uses the focal column keys as dimension labels for the returned cube, but labels cannot be empty strings.)
+(Note: `group` throws an error if a focal column has a key that converts to an empty string &mdash; `group` uses the focal column keys as dimension labels for the returned cube, but labels cannot be empty strings.)
 
 ---
 
