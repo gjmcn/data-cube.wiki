@@ -16,7 +16,7 @@ Returns a new cube.
 
 Test if the original array is 'the same as' `b`, i.e. has the same shape, keys, labels and entries (`===`).
 
-A cube *can* be the same as a standard array. Specifically, a vector with no keys or labels is the same as a standard array with matching length and entries. Note that `compare` (like all cube methods) converts the original array to a cube.
+A cube *can* be the same as a standard array. Specifically, a vector with no keys or labels is the same as a standard array with matching length and entries. Note that `compare` (like almost all cube methods) converts the original array to a cube.
 
 If `assert` is truthy, `compare` returns the original array if it is the same as `b` and throws an error if it is not the same (the error message indicates the difference).
 
@@ -29,5 +29,21 @@ If `assert` is falsy, `compare` returns the original array (which is always trut
 Convert a standard array to a cube (if it is not one already).
 
 Returns the cube.
+
+---
+
+<a name="method_obj" href="#method_obj">#</a> **obj:** `Array.prototype.obj(dim = 0)`  **--- to do ---**
+
+Each 'observation' of the original array is represented by an object. `dim` indicates which dimension represents the 'variables'. For example, if `dim` is `1`, the columns are the variables and there is an object for each row-page pair. Each object indicates the row and page that it corresponds to and the value of each variable.
+
+Notes:
+
+* Properties representing variables are named using the corresponding indices or keys. If indices are used, property names have the prefix `r_`, `c_` or `p_` depending on the value of `dim`. Keys are converted to strings.
+
+* Properties corresponding to dimensions have the dimension labels as names; `'row'`, `'col'` and `'page'` are used where labels do not exist.
+
+* If `dim` is `-1`, each entry is an observation. Each object indicates the row, column and page that the entry corresponds to as well as the entry value.
+
+`obj` returns a new array containing the objects in the intuitive order.
 
 ---
