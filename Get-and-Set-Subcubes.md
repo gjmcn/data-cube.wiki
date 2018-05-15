@@ -42,9 +42,9 @@ Returns the modified cube.
 ---
 
 <a name="method_set_row" href="#method_set_row">#</a> **--- to do ---**<br>
-**$row:** `Array.prototype.$row(j, ret, val)`<br>
-**$col:** `Array.prototype.$col(j, ret, val)`<br>
-**$page:** `Array.prototype.$page(j, ret, val)`
+**$row:** `Array.prototype.$row(j, val)`<br>
+**$col:** `Array.prototype.$col(j, val)`<br>
+**$page:** `Array.prototype.$page(j, val)`
 
 * `x.$row(j, val)` is equivalent to `x.$sc(j, null, null, val)`
 
