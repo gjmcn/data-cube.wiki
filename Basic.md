@@ -79,11 +79,11 @@ If `k` is passed, `hasKey` returns `true` if the original array has the key `k` 
 <a name="method_concatenate" href="#method_concatenate">#</a> **--- to do ---**<br>
 **v:** `Array.prototype.v(arg0, arg1, arg2, ...)`<br>
 **h:** `Array.prototype.h(arg0, arg1, arg2, ...)`<br>
-**d:** `Array.prototype.d(arg0, arg1, arg2, ...)`
+**b:** `Array.prototype.b(arg0, arg1, arg2, ...)`
 
-Concatenate rows (`v`, vertical), columns (`h`, horizontal) or pages (`d`, depth).
+Concatenate vertically (`v`), horizontally (`h`) or 'back' (`b`).
 
-`v`, `h` and `d` broadcast all arguments and the original array. Non-singletons must all have the same shape except on the given dimension. For example, matrices with the same number of rows, but different numbers of columns can be concatenated with `h`.
+`v`, `h` and `b` broadcast all arguments and the original array. Non-singletons must all have the same shape except on the given dimension. For example, matrices with the same number of rows, but different numbers of columns can be concatenated with `h`.
 
 Returns a new cube.
 
