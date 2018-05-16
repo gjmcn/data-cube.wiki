@@ -32,9 +32,9 @@ Returns the cube.
 
 ---
 
-<a name="method_nest" href="#method_nest">#</a> **nest:** `Array.prototype.nest(dim = 0)`  **--- to do ---**
+<a name="method_vble" href="#method_vble">#</a> **vble:** `Array.prototype.vble(dim = 0)`  **--- to do ---**
 
-Each 'observation' of the original array is represented by an object. `dim` indicates which dimension represents the 'variables'. For example, if `dim` is `1`, the columns are the variables and there is an object for each row-page pair. Each object indicates the row and page that it corresponds to and the value of each variable.
+Each 'observation' in the original array is represented by an object. `dim` indicates which dimension represents the 'variables'. For example, if `dim` is `1`, the columns are the variables and there is an object for each row-page pair. Each object indicates the row and page that it corresponds to and the value of each variable.
 
 Notes:
 
@@ -42,8 +42,8 @@ Notes:
 
 * Properties corresponding to dimensions have the dimension labels as names; `'row'`, `'col'` and `'page'` are used where labels do not exist.
 
-* If `dim` is `-1`, each entry is an observation. Each object indicates the row, column and page that the entry corresponds to as well as the entry value.
+* If `dim` is `-1`, each entry of the original array is an observation. Each object indicates the row, column and page that the entry corresponds to as well as the entry value.
 
-`nest` returns a new array containing the objects in the intuitive order.
+`vble` returns a new array containing the objects in the intuitive order.
 
 ---
