@@ -44,6 +44,8 @@ Notes:
 
 * If `dim` is `-1`, each entry of the original array is an observation; the associated object specifies the row, column and page that the entry corresponds to as well as the entry value.
 
+* `vble` does not check for repeated property names. For example, if multiple keys on dimension `dim` convert to the same string, `vble` will set the same property multiple times.
+
 `vble` returns a new array containing the objects in the intuitive order.
 
 ---
