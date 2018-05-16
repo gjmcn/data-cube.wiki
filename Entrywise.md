@@ -1,4 +1,4 @@
-Entrywise methods return a new cube with the same shape, keys and labels as the original array (though [[operator-like|Entrywise#method_op_like]] methods can behave differently).
+Entrywise methods return a new cube with the same shape, keys and labels as the original array (though see [[operator-like|Entrywise#method_op_like]] methods).
 
 ---
 
@@ -50,7 +50,7 @@ Example:
 
 ---
 
-<a name="method_op_like" href="#method_op_like">#</a> **Operator-like methods:** **--- to do ---**
+<a name="method_op_like" href="#method_op_like">#</a> **Operator-like methods, take one argument:** **--- to do ---**
 
 Name | Operator/Function
 |:--|:--|
@@ -78,7 +78,7 @@ Name | Operator/Function
 `and` | `&&`
 `or` | `\|\|` 
 
-The original array and the first argument are broadcast.
+The original array and the argument are broadcast. If the original array is a singleton and the argument is not, the returned cube has no extras.
 
 Example:
 
