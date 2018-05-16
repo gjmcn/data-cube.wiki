@@ -28,9 +28,9 @@ Name | Function
 `asinh` | `Math.asinh`
 `acosh` | `Math.acosh`
 `atanh` | `Math.atanh`
-`num` | `x => +x`
-`str` | `x => '' + x`
-`bool` | `x => !!x`
+`number` | `x => +x`
+`string` | `x => '' + x`
+`boolean` | `x => !!x`
 `date` | `x => new Date(x)`
 `isInteger` | `Number.isInteger`
 `isFinite` | `Number.isFinite`
