@@ -6,6 +6,7 @@ Entrywise methods return a new cube with the same shape, keys and labels as the 
 
 Name | Function
 |:--|:--|
+`neg` | `x => -x`
 `sqrt` | `Math.sqrt`
 `cbrt` | `Math.cbrt`
 `abs` | `Math.abs`
@@ -78,8 +79,6 @@ Name | Operator/Function
 `or` | `\|\|` 
 
 The original array and the first argument are broadcast.
-
-If a truthy second argument is passed, the returned cube has the same shape, keys and labels as the first argument.
 
 Example:
 
