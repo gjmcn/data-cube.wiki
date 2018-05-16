@@ -38,7 +38,7 @@ Each 'observation' in the original array is represented by an object. `dim` indi
 
 Notes:
 
-* Properties representing variables are named using the corresponding indices or keys. If indices are used, property names have the prefix `r_`, `c_` or `p_` depending on the value of `dim`. Keys are converted to strings.
+* Properties representing variables are named using the corresponding indices or keys. If indices are used, property names have the prefix `r_`, `c_` or `p_` depending on the value of `dim`. Keys are converted to strings (unless they are symbols).
 
 * Properties corresponding to dimensions have the dimension labels as names; `'row'`, `'col'` and `'page'` are used where labels do not exist.
 
