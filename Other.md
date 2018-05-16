@@ -42,7 +42,7 @@ Notes:
 
 * Properties corresponding to dimensions have the dimension labels as names; `'row'`, `'col'` and `'page'` are used where labels do not exist.
 
-* If `dim` is `-1`, each entry of the original array is an observation. Each object indicates the row, column and page that the entry corresponds to as well as the entry value.
+* If `dim` is `-1`, each entry of the original array is an observation; the associated object indicates the row, column and page that the entry corresponds to as well as the entry value.
 
 `vble` returns a new array containing the objects in the intuitive order.
 
