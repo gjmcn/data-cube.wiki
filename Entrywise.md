@@ -65,8 +65,8 @@ Name | Operator/Function
 `lte` | `<=`
 `gt` | `>`
 `gte` | `>=`
-`lof` | `Math.max`
-`gof` | `Math.min`
+`lof` | `Math.min`
+`gof` | `Math.max`
 `toExponential` | `Number.prototype.toExponential`
 `toFixed` | `Number.prototype.toFixed`
 `toPrecision` | `Number.prototype.toPrecision`
