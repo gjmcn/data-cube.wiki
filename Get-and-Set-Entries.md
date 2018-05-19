@@ -36,19 +36,21 @@ Square brackets are faster than `at` and `$at`.
 
 ---
 
-<a name="method_vec" href="#method_vec">#</a> **vec:** `Array.prototype.vec(i)` **--- to do ---**
+<a name="method_vec" href="#method_vec">#</a> **vec:** `Array.prototype.vec(i = null)` **--- to do ---**
 
-Returns a new array.
-
-If `i` is omitted, the result has the same entries as the original array. Otherwise, the result contains the entries specified by `i`.
+Get the entries specified by `i`
 
 `i` (or each entry of `i`) must be a valid vector index; negative indices count back from the largest valid vector index. Regardless of whether the original array has keys, `i` cannot contain keys since `vec` is based on vector indices rather than rows, columns and pages.
 
+Pass `null` (or `undefined` or omit the argument) to specify all indices &mdash; the result has the same entries as the original array.
+
+Returns a new array.
+
 ---
 
-<a name="method_set_vec" href="#method_set_vec">#</a> **$vec:** `Array.prototype.$vec(i, val)` **--- to do ---**
+<a name="method_set_vec" href="#method_set_vec">#</a> **$vec:** `Array.prototype.$vec(i = null, val)` **--- to do ---**
 
-Set the entries that would be selected by `vec`.
+Set the selected entries (see `vec`) to `val`.
 
 `val` is broadcast.
 
@@ -68,7 +70,7 @@ Arguments are broadcast to the length of the longest argument.
 
 <a name="method_set_rcp" href="#method_set_rcp">#</a> **$rcp:** `Array.prototype.$rcp(r = 0, c = 0, p = 0, val)` **--- to do ---**
 
-Set the entries that would be selected by `rcp`.
+Set the selected entries (see `rcp`) to `val`.
 
 `val` is broadcast.
 
