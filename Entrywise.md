@@ -78,7 +78,7 @@ Name | Operator/Function
 `and` | `&&`
 `or` | `\|\|` 
 
-The original array and the argument are broadcast. If the original array is a singleton and the argument is not, the returned cube has no extras.
+The original array and the argument are broadcast. If the original array is a singleton and the argument is not, the returned cube has no keys or labels.
 
 Example:
 
