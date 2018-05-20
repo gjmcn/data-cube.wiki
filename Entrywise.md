@@ -46,15 +46,9 @@ Name | Function
 `not` | `x => !x`
 `typeof` | `typeof`
 
-Example:
-
-```js
-[4,9].sqrt();   //-> [2,3]
-```
-
 ---
 
-<a name="method_op_like" href="#method_op_like">#</a> **Operator-like methods, take one argument:** **--- to do ---**
+<a name="method_op_like" href="#method_op_like">#</a> **Operator-like methods:** **--- to do ---**
 
 Name | Operator/Function
 |:--|:--|
@@ -86,27 +80,9 @@ Name | Operator/Function
 
 The argument is broadcast. However, operator-like methods are special in that the original array is also broadcast &mdash; i.e. the original array can be a singleton when the argument is not. In this case, the returned cube has the same shape, keys and labels as the argument.
 
-Note: despite the special behavior of broadcasting, the normal cube conversion rules apply. Specifically, the original array is converted to a cube (if it is not one already) and the argument is left unchanged.
+Despite the special behavior of broadcasting, the normal cube conversion rules apply. Specifically, the original array is converted to a cube (if it is not one already) and the argument is left unchanged.
 
-Example:
-
-```js
-[3,4].add(5);       //-> [8,9]
-[3].add([4,5]);     //-> [7,8]
-[3,4].add([5,6]);   //-> [8,10]
-```
-
----
-
-<a name="method_sew" href="#method_sew">#</a> **sew:** `Array.prototype.sew(arg0, arg1, arg2, ...)` **--- to do ---**
-
-`sew` is a convenience method: `x.sew(arg0, arg1, arg2)` is equivalent to  `x.add(arg0).add(arg1).add(arg2)`.
-
-Example:
-
-```js
-['a','b'].sew('c',['d','e'],'f'); //-> ['acdf','bcef'] 
-```
+Multiple arguments can be passed to operator-like methods as a shorthand way of chaining the same method. For example, `x.add(y,z)` is equivalent to `x.add(y).add(z)`.
 
 ---
 
