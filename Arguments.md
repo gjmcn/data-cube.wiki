@@ -21,7 +21,7 @@ x.$row([4,6], [y]);   //set each entry of rows 4 and 6 to the matrix y
 
 Methods use a default value if they have one when an argument is omitted, `undefined` or `[undefined]`.
 
-The behavior described above applies to most methods. There are cases where an array/cube argument is treated as a 'whole' rather than as a list of values &mdash; and where the shape, keys and labels of the argument are important. These cases are normally intuitive. For example, when joining two tables with [[merge|Query#method_merge]] or when using the [data-cube-linear-algebra](https://github.com/gjmcn/data-cube-linear-algebra) package.
+The behavior described above applies to most methods. There are cases where an array/cube argument is treated as a 'whole' rather than as a list of values &mdash; and where the shape, keys and labels of the argument are significant. For example, see [[operator-like |Entrywise#method_op_like]] methods and [[concatenate|Basic#method_concatenate]].
 
 ## Corresponding Entries
 Many methods combine each entry of the original array with the corresponding entry of an argument (or arguments). When this is the case, the argument must be a singleton (see broadcasting below) or have the same number of entries as the original array. Recall that (unless stated otherwise in a method's documentation) the shape of an argument is not important:
