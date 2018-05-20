@@ -90,14 +90,7 @@ Multiple arguments can be passed to operator-like methods as a shorthand way of 
 
 Call method `name` of each entry of the original array. `arg1`, `arg2`, `arg3`, ... are passed to the named method.
 
-All arguments except `name` are broadcast:
-
-```js
-let s = ['abcd','vwxyz'];
-s.method('substr', 1, 2);       //-> ['bc','wx']
-s.method('substr', [1,2], 3);   //-> ['bcd','xyz']
-s.method('substr', 1, [2,3]);   //-> ['bc','wxy']
-```
+All arguments are broadcast:
 
 ---
 
