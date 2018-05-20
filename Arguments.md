@@ -23,17 +23,8 @@ Methods use a default value if they have one when an argument is omitted, `undef
 
 The behavior described above applies to most methods. There are cases where an array/cube argument is treated as a 'whole' rather than as a list of values &mdash; and where the shape, keys and labels of the argument are significant. For example, see [[operator-like |Entrywise#method_op_like]] methods and [[concatenate|Basic#method_concatenate]].
 
-## Corresponding Entries
-Many methods combine each entry of the original array with the corresponding entry of an argument (or arguments). When this is the case, the argument must be a singleton (see broadcasting below) or have the same number of entries as the original array. Recall that (unless stated otherwise in a method's documentation) the shape of an argument is not important:
-
-```js
-let v = [3,4];
-let rv = [5,6].$shape(1);   //'row vector' (1-by-2)
-v.add(rv);                  //-> [8,10]
-```
-
 ## Broadcasting
-Where appropriate, methods **broadcast** singletons to match the original array and/or other arguments. Singletons are not copied during broadcasting; the same argument is used repeatedly.
+Where appropriate, methods **broadcast** singletons. Singletons are not copied during broadcasting; the same argument is used repeatedly.
 
 A simple example:
 
