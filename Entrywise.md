@@ -17,6 +17,7 @@ Name | Function
 `log` | `Math.log`
 `log10` | `Math.log10`
 `log2` |`Math.log2`
+`log1p` |`Math.log1p`
 `sin` | `Math.sin`
 `cos` | `Math.cos`
 `tan` | `Math.tan`
