@@ -84,7 +84,9 @@ Name | Operator/Function
 `and` | `&&`
 `or` | `\|\|` 
 
-The original array and the argument are broadcast. If the original array is a singleton and the argument is not, the returned cube has no keys or labels.
+The argument is broadcast. However, operator-like methods are special in that the original array is also broadcast &mdash; i.e. the original array can be a singleton when the argument is not. In this case, the returned cube has the same shape, keys and labels as the argument.
+
+Note: despite the special behavior of broadcasting, the normal cube conversion rules apply. Specifically, the original array is converted to a cube (if it is not one already) and the argument is left unchanged.
 
 Example:
 
