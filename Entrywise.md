@@ -61,6 +61,7 @@ Name | Operator/Function
 `div` | `/`
 `rem` | `%`
 `pow` | `Math.pow`
+`atan2` | `Math.atan2`
 `eq`  | `===`
 `neq` | `!==`
 `lt` | `<`
