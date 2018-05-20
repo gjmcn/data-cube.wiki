@@ -33,15 +33,16 @@ let x = [5,6,7];
 x.$row([0,2], 8);   //set rows 0 and 2 to 8 (8 is broadcast)
 ```
 
-Here is a more complex example; `method` broadcasts its second and third arguments:
+Here is a more complex example; `method` broadcasts all of its arguments:
 
 ```js
 let s = ['abcd','vwxyz'];
-s.method('substr', 1, 2);           //-> ['bc','wx']
-s.method('substr', [1], [2]);       //-> ['bc','wx']
-s.method('substr', [1,2], 3);       //-> ['bcd','xyz']
-s.method('substr', 1, [2,3]);       //-> ['bc','wxy']
-s.method('substr', [1,2], [2,3]);   //-> ['bc','xyz'], no broadcasting required
+s.method('substr', 1, 2);             //-> ['bc','wx']
+s.method('substr', [1], [2]);         //-> ['bc','wx']
+s.method('substr', [1,2], 3);         //-> ['bcd','xyz']
+s.method('substr', 1, [2,3]);         //-> ['bc','wxy']
+s.method('substr', [1,2], [2,3]);     //-> ['bc','xyz']
+s.method(['substr','slice'], 1, 3);   //-> ['bcd','wx']
 ```
 
 Many methods broadcast one or more arguments;  [[concatenation|Basic#method_concatenate]] and [[operator-like |Entrywise#method_op_like]] methods also broadcast the original array:
