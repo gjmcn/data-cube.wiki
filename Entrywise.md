@@ -13,7 +13,10 @@ Name | Function
 `round` | `Math.round`
 `floor` | `Math.floor`
 `ceil` | `Math.ceil`
+`trunc` | `Math.trunc`
+`sign` | `Math.sign`
 `exp` | `Math.exp`
+`expm1` | `Math.expm1`
 `log` | `Math.log`
 `log10` | `Math.log10`
 `log2` |`Math.log2`
@@ -62,6 +65,7 @@ Name | Operator/Function
 `rem` | `%`
 `pow` | `Math.pow`
 `atan2` | `Math.atan2`
+`hypot` | `Math.hypot`
 `eq`  | `===`
 `neq` | `!==`
 `lt` | `<`
