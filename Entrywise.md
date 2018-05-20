@@ -15,8 +15,8 @@ Name | Function
 `ceil` | `Math.ceil`
 `exp` | `Math.exp`
 `log` | `Math.log`
-`log10` | `x => Math.log(x)/Math.LN10`
-`log2` | `x => Math.log(x)/Math.LN2`
+`log10` | `Math.log10`
+`log2` |`Math.log2`
 `sin` | `Math.sin`
 `cos` | `Math.cos`
 `tan` | `Math.tan`
