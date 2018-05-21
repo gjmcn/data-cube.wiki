@@ -100,14 +100,6 @@ Get the property `name` of each entry.
 
 `name` is broadcast.
 
-Often used with an array-of-objects or an array-of-arrays.
-
-```js
-['xy','xyz'].prop('length');                //-> [2,3]
-[{a:1, b:2}, {b:3, c:4}].prop(['b','c']);   //-> [2,4]
-[[4,5], [6,7,8]].prop(1);                   //-> [5,7]
-```
-
 ---
 
 <a name="method_set_prop" href="#method_set_prop">#</a> **$prop:** `Array.prototype.$prop(name0, val1, name1, val1, ...)` **--- to do ---**
