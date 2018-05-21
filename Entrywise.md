@@ -116,7 +116,7 @@ Note: if an error is thrown when `$prop` attempts to set a property (e.g. if an 
 
 ---
 
-<a name="method_cmap" href="#method_cmap">#</a> **cmap:** `Array.prototype.cmap(f)` **--- to do ---**
+<a name="method_cmap" href="#method_cmap">#</a> **cmap:** `Array.prototype.cmap(f, asThis)` **--- to do ---**
 
 'cube-map'. As the native array method [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map), but:
 
