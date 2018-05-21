@@ -102,25 +102,17 @@ Get the property `name` of each entry.
 
 ---
 
-<a name="method_set_prop" href="#method_set_prop">#</a> **$prop:** `Array.prototype.$prop(name0, val1, name1, val1, ...)` **--- to do ---**
+<a name="method_set_prop" href="#method_set_prop">#</a> **$prop:** `Array.prototype.$prop(name0, val0, name1, val1, ...)` **--- to do ---**
 
-Set the property `name0` inside each entry to `val0`, and the property `name1` to `val1`, ...
+For each entry, set property `name0` to `val0`, `name1` to `val1`, ...
 
-Often used with an array-of-objects or an array-of-arrays.
+If a given property does not exist, it is created.
 
-All arguments are broadcast.
+All arguments are broadcast. If a 'val' argument is a singleton function, it is _not_ used as the new value. Instead, the function is passed the corresponding entry of the original array, the current (vector) index and the original array; the returned value is used as the new property value.
 
 Returns the modified cube.
 
-```js
-let x = [{a:1, b:2}, {b:3, c:4}];
-x.$prop('b', 5);                      //-> [{a:1, b:5}, {b:5, c:4}]
-x.$prop(['a','c'], 6, 'b', [7,8]});   //-> [{a:6, b:7, c:6}, {a:6, b:8, c:6}];
-
-let y = [[4,5], [6,7,8]];
-y.$prop(1, [9,10]);           //-> [[4,9], [6,10,8]]
-y.$prop(0, 11, 1, [12,13]);   //-> [[11,12], [11,13,8]]
-```
+Note: if an error is thrown when `$prop` attempts to set a property (e.g. if an entry is `undefined`), any already-made changes will persist.
 
 ---
 
