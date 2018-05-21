@@ -116,11 +116,11 @@ Note: if an error is thrown when `$prop` attempts to set a property (e.g. if an 
 
 ---
 
-<a name="method_cap" href="#method_cap">#</a> **cap:** `Array.prototype.cap(f)` **--- to do ---**
+<a name="method_cmap" href="#method_cmap">#</a> **cmap:** `Array.prototype.cmap(f)` **--- to do ---**
 
 'cube-map'. As the native array method [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map), but:
 
-* `cap` returns a cube with the same shape, keys and labels as the original array
+* `cmap` returns a cube with the same shape, keys and labels as the original array
 
 * `map` returns a standard array
 
