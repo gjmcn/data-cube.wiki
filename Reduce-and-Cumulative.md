@@ -19,7 +19,6 @@ Name | Description
 `truthy` | count truthy
 `mean` | mean
 `geoMean` | geometric mean
-`norm` | normalize: divide by total so sum to 1
 `range` | range
 `same` | type (uses `typeof`); `false` if not all same type; `undefined` if dimension has zero length
 
