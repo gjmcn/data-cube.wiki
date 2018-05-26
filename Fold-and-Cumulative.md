@@ -31,10 +31,10 @@ Name | Description | Fold (where trivial)
 `all` | all truthy? | `x.fold(dim, (a,b) => a && b, true)`
 `any` | any truthy? | `x.fold(dim, (a,b) => a \|\| b, false)`
 `truthy` | count truthy | `x.fold(dim, (a,b) => a + !!b, 0)`
-`same` | type* | `x.fold(dim, (a,b) => typeof a === tyeof b)`
 `mean` | mean |
 `geoMean` | geometric mean |
 `range` | range |
+`same` | type* |
 
 \* `same` results in `false` if not all same type and `undefined` if dimension has zero length.
 
