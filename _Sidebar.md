@@ -12,7 +12,7 @@
 &nbsp;&nbsp;[[Get and Set Shape Keys and Labels|Get-and-Set-Shape-Keys-and-Labels]]<br>
 &nbsp;&nbsp;[[Entrywise|Entrywise]]<br>
 &nbsp;&nbsp;[[Iteration|Iteration]]<br>
-&nbsp;&nbsp;[[Reduce and Cumulative|Reduce and Cumulative]]<br>
+&nbsp;&nbsp;[[Fold and Cumulative|Fold and Cumulative]]<br>
 &nbsp;&nbsp;[[Set Theory|Set-Theory]]<br>
 &nbsp;&nbsp;[[Query|Query]]<br>
 &nbsp;&nbsp;[[Other|Other]]<br>
