@@ -10,7 +10,11 @@ Fold methods act along a given dimension, reducing it to length 1.
 
 <a name="method_fold" href="#method_foldcreduce">#</a> **fold:** `Array.prototype.fold(dim = 0, f, init)` **--- to do ---**
 
-Fold along dimension `dim` using function `f` and initial value `init`. If `init` is omitted, the first entries of the dimension are used.
+Fold along dimension `dim` using function `f` and initial value `init`.
+
+`f` is passed the 'accumulated value', the 'current value', the 'current index' (even if dimension `dim` has keys) and the original array.
+
+If `init` is omitted, the first entries of the dimension are used.
 
 See `add`, `prod` etc. for examples.
 
