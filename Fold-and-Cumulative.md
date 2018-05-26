@@ -16,24 +16,30 @@ Fold along dimension `dim` using function `f` and initial value `init`.
 
 If `init` is omitted, the first entries of the dimension are used.
 
-See `add`, `prod` etc. for examples.
+As an example, `x.sum(dim)` is equivalent to `x.fold(dim, (a,b) => a + b, 0)`.
 
 Returns a new cube.
 
 ---
 
-<a name="method_fold_one" href="#method_fold_one">#</a> **Basic fold methods** **--- to do ---**
+<a name="method_fold_one" href="#method_fold_one">#</a> **Convenience fold methods** **--- to do ---**
 
-Name | Description | Fold (where trivial)
-|:--|:--|:--|
-`sum` | sum | `x.fold(dim, (a,b) => a + b, 0)`
-`prod` | product | `x.fold(dim, (a,b) => a * b, 1)`
-`all` | all truthy? | `x.fold(dim, (a,b) => a && b, true)`
-`any` | any truthy? | `x.fold(dim, (a,b) => a \|\| b, false)`
-`truthy` | count truthy | `x.fold(dim, (a,b) => a + !!b, 0)`
-`mean` | mean |
-`geoMean` | geometric mean |
-`range` | range |
+Name | Description | If dimension `dim` empty
+|:--|:--|--:|
+`sum` | sum | `0`
+`prod` | product | `1`
+`all` | all truthy? | `true`
+`any` | any truthy? | `false`
+`truthy` | count truthy | `0`
+`min` | minimum | `Infinity`
+`max` | maximum | `-Infinity`
+`minPosn` | index/key of maximum | `null`
+`maxPosn` | index/key of minimum | `null`
+`mean` | mean | `NaN`
+`geoMean` | geometric mean | `NaN`
+`range` | range | `NaN`
+`first` | index/key of first truthy entry | `Infinity`
+`last` |  index/key of last truthy entry | `-Infinity`
 
 These methods take the dimension to fold as an argument (default `0`) and return a new cube.
 
@@ -41,17 +47,11 @@ Note: Do not use `sum` with strings &mdash; the resulting strings will have an u
 
 ---
 
-<a name="method_var" href="#method_var">#</a> **var:** `Array.prototype.var(dim = 0, n)` **--- to do ---**
+<a name="method_var" href="#method_var">#</a>**--- to do ---**<br>
+**var:** `Array.prototype.var(dim = 0, n)`<br>
+**sd:** `Array.prototype.sd(dim = 0, n)`<br>
 
-Variance. If `n` is truthy, the number of observations (the length of the relevant dimension) is used for normalization. Otherwise, one less than the number of observations is used.
-
-Returns a new cube.
-
----
-
-<a name="method_sd" href="#method_sd">#</a> **sd:** `Array.prototype.sd(dim = 0, n)` **--- to do ---**
-
-Standard deviation. `x.sd()` is equivalent to `x.var().sqrt()`.
+Variance (`var`) and standard deviation (`sd`). If `n` is truthy, the length of dimension `dim` is used for normalization. Otherwise, one less than the length is used (the default).
 
 Returns a new cube.
 
@@ -62,32 +62,6 @@ Returns a new cube.
 Like the native array method [join](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join), but works along a given dimension.
 
 Returns a new cube.
-
----
-
-<a name="method_min_max" href="#method_min_max">#</a>**--- to do ---**<br>
-**min:** `Array.prototype.min(dim = 0)`<br>
-**max:** `Array.prototype.max(dim = 0)`<br>
-**minPosn:** `Array.prototype.min(dim = 0)`<br>
-**maxPosn:** `Array.prototype.max(dim = 0)`<br>
-
-Minimum (`min`), maximum (`max`), index/key of minimum (`minPosn`) and index/key of maximum (`maxPosn`)
-
-Returns a new cube.
-
----
-
-<a name="method_first_last" href="#method_first_last">#</a>**--- to do ---**<br>
-**first:** `Array.prototype.first(dim = 0, cb, location = false)`<br>
-**last:** `Array.prototype.last(dim = 0, cb, location = false)`<br>
-
-If `cb` is omitted (or `undefined`), these methods find the first/last truthy value.
-
-If passed, `cb` should be a function. These methods find the first/last value where `cb` returns truthy when applied to the value. `cb` is passed the relevant index/key on dimension `dim` and the original array as the second and third argument respectively.
-
-If `location` is truthy, these methods find the index or key of the first/last truthy value rather than the value itself.
-
-These methods return a new cube.
 
 ---
 
