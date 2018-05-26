@@ -2,27 +2,39 @@ The first argument of these methods (`dim`) indicates the dimension to act along
 
 ---
 
-### Reduce
+### Fold
 
-Reduce methods act along a given dimension, reducing it to length 1.
+Fold methods act along a given dimension, reducing it to length 1.
 
 ---
 
-<a name="method_reduce_one" href="#method_reduce_one">#</a> **Basic reduction methods** **--- to do ---**
+<a name="method_fold" href="#method_foldcreduce">#</a> **fold:** `Array.prototype.fold(dim = 0, f, init)` **--- to do ---**
 
-Name | Description
-|:--|:--|
-`sum` | sum
-`prod` | product
-`all` | all truthy?
-`any` | any truthy?
-`truthy` | count truthy
-`mean` | mean
-`geoMean` | geometric mean
-`range` | range
-`same` | type (uses `typeof`); `false` if not all same type; `undefined` if dimension has zero length
+Fold along dimension `dim` using function `f` and initial value `init`. If `init` is omitted, the first entries of the dimension are used.
 
-These methods take the dimension to reduce as an argument (default `0`) and return a new cube.
+See `add`, `prod` etc. for examples.
+
+Returns a new cube.
+
+---
+
+<a name="method_fold_one" href="#method_fold_one">#</a> **Basic fold methods** **--- to do ---**
+
+Name | Description | Fold (where trivial)
+|:--|:--|:--|
+`sum` | sum | `x.fold(dim, (a,b) => a + b, 0)`
+`prod` | product | `x.fold(dim, (a,b) => a * b, 1)`
+`all` | all truthy? | `x.fold(dim, (a,b) => a && b, true)`
+`any` | any truthy? | `x.fold(dim, (a,b) => a \|\| b, false)`
+`truthy` | count truthy | `x.fold(dim, (a,b) => a + !!b, 0)`
+`same` | type* | `x.fold(dim, (a,b) => typeof a === tyeof b)`
+`mean` | mean |
+`geoMean` | geometric mean |
+`range` | range |
+
+\* `same` results in `false` if not all same type and `undefined` if dimension has zero length.
+
+These methods take the dimension to fold as an argument (default `0`) and return a new cube.
 
 Note: Do not use `sum` with strings &mdash; the resulting strings will have an unexpected `'0'` at the beginning. Use `fuse` or the native array method [join](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join) with strings.
 
@@ -53,14 +65,14 @@ Returns a new cube.
 ---
 
 <a name="method_min_max" href="#method_min_max">#</a>**--- to do ---**<br>
-**min:** `Array.prototype.min(dim = 0, location = false)`<br>
-**max:** `Array.prototype.max(dim = 0, location = false)`<br>
+**min:** `Array.prototype.min(dim = 0)`<br>
+**max:** `Array.prototype.max(dim = 0)`<br>
+**minPosn:** `Array.prototype.min(dim = 0)`<br>
+**maxPosn:** `Array.prototype.max(dim = 0)`<br>
 
-Minimum/Maximum.
+Minimum (`min`), maximum (`max`), index/key of minimum (`minPosn`) and index/key of maximum (`maxPosn`)
 
-If `location` is truthy, these methods find the index or key of the minimum/maximum value rather than the value itself.
-
-These methods return a new cube.
+Returns a new cube.
 
 ---
 
@@ -94,9 +106,9 @@ Returns a new cube.
 
 ---
 
-### Pseudo-Reduce
+### Pseudo-Fold
 
-These methods do not typically reduce the length of the relevant dimension to 1.
+These methods do not typically fold the length of the relevant dimension to 1.
 
 ---
 
@@ -112,7 +124,7 @@ Returns a new cube.
 
 <a name="method_summary" href="#method_summary">#</a> **summary:** `Array.prototype.summary(dim = 0)` **--- to do ---**
 
-Summarize entries: type and (if all entries are finite numbers) summary statistics. [same](#method_reduce_one) is used to get type.
+Summarize entries: type and (if all entries are finite numbers) summary statistics. [same](#method_fold_one) is used to get type.
 
 Returns a new cube.
 
