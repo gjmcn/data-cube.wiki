@@ -34,9 +34,6 @@ Name | Description | Fold (where trivial)
 `mean` | mean |
 `geoMean` | geometric mean |
 `range` | range |
-`same` | type* |
-
-\* `same` results in `false` if not all same type and `undefined` if dimension has zero length.
 
 These methods take the dimension to fold as an argument (default `0`) and return a new cube.
 
