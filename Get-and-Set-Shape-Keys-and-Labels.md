@@ -94,13 +94,13 @@ Returns the modified cube.
 
 ---
 
-<a name="method_remove" href="#method_remove">#</a> **remove** `Array.prototype.remove(dim, what)` **--- to do ---**
+<a name="method_drop" href="#method_drop">#</a> **drop** `Array.prototype.drop(dim, what)` **--- to do ---**
 
 Remove the keys and/or label of dimension `dim`.
 
 Both arguments must be singletons.
 
-If `dim` is `undefined` or omitted, `remove` applies to all dimensions.
+If `dim` is `undefined` or omitted, `drop` applies to all dimensions.
 
 `what` can be `'key'` or `'label'`. If `what` is omitted, the keys and the label are removed.
 
