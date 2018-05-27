@@ -4,7 +4,7 @@
 
 ---
 
-<a name="method_at" href="#method_at">#</a> **at:** `Array.prototype.at(r = null, c = null, p = null)` **--- to do ---**
+<a name="method_at" href="#method_at">#</a> **at:** `Array.prototype.at(r = null, c = null, p = null)`
 
 Returns the entry at row `r`, column `c` and page `p`.
 
@@ -12,7 +12,7 @@ Pass `null` (or `undefined` or omit the argument) to specify the first row/colum
 
 ---
 
-<a name="method_set_at" href="#method_set_at">#</a> **$at:** `Array.prototype.$at(r = null, c = null, p = null, val)` **--- to do ---**
+<a name="method_set_at" href="#method_set_at">#</a> **$at:** `Array.prototype.$at(r = null, c = null, p = null, val)`
 
 Set the corresponding entry (see `at`) to `val`.
 
