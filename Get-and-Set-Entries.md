@@ -34,7 +34,7 @@ New non-entry properties can be added to a cube or a standard array. For example
 
 ---
 
-<a name="method_vec" href="#method_vec">#</a> **vec:** `Array.prototype.vec(i = null)` **--- to do ---**
+<a name="method_vec" href="#method_vec">#</a> **vec:** `Array.prototype.vec(i = null)`
 
 Get the entries specified by `i`.
 
@@ -46,7 +46,7 @@ Returns a new array.
 
 ---
 
-<a name="method_set_vec" href="#method_set_vec">#</a> **$vec:** `Array.prototype.$vec(i = null, val)` **--- to do ---**
+<a name="method_set_vec" href="#method_set_vec">#</a> **$vec:** `Array.prototype.$vec(i = null, val)`
 
 Set the selected entries (see `vec`) to `val`.
 
