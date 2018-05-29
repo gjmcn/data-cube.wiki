@@ -46,10 +46,10 @@ Note: Do not use `sum` with strings &mdash; the resulting strings will have an u
 ---
 
 <a name="method_var" href="#method_var">#</a>**--- to do ---**<br>
-**var:** `Array.prototype.var(dim = 0, n)`<br>
-**sd:** `Array.prototype.sd(dim = 0, n)`<br>
+**var:** `Array.prototype.var(dim = 0, n = true)`<br>
+**sd:** `Array.prototype.sd(dim = 0, n = true)`<br>
 
-Variance (`var`) and standard deviation (`sd`). If `n` is truthy, the length of dimension `dim` is used for normalization. Otherwise, one less than the length is used (the default).
+Variance (`var`) and standard deviation (`sd`). If `n` is truthy, the length of dimension `dim` is used for normalization. Otherwise, one less than the length is used.
 
 Returns a new cube.
 
