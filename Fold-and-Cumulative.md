@@ -67,7 +67,7 @@ Returns a new cube.
 
 Each entry of the returned cube is a subcube of the original array where all dimensions except `dim` (possibly) have length 1. For example, the entries of `x.wrap(1)` are 'row vectors'.
 
-`ret` specifies whether each subcube should be a `'full'` subcube, `'core'` subcube or `'array'` (see [[sc|Query#method_sc]] for details). 
+`ret` specifies whether each subcube should be a `'full'` subcube, `'core'` subcube or `'array'` (see [[sc|Get-and-Set-Subcubes#method_sc]] for details). 
 
 Returns a new cube.
 
