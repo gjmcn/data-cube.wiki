@@ -41,7 +41,7 @@ Name | Description | If dimension `dim` empty
 
 These methods take the dimension to fold as an argument (default `0`) and return a new cube.
 
-Note: Do not use `sum` with strings &mdash; the resulting strings will have an unexpected `'0'` at the beginning. Use `fuse` or the native array method [join](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join) with strings.
+Note: Do not use `sum` with strings &mdash; the resulting strings will have an unexpected `'0'` at the beginning. Use `sew` or the native array method [join](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join) with strings.
 
 ---
 
@@ -55,7 +55,7 @@ Returns a new cube.
 
 ---
 
-<a name="method_fuse" href="#method_fuse">#</a> **fuse:** `Array.prototype.fuse(dim = 0, sep = ',')` **--- to do ---**
+<a name="method_sew" href="#method_sew">#</a> **sew:** `Array.prototype.sew(dim = 0, sep = ',')` **--- to do ---**
 
 Like the native array method [join](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join), but works along a given dimension.
 
