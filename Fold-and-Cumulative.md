@@ -38,8 +38,6 @@ Name | Description | If dimension `dim` empty
 `mean` | mean | `NaN`
 `geoMean` | geometric mean | `NaN`
 `range` | range | `NaN`
-`first` | index/key of first truthy entry | `Infinity`
-`last` |  index/key of last truthy entry | `-Infinity`
 
 These methods take the dimension to fold as an argument (default `0`) and return a new cube.
 
