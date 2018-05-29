@@ -93,7 +93,7 @@ Returns a new cube.
 
 Vector indices of entries that satisfy a given condition.
 
-If `f` is omitted, `which` returns the vector indices of the truthy entries. Since DataCube does not use Boolean ( or 'logical') indices, `which` can be used to convert Boolean indices to integer indices. For example, `x.row(x.sum(1).gt(100).which())`.
+If `f` is omitted, `which` returns the vector indices of the truthy entries.
 
 If `f` is a function, it is called once for each entry of the original array. `f` is passed the entry, the vector index of the entry and the original array. If the returned value is truthy, the vector index is included in the returned array.
 
@@ -103,7 +103,7 @@ Notes:
 
 * If `f` changes the values of still-to-be-visited entries, `which` will see the new values.
 
-* It is sometimes more convenient (and can be faster) to do the 'test' before calling `which` rather than using `f` for the test. For example, `x.gt(5).which()` rather than `x.which(a => a > 5)`. 
+* `x.gt(5).which()` is equivalent to `x.which(a => a > 5)`.
 
 Returns a new array.
 
