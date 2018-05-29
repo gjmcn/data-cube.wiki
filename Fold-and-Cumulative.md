@@ -63,11 +63,13 @@ Returns a new cube.
 
 ---
 
-<a name="method_wrap" href="#method_wrap">#</a> **wrap:** `Array.prototype.wrap(dim = 0, f)` **--- to do ---**
+<a name="method_wrap" href="#method_wrap">#</a> **wrap:** `Array.prototype.wrap(dim = 0, f = null, ret = 'full')` **--- to do ---**
 
 If `f` is omitted, each entry of the returned cube is a subcube  of the original array where all dimensions except `dim` (possibly) have length 1. For example, the entries of `x.wrap(1)` are 'row vectors'.
 
-If passed, `f` should be a function. The function is applied to each subcube (see behavior when `f` is omitted) and the returned values are used as the entries of the returned cube.
+If passed, `f` should be a function. The function is applied to each subcube and the returned values are used as the entries of the returned cube.
+
+`ret` specifies whether each subcube should be a `'full'` subcube, `'core'` subcube or `'array'` (see [[sc|Query#method_sc]] for details). 
 
 Notes:
 
