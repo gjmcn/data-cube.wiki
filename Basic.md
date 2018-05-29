@@ -89,7 +89,7 @@ Returns a new cube.
 
 ---
 
-<a name="method_which" href="#method_which">#</a> **which:** `Array.prototype.which(f)` **--- to do ---**
+<a name="method_which" href="#method_which">#</a> **which:** `Array.prototype.which(f)`
 
 Vector indices of entries that satisfy a given condition.
 
