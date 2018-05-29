@@ -8,7 +8,7 @@ Fold methods act along a given dimension, reducing it to length 1.
 
 ---
 
-<a name="method_fold" href="#method_foldcreduce">#</a> **fold:** `Array.prototype.fold(dim = 0, f, init)` **--- to do ---**
+<a name="method_fold" href="#method_fold">#</a> **fold:** `Array.prototype.fold(dim = 0, f, init)` **--- to do ---**
 
 Fold along dimension `dim` using function `f` and initial value `init`.
 
@@ -45,19 +45,19 @@ Note: Do not use `sum` with strings &mdash; the resulting strings will have an u
 
 ---
 
-<a name="method_var" href="#method_var">#</a>**--- to do ---**<br>
-**var:** `Array.prototype.var(dim = 0, n = true)`<br>
-**sd:** `Array.prototype.sd(dim = 0, n = true)`<br>
+<a name="method_sew" href="#method_sew">#</a> **sew:** `Array.prototype.sew(dim = 0, sep = ',')` **--- to do ---**
 
-Variance (`var`) and standard deviation (`sd`). If `n` is truthy, the length of dimension `dim` is used for normalization. Otherwise, one less than the length is used.
+Like the native array method [join](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join), but works along a given dimension.
 
 Returns a new cube.
 
 ---
 
-<a name="method_sew" href="#method_sew">#</a> **sew:** `Array.prototype.sew(dim = 0, sep = ',')` **--- to do ---**
+<a name="method_var" href="#method_var">#</a>**--- to do ---**<br>
+**var:** `Array.prototype.var(dim = 0, n = true)`<br>
+**sd:** `Array.prototype.sd(dim = 0, n = true)`<br>
 
-Like the native array method [join](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join), but works along a given dimension.
+Variance (`var`) and standard deviation (`sd`). If `n` is truthy, the length of dimension `dim` is used for normalization. Otherwise, one less than the length is used.
 
 Returns a new cube.
 
@@ -101,13 +101,23 @@ Returns a new cube.
 
 ---
 
+<a name="method_cumu" href="#method_cumu">#</a> **cumu:** `Array.prototype.cumu(dim = 0, f, init)` **--- to do ---**
+
+As [fold](#method_fold), but the returned cube includes all intermediate results.
+
+Returns a new cube with the same shape, keys and labels as the original array (unless `dim` is `-1`).
+
+---
+
 Name | Description
 |:--|:--|
-`cuSum` | cumulative sum
-`cuProd` | cumulative product
-`cuMax` | cumulative max
-`cuMin` | cumulative min
-`cuTruthy` | cumulative count truthy
+`cumuSum` | cumulative sum
+`cumuProd` | cumulative product
+`cumuAll` | cumulative all truthy?
+`cumuAny` | cumulative any truthy?
+`cumuTruthy` | cumulative count truthy
+`cumuMin` | cumulative min
+`cumuMax` | cumulative max
 
 These methods take the dimension to work along as an argument (default `0`) and return a new cube with the same shape, keys and labels as the original array.
 
