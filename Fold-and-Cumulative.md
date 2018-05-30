@@ -109,6 +109,8 @@ Returns a new cube with the same shape, keys and labels as the original array (u
 
 ---
 
+<a name="method_cumu_one" href="#method_cumu_one">#</a> **Convenience cumulative methods** **--- to do ---**
+
 Name | Description
 |:--|:--|
 `cumuSum` | cumulative sum
@@ -118,6 +120,8 @@ Name | Description
 `cumuTruthy` | cumulative count truthy
 `cumuMin` | cumulative min
 `cumuMax` | cumulative max
+`cumuMinPosn` | cumulative index/key of maximum
+`cumuMaxPosn` | cumulative index/key of minimum
 
 These methods take the dimension to work along as an argument (default `0`) and return a new cube with the same shape, keys and labels as the original array.
 
