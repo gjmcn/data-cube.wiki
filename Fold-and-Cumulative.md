@@ -20,6 +20,8 @@ As an example, `x.sum(dim)` is equivalent to `x.fold(dim, (a,b) => a + b, 0)`.
 
 Returns a new cube.
 
+Note: `init` must be a singleton so wrap it in an additional array if necessary, e.g. `[[5,6]]`.
+
 ---
 
 <a name="method_fold_one" href="#method_fold_one">#</a> **Convenience fold methods** **--- to do ---**
