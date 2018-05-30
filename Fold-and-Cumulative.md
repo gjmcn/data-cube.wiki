@@ -40,10 +40,15 @@ Name | Description | If dimension `dim` empty
 `mean` | mean | `NaN`
 `geoMean` | geometric mean | `NaN`
 `range` | range | `NaN`
+`sameType` | same type? | `null`
 
 These methods take the dimension to fold as an argument (default `0`) and return a new cube.
 
-Note: Do not use `sum` with strings &mdash; the resulting strings will have an unexpected `'0'` at the beginning. Use `sew` or the native array method [join](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join) with strings.
+Notes:
+
+* Do not use `sum` with strings &mdash; the resulting strings will have an unexpected `'0'` at the beginning. Use `sew` or the native array method [join](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join) with strings.
+
+* `sameType` uses `typeof`. If entries have the same type, the result is a string indicating the type (e.g. `'number'`). Otherwise, the result is `false`.
 
 ---
 
@@ -77,7 +82,7 @@ Returns a new cube.
 
 ### Pseudo-Fold
 
-These methods do not typically fold the length of the relevant dimension to 1.
+These methods do not typically reduce the length of the relevant dimension to 1.
 
 ---
 
@@ -93,13 +98,15 @@ Returns a new cube.
 
 <a name="method_summary" href="#method_summary">#</a> **summary:** `Array.prototype.summary(dim = 0)` **--- to do ---**
 
-Summarize entries: type and (if all entries are finite numbers) summary statistics. [same](#method_fold_one) is used to get type.
+Summarize entries: type and (if all entries are finite numbers) summary statistics. [sameType](#method_fold_one) is used to get type.
 
 Returns a new cube.
 
 ---
 
 ### Cumulative
+
+Cumulative methods are like fold methods, but include all intermediate results &mdash; so the given dimension is *not* reduced to length 1.
 
 ---
 
