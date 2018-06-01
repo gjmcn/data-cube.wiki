@@ -1,4 +1,4 @@
-The first argument of these methods (`dim`) indicates the dimension to act along. If `dim` is `-1`, the original array is treated as a vector with no keys or labels.
+The first argument of these methods indicates the dimension to act along. If the dimension argument is `-1`, the original array is treated as a vector with no keys or labels.
 
 ---
 
@@ -10,33 +10,31 @@ Fold methods act along a given dimension, reducing it to length 1.
 
 <a name="method_fold" href="#method_fold">#</a> **fold:** `Array.prototype.fold(dim = 0, f, init)` **--- to do ---**
 
-Fold along dimension `dim` using function `f` and initial value `init`.
+Fold along dimension `dim` using function `f` and initial 'accumulated value' `init`.
 
-`f` is passed the 'accumulated value', the 'current value', the 'current index' (even if dimension `dim` has keys) and the original array.
+`f` is passed the accumulated value, the 'current entry', the 'current index' (even if dimension `dim` has keys) and the original array.
 
-If `init` is omitted, the first entries of the dimension are used.
+`init` must be a singleton so wrap it in an additional array if necessary, e.g. `[[5,6]]`.
 
-As an example, `x.sum(dim)` is equivalent to `x.fold(dim, (a,b) => a + b, 0)`.
+If `init` is omitted, the first entries of dimension `dim` are used and the fold has one less step.
 
 Returns a new cube.
-
-Note: `init` must be a singleton so wrap it in an additional array if necessary, e.g. `[[5,6]]`.
 
 ---
 
 <a name="method_fold_one" href="#method_fold_one">#</a> **Convenience fold methods** **--- to do ---**
 
-Name | Description | If dimension `dim` empty
+Name | Description | Initial value
 |:--|:--|--:|
 `sum` | sum | `0`
 `prod` | product | `1`
 `all` | all truthy? | `true`
 `any` | any truthy? | `false`
-`truthy` | count truthy | `0`
+`count` | count truthy | `0`
 `min` | minimum | `Infinity`
 `max` | maximum | `-Infinity`
-`minPosn` | index/key of maximum | `null`
-`maxPosn` | index/key of minimum | `null`
+`minPosn` | index/key of minimum | `null`
+`maxPosn` | index/key of maximum | `null`
 `mean` | mean | `NaN`
 `geoMean` | geometric mean | `NaN`
 `range` | range | `NaN`
@@ -46,7 +44,7 @@ These methods take the dimension to fold as an argument (default `0`) and return
 
 Notes:
 
-* Do not use `sum` with strings &mdash; the resulting strings will have an unexpected `'0'` at the beginning. Use `sew` or the native array method [join](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join) with strings.
+* Do not use `sum` with strings &mdash; the resulting strings will have an unwanted `0` at the beginning. Use `sew` or the native array method [join](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join) with strings.
 
 * `sameType` uses `typeof`. If entries have the same type, the result is a string indicating the type (e.g. `'number'`). Otherwise, the result is `false`.
 
@@ -61,10 +59,12 @@ Returns a new cube.
 ---
 
 <a name="method_var" href="#method_var">#</a>**--- to do ---**<br>
-**var:** `Array.prototype.var(dim = 0, n = true)`<br>
-**sd:** `Array.prototype.sd(dim = 0, n = true)`<br>
+**var:** `Array.prototype.var(dim = 0, dof = 0)`<br>
+**sd:** `Array.prototype.sd(dim = 0, dof = 0)`<br>
 
-Variance (`var`) and standard deviation (`sd`). If `n` is truthy, the length of dimension `dim` is used for normalization. Otherwise, one less than the length is used.
+Variance (`var`) and standard deviation (`sd`).
+
+The denominator in the variance calculation for an array/cube `x` is: `x.n(dim) - dof` (or `x.length - dof` if `dim` is `-1`).
 
 Returns a new cube.
 
@@ -72,7 +72,7 @@ Returns a new cube.
 
 <a name="method_wrap" href="#method_wrap">#</a> **wrap:** `Array.prototype.wrap(dim = 0, ret = 'full')` **--- to do ---**
 
-Each entry of the returned cube is a subcube of the original array where all dimensions except `dim` (possibly) have length 1. For example, the entries of `x.wrap(1)` are 'row vectors'.
+Each entry of the returned cube is a subcube of the original array. For example, the entries of `x.wrap(1)` are 'row vectors'.
 
 `ret` specifies whether each subcube should be a `'full'` subcube, `'core'` subcube or `'array'` (see [[sc|Get-and-Set-Subcubes#method_sc]] for details).
 
@@ -126,12 +126,12 @@ Name | Description
 `cumuProd` | cumulative product
 `cumuAll` | cumulative all truthy?
 `cumuAny` | cumulative any truthy?
-`cumuTruthy` | cumulative count truthy
+`cumuCount` | cumulative count truthy
 `cumuMin` | cumulative min
 `cumuMax` | cumulative max
-`cumuMinPosn` | cumulative index/key of maximum
-`cumuMaxPosn` | cumulative index/key of minimum
+`cumuMinPosn` | cumulative index/key of minimum
+`cumuMaxPosn` | cumulative index/key of maximum
 
-These methods take the dimension to work along as an argument (default `0`) and return a new cube with the same shape, keys and labels as the original array.
+These methods take the dimension to work along as an argument (default `0`) and return a new cube.
 
 ---

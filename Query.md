@@ -1,3 +1,71 @@
+The name of a query method indicates both the dimension of interest and the method's purpose. For example, `rowWhere` retrieves rows that satisfy a condition.
+
+## Options
+
+All query methods take a single 'options object' as an argument; the valid properties are:
+
+Name | Description | Default
+|:--|:--|--:|
+`row` | focal row| | first row
+`col` | focal column| | first column
+`page` | focal page | first page
+`sc` | focal subcube type (`'full'`, `'core'`, or `'array'`)'
+`ext` | external focal values |
+`mod` | modifier |
+`f` | function (takes priority over `mod`)|
+`count` | boolean | `false`
+`ret` | return (`'label'`, `'group'` or a function)|
+`set` | new value |
+`unique???` | unique focal values |
+
+<sub>(Not all properties are relevant to all query methods.)</sub>
+
+If the options argument is omitted, the default property values are used.
+
+The behavior of specific options is dicscussed below.
+
+## Focal Values
+
+The idea of *focal values* is fundamental to how query methods work. Focal values are described in the context of row-baased methods here, but the idea generalizes to other dimensions intutitively.
+
+Each row of a cube may have multiple entries (since the cube may have multiple columns and pages). However, any decision about a row (e.g. whether to select it or which group it belongs to) is based on a single value &mdash; its focal value. The focal values can be:
+
+* The vector associated with a given column and page of the original array; these are specified using the `col` and `page` options.
+
+* The subcube of the original array associated with a row. In this case, the `sc` option must be used to specify the type of subcube (see [[sc|Get-and-Set-Subcubes#method_sc]] for details) and the `func` option must be used (since the 'focal values' are not actually single values).
+
+* An external set of focal values can be supplied using the `ext` option. There must be the same number of focal values as the original array has rows.
+
+Only one of the above approaches can be used in a single method call. If none of `col`, `page`, `sc` or `ext` is used, the entries in the first column and first page are used.
+
+## HERE: mod and func
+
+The default behavior of methods can be modified using the `mod` or `func` options. For example, `rowWhere` will select rows with truthy focal values by default. However:
+
+* if `mod` is `50`, rows with a focal value of `50` are selected
+
+* if `mod` is `[50,60]`, rows with a focal value of `50` or `60` are selected
+
+* if `func` is `v => v < 50`, rows with a focal value of less than `50` are selected
+
+The `mod` option is ignored when the `func` option is used.
+
+SAY OTHER PROPS DICUSSED IN DOCS FOR INDIVID METHODS? - OR COVER MORE HERE?
+
+
+---
+
+<a name="method_where" href="#method_where">#</a> **--- to do ---**<br>
+**rowWhere:** `Array.prototype.rowWhere(ops)`<br>
+**colWhere:** `Array.prototype.colWhere(ops)`<br>
+**pageWhere:** `Array.prototype.pageWhere(ops)`
+
+Get rows column
+
+
+
+//----------------------OLD----------------------------------
+
 To use these methods, the original array must have at least one column and exactly one page.
 
 The first argument of each query method specifies one or more *focal columns* of the original array.
