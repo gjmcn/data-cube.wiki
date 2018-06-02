@@ -1,57 +1,108 @@
-The name of a query method indicates both the dimension of interest and the method's purpose. For example, `rowWhere` retrieves rows that satisfy a condition.
 
-## Options
+---
 
-All query methods take a single 'options object' as an argument; the valid properties are:
+<a name="method_query" href="#method_query">#</a> **query:** `Array.prototype.query(dim = '0, type = 'where', name_0, val_0, name_1, val_1, ...)` **--- to do ---**
 
-Name | Description | Default
+`dim` indicates which dimension to query  CAN USE WORDS!!!!!!!!!!!!!!!!!!!!!
+
+
+
+
+
+Each pair of arguments if referred to as an *option*. The valid option names are:
+
+Name | Description | Default | 
 |:--|:--|--:|
 `row` | focal row| | first row
 `col` | focal column| | first column
 `page` | focal page | first page
-`sc` | focal subcube type (`'full'`, `'core'`, or `'array'`)'
+`sc` | focal subcube type (`'full'`, `'core'`, or `'array'`)' |
 `ext` | external focal values |
 `mod` | modifier |
-`f` | function (takes priority over `mod`)|
-`count` | boolean | `false`
-`ret` | return (`'label'`, `'group'` or a function)|
-`set` | new value |
-`unique???` | unique focal values |
+`ret` | return |
 
-<sub>(Not all properties are relevant to all query methods.)</sub>
 
-If the options argument is omitted, the default property values are used.
 
-The behavior of specific options is dicscussed below.
 
-## Focal Values
+#### Query Type
 
-The idea of *focal values* is fundamental to how query methods work. Focal values are described in the context of row-baased methods here, but the idea generalizes to other dimensions intutitively.
+The first 'option pair' are more special (and are really ) passed is special:
 
-Each row of a cube may have multiple entries (since the cube may have multiple columns and pages). However, any decision about a row (e.g. whether to select it or which group it belongs to) is based on a single value &mdash; its focal value. The focal values can be:
+* it must be used (it is not optional!)
+
+* the name indicates the dimesion to qiery
+
+
+
+establishes the query dimension and query type. This is the only option that must be used and the only option where 
+
+In contrast, other opions are 
+
+
+
+Notes:
+
+* The `
+
+* As would expected, default values are used if an option is omitted or `undefined`.
+
+* [[Singleton arguments|Arguments]] are processed in the usual way.
+
+* When an option is a function to be applied, it must be a singleton.
+
+* To reuse options, use an array and spread syntax, e.g.
+  ```js
+  let ops = ['col', 'points', 'mod', '50'];
+  x.rowWhere(...ops);                  //rows where column 'points' is 50
+  x.rowWhere(...ops, 'count', true);   //count rows 
+  ```
+
+
+
+
+```js
+//count rows of x where column 'points' has value 50 
+x.rowWhere('col', 'points', 'mod', '50', 'count', true);
+```
+
+
+
+
+
+### Focal Values
+The idea of *focal values* is fundamental to how query methods work. Focal values are described in the context of row-based methods here, but the idea generalizes to other dimensions intuitively.
+
+Each row of a cube may have multiple entries since the cube may have multiple columns and pages. However, any decision about a row (e.g. whether to select it or which group it belongs to) is based on a single value &mdash; its focal value. The focal values can be:
 
 * The vector associated with a given column and page of the original array; these are specified using the `col` and `page` options.
 
-* The subcube of the original array associated with a row. In this case, the `sc` option must be used to specify the type of subcube (see [[sc|Get-and-Set-Subcubes#method_sc]] for details) and the `func` option must be used (since the 'focal values' are not actually single values).
+* The subcube of the original array associated with a row. In this case, the `sc` option must be used to specify the type of subcube (see [[sc|Get-and-Set-Subcubes#method_sc]] for details) and the `func` option must be used (since each focal 'value' may not actually be single value).
 
 * An external set of focal values can be supplied using the `ext` option. There must be the same number of focal values as the original array has rows.
 
-Only one of the above approaches can be used in a single method call. If none of `col`, `page`, `sc` or `ext` is used, the entries in the first column and first page are used.
+Only one of the above approaches can be used in a single method call. If none of `col`, `page`, `sc` or `ext` is used, the entries in the first column and first page are used. Consequently, neither `col` nor `page` need be used with vectors and `page` need not be used with matrices.
 
-## HERE: mod and func
+### `mod`
+The default behavior of methods can be modified using the `mod` option. Details are given in the documentation for each method, but the general approach is to use one or more values for simple modifications, and a (singleton) function for anything else. For example, `rowWhere` will select rows with truthy focal values by default, but if `mod` is:
 
-The default behavior of methods can be modified using the `mod` or `func` options. For example, `rowWhere` will select rows with truthy focal values by default. However:
+* `50`, rows with a focal value of `50` are selected
 
-* if `mod` is `50`, rows with a focal value of `50` are selected
+* `[50, 60, 70]`, rows with a focal value of `50`, `60` or `70` are selected
 
-* if `mod` is `[50,60]`, rows with a focal value of `50` or `60` are selected
+* `v => v < 50`, rows with a focal value of less than `50` are selected
 
-* if `func` is `v => v < 50`, rows with a focal value of less than `50` are selected
+### `ret`
+The `ret` option specifies what to return. The permitted values depend on the method, but
+(in addition to the default behavior associated with `undefined`) `'count'` is always permitted. ???????? This behaves intuit number of rows, columns or pages selected; for `rowGroup`, `colGroup` and `pageGroup`), the number in each group
 
-The `mod` option is ignored when the `func` option is used.
 
-SAY OTHER PROPS DICUSSED IN DOCS FOR INDIVID METHODS? - OR COVER MORE HERE?
 
+
+
+always default, count and function
+
+
+## Methods
 
 ---
 
@@ -60,7 +111,44 @@ SAY OTHER PROPS DICUSSED IN DOCS FOR INDIVID METHODS? - OR COVER MORE HERE?
 **colWhere:** `Array.prototype.colWhere(ops)`<br>
 **pageWhere:** `Array.prototype.pageWhere(ops)`
 
-Get rows column
+Get rows, columns or pages where the focal value `v` satisfies the given condition:
+
+`mod` | condition
+|:--|:--|
+omitted | `v` is truthy
+function | function returns truthy when passed `v`
+otherwise | `v` equal (`===`) to `mod`; or to any entry of `mod` if it is an array
+
+
+
+
+
+
+
+
+
+---
+
+## Notes
+
+* There is (as yet) no dedicated method for binning rows, columns or pages. Use `group` for binning, e.g.
+
+  ```js
+  x.rowGroup({
+    col: 'age',
+    count: true, 
+    func: v => {
+      if      (v < 20) return '0-19';
+      else if (v < 70) return '20-69';
+      else             return '70+';
+    }
+  ));
+  ```
+
+* There is currently no method for database style joins.
+
+
+
 
 
 
