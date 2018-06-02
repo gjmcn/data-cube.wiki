@@ -12,7 +12,15 @@ Fold methods act along a given dimension, reducing it to length 1.
 
 Fold along dimension `dim` using function `f` and initial 'accumulated value' `init`.
 
-`f` is passed the accumulated value, the 'current entry', the 'current index' (even if dimension `dim` has keys) and the original array.
+`f` is passed the accumulated value, the 'current entry', the 'current index' (even if dimension `dim` has keys) and the original array. 
+
+Notes:
+
+* `fold` uses the original shape of the original array to access its entries and to construct the returned cube &mdash; if `f` changes the shape of the original array, the result of `fold` is not affected.
+
+* The relevant keys and labels of the original array are copied to the returned cube before `f` is used.
+
+* If `f` changes the values of still-to-be-visited entries of the original array, `fold` *will* see the new values.
 
 `init` must be a singleton so wrap it in an additional array if necessary, e.g. `[[5,6]]`.
 
