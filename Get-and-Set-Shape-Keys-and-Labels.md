@@ -62,7 +62,7 @@ Returns the modified cube.
 
 <a name="method_label" href="#method_label">#</a> **label** `Array.prototype.label(dim = 0)`
 
-Get label of dimension `dim`. Returns `null` if the dimension does not have a label.
+Get label of dimension `dim`. Returns `null` if dimension `dim` does not have a label.
 
 ---
 
