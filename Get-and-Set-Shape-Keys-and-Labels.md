@@ -94,15 +94,11 @@ Returns the modified cube.
 
 ---
 
-<a name="method_drop" href="#method_drop">#</a> **drop** `Array.prototype.drop(dim, what)` **--- to do ---**
+<a name="method_set_strip" href="#method_set_strip">#</a> **$strip** `Array.prototype.$strip()` **--- to do ---**
 
-Remove the keys and/or label of dimension `dim`.
+Remove all keys and labels.
 
-Both arguments must be singletons.
-
-If `dim` is `undefined` or omitted, `drop` applies to all dimensions.
-
-`what` can be `'key'` or `'label'`. If `what` is omitted, the keys and the label are removed.
+Note the `$` in the method name &mdash; `$strip` changes the original array so is classed as a setter.
 
 Returns the modified cube.
 
