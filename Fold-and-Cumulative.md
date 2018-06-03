@@ -52,7 +52,7 @@ These methods take the dimension to fold as an argument (default `0`) and return
 
 Notes:
 
-* Do not use `sum` with strings &mdash; the resulting strings will have an unwanted `0` at the beginning. Use `sew` or the native array method [join](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join) with strings.
+* Do not use `sum` with strings. Use `sew` or the native array method [join](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join) with strings.
 
 * `sameType` uses `typeof`. If entries have the same type, the result is a string indicating the type (e.g. `'number'`). Otherwise, the result is `false`.
 
