@@ -45,7 +45,7 @@ Name | Description | Initial value
 `maxPosn` | index/key of maximum | `null`
 `mean` | mean | `NaN`
 `geoMean` | geometric mean | `NaN`
-`range` | range | `NaN`
+`range` | range | `-Infinity`
 `sameType` | same type? | `null`
 
 These methods take the dimension to fold as an argument (default `0`) and return a new cube.
