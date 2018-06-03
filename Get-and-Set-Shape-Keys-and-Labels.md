@@ -54,6 +54,8 @@ Returns `undefined` if dimension `dim` does not have keys.
 
 Set keys on dimension `dim` to `val`.
 
+To remove the keys on dimension `dim`, pass `null` as `val`.
+
 Returns the modified cube.
 
 ---
@@ -67,6 +69,8 @@ Get label of dimension `dim`. Returns `undefined` if the dimension does not have
 <a name="method_set_label" href="#method_set_label">#</a> **$label** `Array.prototype.$label(dim = 0, val)`
 
 Set label of dimension `dim` to `val`.
+
+To remove the label of dimension `dim`, pass `null` as `val`.
 
 Returns the modified cube.
 
