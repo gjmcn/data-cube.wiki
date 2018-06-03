@@ -46,7 +46,7 @@ Returns a non-negative integer.
 
 Returns an array containing the keys on dimension `dim`. The keys are in the same order as in the original array.
 
-Returns `undefined` if dimension `dim` does not have keys.
+Returns `null` if dimension `dim` does not have keys.
 
 ---
 
@@ -62,7 +62,7 @@ Returns the modified cube.
 
 <a name="method_label" href="#method_label">#</a> **label** `Array.prototype.label(dim = 0)`
 
-Get label of dimension `dim`. Returns `undefined` if the dimension does not have a label.
+Get label of dimension `dim`. Returns `null` if the dimension does not have a label.
 
 ---
 
