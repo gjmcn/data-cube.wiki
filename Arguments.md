@@ -52,7 +52,7 @@ Many methods broadcast one or more arguments;  [[concatenation|Basic#method_conc
 [3].add([4,5]);   //-> [7,8], 3 is broadcast
 ```
 
-DataCube only broadcasts singletons. Use `to` in other cases:
+Only singletons are broadcast. Use `to` in other cases:
 
 ```js
 let v = [3,4];
