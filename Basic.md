@@ -83,7 +83,9 @@ If `k` is passed, `hasKey` returns `true` if the original array has the key `k` 
 
 Concatenate vertically (`v`), horizontally (`h`) or 'back' (`b`).
 
-`v`, `h` and `b` broadcast all arguments and the original array. Non-singletons must all have the same shape except on the given dimension. For example, matrices with the same number of rows, but different numbers of columns can be concatenated with `h`.
+Arguments must have the same shape except on the 'concatenating dimension'. For example, when concatenating matrices with `h`, the matrices must have the same number of rows, but need not have the same number of columns.
+
+None of the arguments are broadcast.
 
 Returns a new cube.
 
