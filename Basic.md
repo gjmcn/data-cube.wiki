@@ -83,7 +83,7 @@ If `k` is passed, `hasKey` returns `true` if the original array has the key `k` 
 
 Concatenate vertically (`v`), horizontally (`h`) or 'back' (`b`).
 
-Arguments must have the same shape except on the 'concatenating dimension'. For example, when concatenating matrices with `h`, the matrices must have the same number of rows, but need not have the same number of columns.
+The original array and all of the arguments must have the same shape except on the 'concatenating dimension'. For example, when concatenating matrices with `h`, the matrices must have the same number of rows, but need not have the same number of columns.
 
 None of the arguments are broadcast.
 
