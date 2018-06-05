@@ -45,7 +45,7 @@ s.method('substr', [1,2], [2,3]);     //-> ['bc','xyz']
 s.method(['substr','slice'], 1, 3);   //-> ['bcd','wx']
 ```
 
-Many methods broadcast one or more arguments;  [[concatenation|Basic#method_concatenate]] and [[operator-like |Entrywise#method_op_like]] methods also broadcast the original array:
+Many methods broadcast one or more arguments; [[operator-like |Entrywise#method_op_like]] methods also broadcast the original array:
 
 ```js
 [3,4].add(5);     //-> [8,9], 5 is broadcast
