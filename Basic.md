@@ -79,9 +79,9 @@ If `k` is passed, `hasKey` returns `true` if the original array has the key `k` 
 <a name="method_concatenate" href="#method_concatenate">#</a> **--- to do ---**<br>
 **v:** `Array.prototype.v(arg0, arg1, arg2, ...)`<br>
 **h:** `Array.prototype.h(arg0, arg1, arg2, ...)`<br>
-**b:** `Array.prototype.b(arg0, arg1, arg2, ...)`
+**d:** `Array.prototype.d(arg0, arg1, arg2, ...)`
 
-Concatenate vertically (`v`), horizontally (`h`) or 'back' (`b`).
+Concatenate vertically (`v`), horizontally (`h`) or 'depthwise' (`d`).
 
 The original array and all of the arguments must have the same shape except on the 'concatenating dimension'. For example, when concatenating matrices with `h`, the matrices must have the same number of rows, but need not have the same number of columns.
 
