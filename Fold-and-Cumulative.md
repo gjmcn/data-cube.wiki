@@ -67,12 +67,12 @@ Returns a new cube.
 ---
 
 <a name="method_var" href="#method_var">#</a>**--- to do ---**<br>
-**var:** `Array.prototype.var(dim = 0, dof = 0)`<br>
-**sd:** `Array.prototype.sd(dim = 0, dof = 0)`<br>
+**var:** `Array.prototype.var(dim = 0, delta = 0)`<br>
+**sd:** `Array.prototype.sd(dim = 0, delta = 0)`<br>
 
 Variance (`var`) and standard deviation (`sd`).
 
-The denominator in the variance calculation for an array/cube `x` is: `x.n(dim) - dof` (or `x.length - dof` if `dim` is `-1`).
+The denominator in the variance calculation for an array/cube `x` is: `x.n(dim) - delta` (or `x.length - delta` if `dim` is `-1`).
 
 Returns a new cube.
 
