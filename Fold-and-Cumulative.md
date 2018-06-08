@@ -14,6 +14,12 @@ Fold along dimension `dim` using function `f` and initial 'accumulated value' `i
 
 `f` is passed the accumulated value, the 'current entry', the 'current index' (even if dimension `dim` has keys) and the original array. 
 
+`init` must be a singleton so wrap it in an additional array if necessary, e.g. `[[5,6]]`.
+
+If `init` is omitted, the first entry is used and each fold has one less step.
+
+Returns a new cube.
+
 Notes:
 
 * `fold` uses the original shape of the original array to access its entries and to construct the returned cube &mdash; if `f` changes the shape of the original array, the result of `fold` is not affected.
@@ -22,11 +28,9 @@ Notes:
 
 * If `f` changes the values of still-to-be-visited entries of the original array, `fold` *will* see the new values.
 
-`init` must be a singleton so wrap it in an additional array if necessary, e.g. `[[5,6]]`.
+* When `init` is an object (rather than a primitive value such as a number or a string), the same object is used for each fold &mdash; i.e. `init` is *not* copied.  Avoid (or be very careful when) using an `f` that mutates `init`.
 
-If `init` is omitted, the first entries of dimension `dim` are used and the fold has one less step.
-
-Returns a new cube.
+* Unlike the native array method [reduce](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/Reduce), `fold` does not skip 'holes'. This is significant since DataCube uses sparse arrays (i.e. holes) for uninitialized cubes (e.g. `x = [5].cube()`).
 
 ---
 
