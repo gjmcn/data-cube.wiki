@@ -89,6 +89,8 @@ None of the arguments are broadcast.
 
 Returns a new cube.
 
+Note: it is more efficient to call `v`, `h` or `d` once with multiple arguments than multiple times with a single argument. For example, `a.h(b,c,d)` is more efficient than `a.h(b).h(c).h(d)`.
+
 ---
 
 <a name="method_which" href="#method_which">#</a> **which:** `Array.prototype.which(f)`
