@@ -78,11 +78,11 @@ Returns a new cube.
 
 ---
 
-<a name="method_wrap" href="#method_wrap">#</a> **wrap:** `Array.prototype.wrap(dim = 0, ret = 'full')` **--- to do ---**
+<a name="method_wrap" href="#method_wrap">#</a> **wrap:** `Array.prototype.wrap(dim = 0, sc = 'full')` **--- to do ---**
 
 Each entry of the returned cube is a subcube of the original array. For example, the entries of `x.wrap(1)` are 'row vectors'.
 
-`ret` specifies whether each subcube should be a `'full'` subcube, `'core'` subcube or `'array'` (see [[sc|Get-and-Set-Subcubes#method_sc]] for details).
+`sc` specifies whether each subcube should be a `'full'` subcube, `'core'` subcube or `'array'` (see the `ret` argument of [[sc|Get-and-Set-Subcubes#method_sc]] for details).
 
 Returns a new cube.
 
