@@ -108,11 +108,17 @@ For each entry, set property `name0` to `val0`, `name1` to `val1`, ...
 
 If a given property does not exist, it is created.
 
-All arguments are broadcast. If a 'val' argument is a singleton function, it is _not_ used as the new value. Instead, the function is passed the corresponding entry of the original array, the current (vector) index and the original array; the returned value is used as the new property value.
+If a 'val' argument is a function, it is _not_ used as the new value. Instead, the function is passed the corresponding entry of the original array, the current (vector) index and the original array; the returned value is used as the new property value.
+
+All arguments are broadcast.
 
 Returns the modified cube.
 
-Note: if an error is thrown when `$prop` attempts to set a property (e.g. if an entry is `undefined`), any already-made changes will persist.
+Notes:
+
+* Be careful when using `$prop` to set properties to functions. Since functions are automatically evaluated, something like `x.$prop('a', () => f)` is required to set property `'a'` of each entry of `x` to the function `f`.
+
+* If an error is thrown when `$prop` attempts to set a property (e.g. if an entry is `undefined`), any already-made changes will persist.
 
 ---
 
