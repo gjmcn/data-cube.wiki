@@ -116,7 +116,7 @@ Returns the modified cube.
 
 Notes:
 
-* Be careful when using `$prop` to set properties to functions. Since functions are automatically evaluated, something like `x.$prop('a', () => f)` is required to set property `'a'` of each entry of `x` to the function `f`.
+* Be careful when using `$prop` to set properties to functions. Since functions are automatically evaluated, use `x.$prop('a', () => f)` to set property `'a'` of each entry of `x` to the function `f`.
 
 * If an error is thrown when `$prop` attempts to set a property (e.g. if an entry is `undefined`), any already-made changes will persist.
 
