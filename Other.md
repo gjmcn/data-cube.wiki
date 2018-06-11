@@ -2,7 +2,7 @@
 
 <a name="method_unwrap" href="#method_unwrap">#</a> **unwrap:** `Array.prototype.unwrap(dim = 0)` **--- to do ---**
 
-Unwrap dimension `dim` (see [[wrap|Reduce-and-Cumulative#method_wrap]]).
+Unwrap dimension `dim` (see [[wrap|Fold-and-Cumulative#method_wrap]]).
 
 Dimension `dim` of the original array must be of length 1. Furthermore, all entries must be arrays/cubes of the same shape with dimensions other than `dim` of length 1.
 
