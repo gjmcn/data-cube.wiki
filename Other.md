@@ -1,6 +1,6 @@
 ---
 
-<a name="method_unwrap" href="#method_unwrap">#</a> **unwrap:** `Array.prototype.unwrap(dim = 0)` **--- to do ---**
+<a name="method_unwrap" href="#method_unwrap">#</a> **unwrap:** `Array.prototype.unwrap(dim = 0)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Unwrap dimension `dim` (see [[wrap|Fold-and-Cumulative#method_wrap]]).
 
@@ -12,7 +12,7 @@ Returns a new cube.
 
 ---
 
-<a name="method_compare" href="#method_compare">#</a> **compare:** `Array.prototype.compare(b, assert = true)`
+<a name="method_compare" href="#method_compare">#</a> **compare:** `Array.prototype.compare(b, assert = true)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Test if the original array is 'the same as' `b`, i.e. has the same shape, keys, labels and entries (`===`).
 
@@ -24,7 +24,7 @@ If `assert` is falsy, `compare` returns the original array (which is always trut
 
 ---
 
-<a name="method_to_cube" href="#method_to_cube">#</a> **toCube:** `Array.prototype.toCube()`
+<a name="method_to_cube" href="#method_to_cube">#</a> **toCube:** `Array.prototype.toCube()`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Convert a standard array to a cube (if it is not one already).
 
@@ -32,7 +32,7 @@ Returns the cube.
 
 ---
 
-<a name="method_vble" href="#method_vble">#</a> **vble:** `Array.prototype.vble(dim = 0)`  **--- to do ---**
+<a name="method_vble" href="#method_vble">#</a> **vble:** `Array.prototype.vble(dim = 0)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Each 'observation' in the original array is represented by an object. `dim` indicates which dimension represents the 'variables'. For example, if `dim` is `1`, the columns are the variables and there is an object for each row-page pair. Each object indicates the row and page that it corresponds to and the value of each variable.
 
