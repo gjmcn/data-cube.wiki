@@ -8,7 +8,7 @@ Fold methods act along a given dimension, reducing it to length 1.
 
 ---
 
-<a name="method_fold" href="#method_fold">#</a> **fold:** `Array.prototype.fold(dim = 0, f, init)` **--- to do ---**
+<a name="method_fold" href="#method_fold">#</a> **fold:** `Array.prototype.fold(dim = 0, f, init)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Fold along dimension `dim` using function `f` and initial 'accumulated value' `init`.
 
@@ -34,7 +34,7 @@ Notes:
 
 ---
 
-<a name="method_fold_one" href="#method_fold_one">#</a> **Convenience fold methods** **--- to do ---**
+<a name="method_fold_one" href="#method_fold_one">#</a> **Convenience fold methods**&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Name | Description | Initial value
 |:--|:--|--:|
@@ -62,7 +62,7 @@ Notes:
 
 ---
 
-<a name="method_sew" href="#method_sew">#</a> **sew:** `Array.prototype.sew(dim = 0, sep = ',')` **--- to do ---**
+<a name="method_sew" href="#method_sew">#</a> **sew:** `Array.prototype.sew(dim = 0, sep = ',')`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Like the native array method [join](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join), but works along a given dimension.
 
@@ -70,8 +70,8 @@ Returns a new cube.
 
 ---
 
-<a name="method_var" href="#method_var">#</a>**--- to do ---**<br>
-**var:** `Array.prototype.var(dim = 0, delta = 0)`<br>
+<a name="method_var" href="#method_var">#</a><br>
+**var:** `Array.prototype.var(dim = 0, delta = 0)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup><br>
 **sd:** `Array.prototype.sd(dim = 0, delta = 0)`<br>
 
 Variance (`var`) and standard deviation (`sd`).
@@ -82,7 +82,7 @@ Returns a new cube.
 
 ---
 
-<a name="method_wrap" href="#method_wrap">#</a> **wrap:** `Array.prototype.wrap(dim = 0, sc = 'full')` **--- to do ---**
+<a name="method_wrap" href="#method_wrap">#</a> **wrap:** `Array.prototype.wrap(dim = 0, sc = 'full')`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Each entry of the returned cube is a subcube of the original array. For example, the entries of `x.wrap(1)` are 'row vectors'.
 
@@ -98,7 +98,7 @@ These methods do not typically reduce the length of the relevant dimension to 1.
 
 ---
 
-<a name="method_quantile" href="#method_quantile">#</a> **quantile:** `Array.prototype.quantile(dim = 0, prob = [0, 0.25, 0.5, 0.75, 1])` **--- to do ---**
+<a name="method_quantile" href="#method_quantile">#</a> **quantile:** `Array.prototype.quantile(dim = 0, prob = [0, 0.25, 0.5, 0.75, 1])`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Quantiles corresponding to the probabilities `prob`.
 
@@ -108,7 +108,8 @@ Returns a new cube.
 
 ---
 
-<a name="method_summary" href="#method_summary">#</a> **summary:** `Array.prototype.summary(dim = 0)` **--- to do ---**
+<a name="method_summary" href="#method_summary">#</a> **summary:** `Array.prototype.summary(dim = 0)`
+&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Summarize entries: type and (if all entries are finite numbers) summary statistics. [sameType](#method_fold_one) is used to get type.
 
@@ -122,7 +123,7 @@ Cumulative methods are like fold methods, but include all intermediate results &
 
 ---
 
-<a name="method_cumu" href="#method_cumu">#</a> **cumu:** `Array.prototype.cumu(dim = 0, f, init)` **--- to do ---**
+<a name="method_cumu" href="#method_cumu">#</a> **cumu:** `Array.prototype.cumu(dim = 0, f, init)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 As [fold](#method_fold), but the returned cube includes all intermediate results.
 
@@ -130,7 +131,7 @@ Returns a new cube with the same shape, keys and labels as the original array (u
 
 ---
 
-<a name="method_cumu_one" href="#method_cumu_one">#</a> **Convenience cumulative methods** **--- to do ---**
+<a name="method_cumu_one" href="#method_cumu_one">#</a> **Convenience cumulative methods**&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Name | Description
 |:--|:--|
