@@ -2,7 +2,7 @@
 ---
 
 <a name="method_rows" href="#method_rows">#</a><br>
-**rows:** `Array.prototype.rows(ret = 'none')`<br>
+**rows:** `Array.prototype.rows(ret = 'none')`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup><br>
 **cols:** `Array.prototype.cols(ret = 'none')`<br>
 **pages:** `Array.prototype.pages(ret = 'none')`
 
