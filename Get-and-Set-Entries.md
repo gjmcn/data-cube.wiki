@@ -4,7 +4,7 @@
 
 ---
 
-<a name="method_at" href="#method_at">#</a> **at:** `Array.prototype.at(r = null, c = null, p = null)`
+<a name="method_at" href="#method_at">#</a> **at:** `Array.prototype.at(r = null, c = null, p = null)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Returns the entry at row `r`, column `c` and page `p`.
 
@@ -12,7 +12,7 @@ Pass `null` (or `undefined` or omit the argument) to specify the first row/colum
 
 ---
 
-<a name="method_set_at" href="#method_set_at">#</a> **$at:** `Array.prototype.$at(r = null, c = null, p = null, val)`
+<a name="method_set_at" href="#method_set_at">#</a> **$at:** `Array.prototype.$at(r = null, c = null, p = null, val)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Set the corresponding entry (see `at`) to `val`.
 
@@ -34,7 +34,7 @@ New non-entry properties can be added to a cube or a standard array. For example
 
 ---
 
-<a name="method_vec" href="#method_vec">#</a> **vec:** `Array.prototype.vec(i = null)`
+<a name="method_vec" href="#method_vec">#</a> **vec:** `Array.prototype.vec(i = null)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Get the entries specified by `i`.
 
@@ -46,7 +46,7 @@ Returns a new array.
 
 ---
 
-<a name="method_set_vec" href="#method_set_vec">#</a> **$vec:** `Array.prototype.$vec(i = null, val)`
+<a name="method_set_vec" href="#method_set_vec">#</a> **$vec:** `Array.prototype.$vec(i = null, val)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Set the selected entries (see `vec`) to `val`.
 
@@ -58,7 +58,7 @@ Returns the modified cube.
 
 ---
 
-<a name="method_rcp" href="#method_rcp">#</a> **rcp:** `Array.prototype.rcp(r = null, c = null, p = null)` **--- to do ---**
+<a name="method_rcp" href="#method_rcp">#</a> **rcp:** `Array.prototype.rcp(r = null, c = null, p = null)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Get entries at the given row (`r`), column (`c`) and page (`p`) indices/keys.
 
@@ -70,7 +70,7 @@ Returns a new array.
 
 ---
 
-<a name="method_set_rcp" href="#method_set_rcp">#</a> **$rcp:** `Array.prototype.$rcp(r = null, c = null, p = null, val)` **--- to do ---**
+<a name="method_set_rcp" href="#method_set_rcp">#</a> **$rcp:** `Array.prototype.$rcp(r = null, c = null, p = null, val)` &emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Set the selected entries (see `rcp`) to `val`.
 
