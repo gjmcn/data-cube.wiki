@@ -1,26 +1,9 @@
+### Query Options
 
----
-
-<a name="method_query" href="#method_query">#</a> **query:** `Array.prototype.query(dim = '0, type = 'where', name_0, val_0, name_1, val_1, ...)` **--- to do ---**
-
-`dim` is the dimension to query.
-
-`type` indicates the query type. Valid values are `'where'`, `'by'` (order) and `'group'`.
-
-All other arguments are passed as name-value option pairs. For example:
-
-Options and query types are discussed in detail in the following sections.
-
-
-????DOES QUERY ALWAYS RETURN A CUBE - EVEN FOR COUNTS?
-
-
-### Options
-
-The valid options are:
+Query methods are passed 'option pairs' as arguments: `name0`, `val0`, `name1`, `val1`. The valid options are:
 
 Name | Description | Default | 
-|:--|:--|--:|
+|:--|:--|:--|
 `'row'` | index/key of focal row | `null` (first row)
 `'col` | index/key of focal column| `null` (first column)
 `'page'` | index/key of focal page | `null` (first page)
@@ -28,20 +11,21 @@ Name | Description | Default |
 `'ext'` | external focal values |
 `'mod'` | modify query behavior |
 `'ret'` | what to return |
-`'top'` | maximum number of 'results' to return | `null` (all)
+`'top'` | maximum number of rows/columns/pages to return | `null` (all)
+
+The individual options are discussed in detail below.
+
+Neither option names nor values are broadcast.
 
 The order in which option pairs are passed is not important.
 
-Notes:
+To reuse options in different queries, use an array and spread syntax, e.g.
 
-* When an option is a function to be applied, it must be a singleton.
-
-* To reuse options, use an array and spread syntax, e.g.
-  ```js
-  let ops = ['col', 'points', 'mod', '50'];
-  x.query(0, 'where', ...ops);                   //rows with 50 in points column
-  x.query(0, 'where', ...ops, 'ret', 'count');   //count rows
-  ```
+```js
+let ops = ['col', 'points', 'mod', '50'];
+x.rowWhere(...ops);                   //rows with 50 in points column
+x.rowWhere(...ops, 'ret', 'count');   //number of rows with 50 in points column 
+```
 
 ---
 
@@ -61,58 +45,88 @@ Only one of the above approaches can be used in a single method call. If none of
 ---
 
 ##### `'mod'`
-The default behavior for a given query type can be modified using the `'mod'` option. Details for individual query types are given below, but the general approach is to use one or more values for simple modifications, and a function for anything else. For example, assuming that `x` is a matrix that has a column with the key `points`:
+The default behavior for a given query type can be modified using the `'mod'` option. Details for individual methods are given below, but the general approach is to use one or more values for simple modifications, and a function for anything else:
 
 ```js
 // select rows with a truthy value in the points column
-x.query(0, 'where', 'col', 'points');
+x.rowWhere('col', 'points');
 
 //select rows with 50 in the points column (uses ===)
-x.query(0, 'where', 'col', 'points', 'mod', 50);
+x.rowWhere('col', 'points', 'mod', 50);
 
 //select rows with 50, 60 or 70 in the points column
-x.query(0, 'where', 'col', 'points', 'mod', [50,60,70]);
+x.rowWhere('col', 'points', 'mod', [50,60,70]);
 
 //select rows with less than 50 in the points column
-x.query(0, 'where', 'col', 'points', 'mod', v => v < 50);
+x.rowWhere('col', 'points', 'mod', v => v < 50);
 ```
 
 ---
 
 ##### `'ret'`, `'top'`
-The `'ret'` option specifies what to return; `'top'` specifies how many of them. For example:
+The `'ret'` option specifies what to return; `'top'` specifies how many of them. `ret` can be `'count'` or a function (or omitted or `undefined` for the default):
 
 ```js
-// count rows with exactly 50 in the pointscolumn
-x.query(0, 'where', 'col', 'points', 'top', 10);
+// rows with a truthy value in the `'pass'` column
+x.rowWhere('col', 'pass');
 
-// return (up to) first 10 rows with exactly 50 points
-x.query(0, 'where', 'col', 'points', 'top', 10);
+// return (up to) first 10 'pass rows'
+x.rowWhere('col', 'pass', top, 10);
 
-// group on country column, return (up to) first 3 countries
-x.query(0, 'group', 'col', 'country', 'top', 3);
+// count pass rows
+x.rowWhere('col', 'pass', 'ret', 'count');
+
+// boolean for each pass row indicating if > 50 in points column
+x.rowWhere('col', 'pass', 'ret', rw => rw.at(0,'score') > 50);
 ```
 
-The permitted values of `'ret'` depend on the query type.
+---
+
+### Query Methods
 
 ---
 
+<a name="method_where" href="#method_where">#</a><br>
+**rowWhere:** `Array.prototype.rowWhere(name0, val0, name1, val1, ...)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup><br>
+**colWhere:** `Array.prototype.colWhere(name0, val0, name1, val1, ...)`<br>
+**pageWhere:** `Array.prototype.pageWhere(name0, val0, name1, val1, ...)`
 
+Select rows (or column or pages) based on focal values.
+
+Rows are selected based on their focal value and the `mod` option:
+
+* `mod` omitted or `undefined`:  truthy focal value
+
+* `mod` a singleton: focal value equal to (`===`) value of `mod`
+
+* `mod` an array: focal value equal to any value in the array
+
+* `mod` a function: focal value, row index and calling array passed to function; row selected if function returns truthy
+
+Rows are  HERE!!!!!!!!!!!!!!!!!!!!!!!!!!1
 
 ---
 
-### Query Types
+<a name="method_by" href="#method_by">#</a><br>
+**rowBy:** `Array.prototype.rowBy(name0, val0, name1, val1, ...)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup><br>
+**colBy:** `Array.prototype.colBy(name0, val0, name1, val1, ...)`<br>
+**pageBy:** `Array.prototype.pageBy(name0, val0, name1, val1, ...)`
 
-##### 
+---
 
+<a name="method_group" href="#method_group">#</a><br>
+**rowGroup:** `Array.prototype.rowGroup(name0, val0, name1, val1, ...)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup><br>
+**colGroup:** `Array.prototype.colGroup(name0, val0, name1, val1, ...)`<br>
+**pageGroup:** `Array.prototype.pageGroup(name0, val0, name1, val1, ...)`
 
+---
 
 ### Notes
 
-* There is currently no dedicated method for binning rows, columns or pages. Use a group query for now, e.g.
+* There is currently no method for binning rows, columns or pages. Use a group query for now, e.g.
 
   ```js
-  x.query(0, 'group',
+  x.rowGroup(
     'col', 'points',
     'mod', v => {
       if      (v < 20) return '0-19';
