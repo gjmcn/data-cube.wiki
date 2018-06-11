@@ -6,7 +6,7 @@ These are the only methods that do not convert the original array to a cube.
 
 ---
 
-<a name="method_cube" href="#method_cube">#</a> **cube:** `Array.prototype.cube(val)`
+<a name="method_cube" href="#method_cube">#</a> **cube:** `Array.prototype.cube(val)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Returns a new cube with shape specified by the original array: `[nRows, nColumns, nPages]`. If a dimension length is omitted or `undefined`, it defaults to 1.
 
@@ -16,7 +16,7 @@ The entries of the returned cube are set to `val`.
 
 ---
 
-<a name="method_rand" href="#method_rand">#</a> **rand:** `Array.prototype.rand(mx)`
+<a name="method_rand" href="#method_rand">#</a> **rand:** `Array.prototype.rand(mx)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Returns a new cube with shape specified by the original array: `[nRows, nColumns, nPages]`. If a dimension length is omitted or `undefined`, it defaults to 1.
 
@@ -26,7 +26,7 @@ If passed, `mx` must be a positive integer. Each entry of the returned cube is a
 
 ---
 
-<a name="method_normal" href="#method_normal">#</a> **normal:** `Array.prototype.normal(mu = 0, sigma = 1)`
+<a name="method_normal" href="#method_normal">#</a> **normal:** `Array.prototype.normal(mu = 0, sigma = 1)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Returns a new cube with shape specified by the original array: `[nRows, nColumns, nPages]`. If a dimension length is omitted or `undefined`, it defaults to 1.
 
@@ -34,7 +34,7 @@ Each entry of the returned cube is a sample from a normal distribution with mean
 
 ---
 
-<a name="method_categ" href="#method_categ">#</a> **categ:** `Array.prototype.categ(prob, ret = 'index')` **--- to do ---**
+<a name="method_categ" href="#method_categ">#</a> **categ:** `Array.prototype.categ(prob, ret = 'index')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Returns a new cube with shape specified by the original array: `[nRows, nColumns, nPages]`. If a dimension length is omitted or `undefined`, it defaults to 1.
 
@@ -48,7 +48,7 @@ Each entry of the returned cube is a sample from the categorical distribution `p
 
 ---
 
-<a name="method_step" href="#method_step">#</a> **step:** `Array.step()` **--- to do ---**
+<a name="method_step" href="#method_step">#</a> **step:** `Array.step()`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 The entries of the original array are interpreted as: `[start, finish, jump, unit, utc]`.
 
@@ -66,29 +66,11 @@ Notes:
 
 ---
 
-<a name="method_from_object" href="#method_from_object">#</a> **fromObject:** `Array.fromObject(obj)` **--- to do ---**
-
-Returns a dictionary. The property names of the object `obj` are the row keys, the property values are the entries.
-
-Uses `Object.getOwnPropertyNames(obj)` to get property names.
-
-`fromObject` is called as a method of `Array`, e.g. `Array.fromObject({a:5, b:6})`.
-
----
-
-<a name="method_from_map" href="#method_from_map">#</a> **fromMap:** `Array.fromMap(mp)` **--- to do ---**
-
-Returns a dictionary. The keys of the map  `mp` are the row keys, the values are the entries.
-
-`fromMap` is called as a method of `Array`, e.g. `Array.fromMap(new Map([['a', 5], ['b', 6]]))`.
-
----
-
 ### Copy
 
 ---
 
-<a name="method_copy" href="#method_copy">#</a> **copy:** `Array.prototype.copy(ret = 'full')`
+<a name="method_copy" href="#method_copy">#</a> **copy:** `Array.prototype.copy(ret = 'full')`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Shallow copy.
 
