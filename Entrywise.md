@@ -2,7 +2,7 @@ Entrywise methods return a new cube with the same shape, keys and labels as the 
 
 ---
 
-<a name="method_ew_no_arg" href="#method_ew_no_arg">#</a> **Methods that take no arguments:** **--- to do ---**
+<a name="method_ew_no_arg" href="#method_ew_no_arg">#</a> **Methods that take no arguments:**&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Name | Function
 |:--|:--|
@@ -48,7 +48,7 @@ Name | Function
 
 ---
 
-<a name="method_op_like" href="#method_op_like">#</a> **Operator-like methods:** **--- to do ---**
+<a name="method_op_like" href="#method_op_like">#</a> **Operator-like methods:**&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Name | Operator/Function
 |:--|:--|
@@ -86,7 +86,7 @@ Multiple arguments can be passed to operator-like methods as a shorthand way of 
 
 ---
 
-<a name="method_method" href="#method_method">#</a> **method:** `Array.prototype.method(name, arg1, arg2, arg3, ...)` **--- to do ---**
+<a name="method_method" href="#method_method">#</a> **method:** `Array.prototype.method(name, arg1, arg2, arg3, ...)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Call method `name` of each entry of the original array. `arg1`, `arg2`, `arg3`, ... are passed to the named method.
 
@@ -94,7 +94,7 @@ All arguments are broadcast:
 
 ---
 
-<a name="method_prop" href="#method_prop">#</a> **prop:** `Array.prototype.prop(name)` **--- to do ---**
+<a name="method_prop" href="#method_prop">#</a> **prop:** `Array.prototype.prop(name)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Get the property `name` of each entry.
 
@@ -102,7 +102,7 @@ Get the property `name` of each entry.
 
 ---
 
-<a name="method_set_prop" href="#method_set_prop">#</a> **$prop:** `Array.prototype.$prop(name0, val0, name1, val1, ...)` **--- to do ---**
+<a name="method_set_prop" href="#method_set_prop">#</a> **$prop:** `Array.prototype.$prop(name0, val0, name1, val1, ...)` &emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 For each entry, set property `name0` to `val0`, `name1` to `val1`, ...
 
@@ -122,7 +122,7 @@ Notes:
 
 ---
 
-<a name="method_cmap" href="#method_cmap">#</a> **cmap:** `Array.prototype.cmap(f, asThis)` **--- to do ---**
+<a name="method_cmap" href="#method_cmap">#</a> **cmap:** `Array.prototype.cmap(f, asThis)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 'cube-map'. As the native array method [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map), but:
 
