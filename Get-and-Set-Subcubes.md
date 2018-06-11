@@ -1,8 +1,6 @@
-Note: the following [[query|Query]] methods are also subcube getters/setters: [[where|Query#method_where]], [[$where|Query#method_set_where]], [[unless|Query#method_unless]], [[$unless|Query#method_set_unless]].
-
 ---
 
-<a name="method_sc" href="#method_sc">#</a> **sc:** `Array.prototype.sc(r = null, c = null, p = null, ret = 'full')`
+<a name="method_sc" href="#method_sc">#</a> **sc:** `Array.prototype.sc(r = null, c = null, p = null, ret = 'full')`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Get the specified rows (`r`), columns (`c`) and pages (`p`).
 
@@ -18,7 +16,7 @@ Pass `null` (or `undefined` or omit the argument) to indicate that all indices/k
 
 ---
 
-<a name="method_set_sc" href="#method_set_sc">#</a> **$sc:** `Array.prototype.$sc(r = null, c = null, p = null, val)`
+<a name="method_set_sc" href="#method_set_sc">#</a> **$sc:** `Array.prototype.$sc(r = null, c = null, p = null, val)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Set the corresponding subcube (see `sc`) to `val`.
 
@@ -29,7 +27,7 @@ Returns the modified cube.
 ---
 
 <a name="method_row" href="#method_row">#</a><br>
-**row:** `Array.prototype.row(j, ret = 'full')`<br>
+**row:** `Array.prototype.row(j, ret = 'full')`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup><br>
 **col:** `Array.prototype.col(j, ret = 'full')`<br>
 **page:** `Array.prototype.page(j, ret = 'full')`
 
@@ -42,7 +40,7 @@ Returns the modified cube.
 ---
 
 <a name="method_set_row" href="#method_set_row">#</a><br>
-**$row:** `Array.prototype.$row(j, val)`<br>
+**$row:** `Array.prototype.$row(j, val)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup><br>
 **$col:** `Array.prototype.$col(j, val)`<br>
 **$page:** `Array.prototype.$page(j, val)`
 
@@ -55,7 +53,7 @@ Returns the modified cube.
 ---
 
 <a name="method_down" href="#method_down">#</a><br>
-**down:** `Array.prototype.down(s = null, e = null, ret)`<br>
+**down:** `Array.prototype.down(s = null, e = null, ret)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup><br>
 **along:** `Array.prototype.along(s = null, e = null, ret)`<br>
 **back:** `Array.prototype.back(s = null, e = null, ret)`
 
@@ -70,7 +68,7 @@ Pass `null` or `undefined` as `e` or omit `e` to finish at the end of the releva
 ---
 
 <a name="method_set_down" href="#method_set_down">#</a><br>
-**$down:** `Array.prototype.$down(s = null, e = null, val)`<br>
+**$down:** `Array.prototype.$down(s = null, e = null, val)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup><br>
 **$along:** `Array.prototype.$along(s = null, e = null, val)`<br>
 **$back:** `Array.prototype.$back(s = null, e = null, val)`
 
@@ -82,7 +80,7 @@ Returns the modified cube.
 
 ---
 
-<a name="method_head" href="#method_head">#</a> **head:** `Array.prototype.head(nr = null, nc = null, np = null, ret = 'full')`
+<a name="method_head" href="#method_head">#</a> **head:** `Array.prototype.head(nr = null, nc = null, np = null, ret = 'full')`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Get the first `nr` rows, `nc` columns and `np` pages.
 
