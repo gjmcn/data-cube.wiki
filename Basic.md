@@ -1,6 +1,7 @@
 ---
 
-<a name="method_flip" href="#method_flip">#</a> **flip:** `Array.prototype.flip(dim = 0)` **--- to do ---**
+<a name="method_flip" href="#method_flip">#</a> **flip:** `Array.prototype.flip(dim = 0)`
+&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Reverse the order of dimension `dim`.
 
@@ -8,7 +9,8 @@ Returns a new cube.
 
 ---
 
-<a name="method_shuffle" href="#method_shuffle">#</a> **shuffle:** `Array.prototype.shuffle(dim = 0)` **--- to do ---**
+<a name="method_shuffle" href="#method_shuffle">#</a> **shuffle:** `Array.prototype.shuffle(dim = 0)`
+&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Shuffle dimension `dim`.
 
@@ -16,7 +18,8 @@ Returns a new cube.
 
 ---
 
-<a name="method_sample" href="#method_sample">#</a> **sample:** `Array.prototype.sample(dim = 0, ns = 1)` **--- to do ---**
+<a name="method_sample" href="#method_sample">#</a> **sample:** `Array.prototype.sample(dim = 0, ns = 1)`
+&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Sample `ns` rows, columns or pages with replacement.
 
@@ -24,7 +27,7 @@ Returns a new cube.
 
 ---
 
-<a name="method_roll" href="#method_roll">#</a> **roll:** `Array.prototype.roll(dim = 0, shift = 1)` **--- to do ---**
+<a name="method_roll" href="#method_roll">#</a> **roll:** `Array.prototype.roll(dim = 0, shift = 1)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Circular shift dimension `dim` by `shift`. Use a negative `shift` to shift backwards.
 
@@ -32,7 +35,7 @@ Returns a new cube.
 
 ---
 
-<a name="method_times" href="#method_times">#</a> **times:** `Array.prototype.times(dim = 0, mult = 2)` **--- to do ---**
+<a name="method_times" href="#method_times">#</a> **times:** `Array.prototype.times(dim = 0, mult = 2)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Repeat along dimension `dim` `mult` times.
 
@@ -40,7 +43,7 @@ Returns a new cube.
 
 ---
 
-<a name="method_to" href="#method_to">#</a> **to:** `Array.prototype.to(target)` **--- to do ---**
+<a name="method_to" href="#method_to">#</a> **to:** `Array.prototype.to(target)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Repeat dimensions of the original array that have length 1 to match the shape of `target`. Dimensions of the original array that do not have length 1 must have the same length as the corresponding dimensions of `target`. 
 
@@ -48,7 +51,7 @@ Returns a new cube.
 
 ---
 
-<a name="method_squeeze" href="#method_squeeze">#</a> **squeeze:** `Array.prototype.squeeze()` **--- to do ---**
+<a name="method_squeeze" href="#method_squeeze">#</a> **squeeze:** `Array.prototype.squeeze()`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Move dimensions of length greater than 1 'to the front'.
 
@@ -56,7 +59,7 @@ Returns a new cube.
 
 ---
 
-<a name="method_tp" href="#method_tp">#</a> **tp:** `Array.prototype.tp(perm = [1,0,2])` **--- to do ---**
+<a name="method_tp" href="#method_tp">#</a> **tp:** `Array.prototype.tp(perm = [1,0,2])`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Transpose.
 
@@ -66,7 +69,7 @@ Returns a new cube.
 
 ---
 
-<a name="method_has_key" href="#method_has_key">#</a> **hasKey:** `Array.prototype.hasKey(dim = 0, k)`
+<a name="method_has_key" href="#method_has_key">#</a> **hasKey:** `Array.prototype.hasKey(dim = 0, k)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 If `k` is omitted, returns `true` if the original array has keys on dimension `dim`, otherwise returns `false`.
 
@@ -76,7 +79,7 @@ If `k` is passed, `hasKey` returns `true` if the original array has the key `k` 
 
 ---
 
-<a name="method_concatenate" href="#method_concatenate">#</a> **--- to do ---**<br>
+<a name="method_concatenate" href="#method_concatenate">#</a>&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup><br>
 **v:** `Array.prototype.v(arg0, arg1, arg2, ...)`<br>
 **h:** `Array.prototype.h(arg0, arg1, arg2, ...)`<br>
 **d:** `Array.prototype.d(arg0, arg1, arg2, ...)`
@@ -93,7 +96,7 @@ Note: it is more efficient to call `v`, `h` or `d` once with multiple arguments 
 
 ---
 
-<a name="method_which" href="#method_which">#</a> **which:** `Array.prototype.which(f)`
+<a name="method_which" href="#method_which">#</a> **which:** `Array.prototype.which(f)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Vector indices of entries that satisfy a given condition.
 
@@ -113,7 +116,7 @@ Returns a new array.
 
 ---
 
-<a name="method_order" href="#method_order">#</a> **order:** `Array.prototype.order(how = 'asc', ret = 'value')` **--- to do ---**
+<a name="method_order" href="#method_order">#</a> **order:** `Array.prototype.order(how = 'asc', ret = 'value')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Sort entries.
 
@@ -143,7 +146,7 @@ Returns a new array.
 
 ---
 
-<a name="method_order_key" href="#method_order_key">#</a> **orderKey:** `Array.prototype.orderKey(dim = 0, how = 'asc', convert = 'none')` **--- to do ---**
+<a name="method_order_key" href="#method_order_key">#</a> **orderKey:** `Array.prototype.orderKey(dim = 0, how = 'asc', convert = 'none')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Sort dimension `dim` by its keys.
 
@@ -155,7 +158,7 @@ Returns a new cube.
 
 ---
 
-<a name="method_freq" href="#method_freq">#</a> **freq:** `Array.prototype.freq(dict = false)` **--- to do ---**
+<a name="method_freq" href="#method_freq">#</a> **freq:** `Array.prototype.freq(dict = false)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Count occurrences of each unique value. `===` is used to compare entries.
 
