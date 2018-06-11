@@ -4,13 +4,13 @@
 
 ---
 
-<a name="method_shape" href="#method_shape">#</a> **shape** `Array.prototype.shape()`
+<a name="method_shape" href="#method_shape">#</a> **shape** `Array.prototype.shape()`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Returns a 3-entry array: the number of rows, columns and pages.
 
 ---
 
-<a name="method_set_shape" href="#method_set_shape">#</a> **$shape** `Array.prototype.$shape(shp)`
+<a name="method_set_shape" href="#method_set_shape">#</a> **$shape** `Array.prototype.$shape(shp)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Set the shape (see `shape`). The number of entries must not change.
 
@@ -28,7 +28,7 @@ Set the shape (see `shape`). The number of entries must not change.
 
 ---
 
-<a name="method_n" href="#method_n">#</a> **n:** `Array.prototype.n(dim = 0)`
+<a name="method_n" href="#method_n">#</a> **n:** `Array.prototype.n(dim = 0)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Length of dimension `dim`.
 
@@ -42,7 +42,7 @@ Returns a non-negative integer.
 
 ---
 
-<a name="method_key" href="#method_key">#</a> **key** `Array.prototype.key(dim = 0)`
+<a name="method_key" href="#method_key">#</a> **key** `Array.prototype.key(dim = 0)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Returns an array containing the keys on dimension `dim`. The keys are in the same order as in the original array.
 
@@ -50,7 +50,7 @@ Returns `null` if dimension `dim` does not have keys.
 
 ---
 
-<a name="method_set_key" href="#method_set_key">#</a> **$key** `Array.prototype.$key(dim = 0, val)`
+<a name="method_set_key" href="#method_set_key">#</a> **$key** `Array.prototype.$key(dim = 0, val)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Set keys on dimension `dim` to `val`.
 
@@ -60,13 +60,13 @@ Returns the modified cube.
 
 ---
 
-<a name="method_label" href="#method_label">#</a> **label** `Array.prototype.label(dim = 0)`
+<a name="method_label" href="#method_label">#</a> **label** `Array.prototype.label(dim = 0)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Get label of dimension `dim`. Returns `null` if dimension `dim` does not have a label.
 
 ---
 
-<a name="method_set_label" href="#method_set_label">#</a> **$label** `Array.prototype.$label(dim = 0, val)`
+<a name="method_set_label" href="#method_set_label">#</a> **$label** `Array.prototype.$label(dim = 0, val)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Set label of dimension `dim` to `val`.
 
@@ -80,25 +80,7 @@ Returns the modified cube.
 
 ---
 
-<a name="method_diag" href="#method_diag">#</a> **diag:** `Array.prototype.diag()` **--- to do ---**
-
-Get main diagonal.
-
-Returns a new cube.
-
----
-
-<a name="method_set_diag" href="#method_set_diag">#</a> **$diag:** `Array.prototype.$diag(val)` **--- to do ---**
-
-Set main diagonal to `val`.
-
-`val` is broadcast.
-
-Returns the modified cube.
-
----
-
-<a name="method_set_strip" href="#method_set_strip">#</a> **$strip** `Array.prototype.$strip()` **--- to do ---**
+<a name="method_set_strip" href="#method_set_strip">#</a> **$strip** `Array.prototype.$strip()`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Remove all keys and labels.
 
