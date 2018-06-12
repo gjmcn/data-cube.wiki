@@ -7,10 +7,10 @@ Name | Description | Default |
 `'row'` | index/key of focal row | `null` (first row)
 `'col` | index/key of focal column| `null` (first column)
 `'page'` | index/key of focal page | `null` (first page)
-`'sc'` | focal subcube type (`'full'`, `'core'`, or `'array'`)' |
+`'sc'` | focal subcube type (`'full'`, `'core'`, or `'array'`) |
 `'ext'` | external focal values |
 `'mod'` | modify query behavior |
-`'ret'` | what to return |
+`'ret'` | what to return | `'full'` (retain shape, keys and labels)
 `'top'` | maximum number of rows/columns/pages to return | `null` (all)
 
 The individual options are discussed in detail below.
@@ -36,7 +36,7 @@ Each row of a cube may have multiple entries since the cube may have multiple co
 
 * The vector associated with a given column and page of the original array; these are specified using the `'col'` and `'page'` options.
 
-* The subcube of the original array associated with a row. In this case, the `'sc'` option must be used to specify the type of subcube (see [[sc|Get-and-Set-Subcubes#method_sc]] for details) and the `'mod'` option must be a function (since each focal 'value' may not actually be single value).
+* The subcube of the original array associated with a row. In this case, the `'sc'` option must be used to specify the type of subcube (`'full'`, `'core'` or `'array'` &mdash; see [[sc|Get-and-Set-Subcubes#method_sc]] for details) and the `'mod'` option must be a function (since each focal 'value' may not actually be single value).
 
 * An external set of focal values can be supplied using the `'ext'` option. There must be the same number of focal values as the original array has rows.
 
@@ -63,21 +63,29 @@ x.rowWhere('col', 'points', 'mod', v => v < 50);
 
 ---
 
-##### `'ret'`, `'top'`
-The `'ret'` option specifies what to return; `'top'` specifies how many of them. `ret` can be `'count'` or a function (or omitted or `undefined` for the default):
+##### `'ret'`
+The `'ret'` option specifies what to return. `ret` can be `'count'` or specify the type of subcube to return: `'full'`, `'core'` or `'array'` (see [[sc|Get-and-Set-Subcubes#method_sc]] for details):
 
 ```js
 // rows with a truthy value in the `'pass'` column
 x.rowWhere('col', 'pass');
 
-// return (up to) first 10 'pass rows'
-x.rowWhere('col', 'pass', top, 10);
+// returned cube has no keys or labels
+x.rowWhere('col', 'pass', 'ret', 'core');
 
 // count pass rows
 x.rowWhere('col', 'pass', 'ret', 'count');
+```
 
-// boolean for each pass row indicating if > 50 in points column
-x.rowWhere('col', 'pass', 'ret', rw => rw.at(0,'score') > 50);
+---
+
+##### `'top'`
+
+`'top'` specifies the maximum number of rows, columns or pages to return:
+
+```js
+// up to first 10 rows with a truthy value in the `'pass'` column
+x.rowWhere('col', 'pass', 'top' 10);
 ```
 
 ---
@@ -91,9 +99,7 @@ x.rowWhere('col', 'pass', 'ret', rw => rw.at(0,'score') > 50);
 **colWhere:** `Array.prototype.colWhere(name0, val0, name1, val1, ...)`<br>
 **pageWhere:** `Array.prototype.pageWhere(name0, val0, name1, val1, ...)`
 
-Select rows (or column or pages) based on focal values.
-
-Rows are selected based on their focal value and the `mod` option:
+Select rows (or column or pages) based on their focal values and the `mod` option:
 
 * `mod` omitted or `undefined`:  truthy focal value
 
@@ -103,8 +109,6 @@ Rows are selected based on their focal value and the `mod` option:
 
 * `mod` a function: focal value, row index and calling array passed to function; row selected if function returns truthy
 
-Rows are  HERE!!!!!!!!!!!!!!!!!!!!!!!!!!1
-
 ---
 
 <a name="method_by" href="#method_by">#</a><br>
@@ -112,12 +116,20 @@ Rows are  HERE!!!!!!!!!!!!!!!!!!!!!!!!!!1
 **colBy:** `Array.prototype.colBy(name0, val0, name1, val1, ...)`<br>
 **pageBy:** `Array.prototype.pageBy(name0, val0, name1, val1, ...)`
 
+Order the rows (or columns or pages). 
+
+If the `mod` option is a function, it is used to compare focal values &mdash; see the native [sort](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort) method for details.
+
+Returns a new cube or array (assuming `ret` is not `'count'`); the calling array is not modified.
+
 ---
 
 <a name="method_group" href="#method_group">#</a><br>
 **rowGroup:** `Array.prototype.rowGroup(name0, val0, name1, val1, ...)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup><br>
 **colGroup:** `Array.prototype.colGroup(name0, val0, name1, val1, ...)`<br>
 **pageGroup:** `Array.prototype.pageGroup(name0, val0, name1, val1, ...)`
+
+!HERE!!!!!!!!!!!!!!!!!!!!!!!!1
 
 ---
 
