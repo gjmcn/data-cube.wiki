@@ -4,6 +4,8 @@
 &nbsp;&nbsp;[[Arguments|Arguments]]<br>
 &nbsp;&nbsp;[[Getting and Setting|Getting-and-Setting]]<br>
 &nbsp;&nbsp;[[Implementation|Implementation]]<br>
+&nbsp;&nbsp;[[Performance|Performance]]<br>
+&nbsp;&nbsp;[[Status and Roadmap|Status-and-Roadmap]]<br>
 **Methods**<br>
 &nbsp;&nbsp;[[Create and Copy|Create and Copy]]<br>
 &nbsp;&nbsp;[[Basic|Basic]]<br>
