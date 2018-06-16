@@ -80,7 +80,7 @@ If `k` is passed, `hasKey` returns `true` if the original array has the key `k` 
 ---
 
 <a name="method_concatenate" href="#method_concatenate">#</a><br>
-**v:** `Array.prototype.v(arg0, arg1, arg2, ...)`&emsp;<sup><b>[added (draft) &#10003;&emsp;tests &#10799;]</b></sup><br>
+**v:** `Array.prototype.v(arg0, arg1, arg2, ...)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup><br>
 **h:** `Array.prototype.h(arg0, arg1, arg2, ...)`<br>
 **d:** `Array.prototype.d(arg0, arg1, arg2, ...)`
 
