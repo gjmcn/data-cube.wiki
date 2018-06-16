@@ -92,7 +92,11 @@ None of the arguments are broadcast.
 
 Returns a new cube.
 
-Note: it is more efficient to call `v`, `h` or `d` once with multiple arguments than multiple times with a single argument. For example, `a.h(b,c,d)` is more efficient than `a.h(b).h(c).h(d)`.
+Notes:
+
+* It is more efficient to call `v`, `h` or `d` once with multiple arguments than multiple times with a single argument. For example, `a.h(b,c,d)` is more efficient than `a.h(b).h(c).h(d)`.
+
+* Use the native array method [concat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat) when the original array and the arguments are standard arrays (and/or non-arrays) or to ignore their shape, keys and labels.
 
 ---
 
