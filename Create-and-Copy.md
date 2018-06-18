@@ -19,7 +19,7 @@ The methods in this section are special:
 
 Returns a new cube with shape specified by the original array: `[nRows, nColumns, nPages]`. If a dimension length is omitted or `undefined`, it defaults to 1.
 
-The entries of the returned cube are set to `val`.
+The entries of the returned cube are set to `val`. If `val` is omitted or `undefined`, the returned cube is sparse.
 
 `val` is broadcast.
 
