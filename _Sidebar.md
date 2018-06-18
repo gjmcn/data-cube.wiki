@@ -17,5 +17,5 @@
 &nbsp;&nbsp;[[Fold and Cumulative|Fold and Cumulative]]<br>
 &nbsp;&nbsp;[[Set Theory|Set-Theory]]<br>
 &nbsp;&nbsp;[[Query|Query]]<br>
-&nbsp;&nbsp;[[Other|Other]]<br>
-&nbsp;&nbsp;[[Exported Functions|Exported-Function]]<br>
+&nbsp;&nbsp;[[Other Methods|Others]]<br>
+&nbsp;&nbsp;[[Exported Functions|Exported-Functions]]<br>
