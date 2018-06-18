@@ -2,7 +2,7 @@ The methods in this section are special:
 
 * They do *not* convert the original array to a cube.
 
-* They can be called as standard functions. Specifically, if `dc` is the function exported by DataCube (see [[toCube|Other#method_to_cube]]), the methods in this section can be called as properties of `dc`. For example:
+* They can be called as standard functions. Specifically, if `dc` is the function exported by DataCube (see [[toCube|Other-Methods#method_to_cube]]), the methods in this section can be called as properties of `dc`. For example:
   ```js
   dc.cube([2,3],7);   //equivalent to [2,3].cube(7)
   dc.rand([2,3],7);   //equivalent to [2,3].rand(7)
