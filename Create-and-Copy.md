@@ -1,4 +1,13 @@
-These are the only methods that do not convert the original array to a cube.
+The methods in this section are special:
+
+* They do *not* convert the original array to a cube.
+
+* They can be called as standard functions. Specifically, DataCube exports a function `dc` which is equivalent to `Array.prototype.cube`; the other methods can be called as properties of `dc`. For example:
+  ```js
+  dc([2,3],7);       //equivalent to [2,3].cube(7)
+  dc.rand([2,3],7)   //equivalent to [2,3].rand(7)
+  dc.copy(x);        //equivalent to x.copy()
+  ```
 
 ---
 
