@@ -6,7 +6,8 @@
 &nbsp;&nbsp;[[Implementation|Implementation]]<br>
 &nbsp;&nbsp;[[Performance|Performance]]<br>
 &nbsp;&nbsp;[[Roadmap|Roadmap]]<br>
-**Methods**<br>
+**Docs**<br>
+&nbsp;&nbsp;[[Exported Functions|Exported-Function]]<br>
 &nbsp;&nbsp;[[Create and Copy|Create and Copy]]<br>
 &nbsp;&nbsp;[[Basic|Basic]]<br>
 &nbsp;&nbsp;[[Get and Set Entries|Get-and-Set-Entries]]<br>
