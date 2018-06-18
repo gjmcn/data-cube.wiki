@@ -7,7 +7,6 @@
 &nbsp;&nbsp;[[Performance|Performance]]<br>
 &nbsp;&nbsp;[[Roadmap|Roadmap]]<br>
 **Docs**<br>
-&nbsp;&nbsp;[[Exported Functions|Exported-Function]]<br>
 &nbsp;&nbsp;[[Create and Copy|Create and Copy]]<br>
 &nbsp;&nbsp;[[Basic|Basic]]<br>
 &nbsp;&nbsp;[[Get and Set Entries|Get-and-Set-Entries]]<br>
@@ -19,3 +18,4 @@
 &nbsp;&nbsp;[[Set Theory|Set-Theory]]<br>
 &nbsp;&nbsp;[[Query|Query]]<br>
 &nbsp;&nbsp;[[Other|Other]]<br>
+&nbsp;&nbsp;[[Exported Functions|Exported-Function]]<br>
