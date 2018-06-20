@@ -35,17 +35,31 @@ Returns a new cube.
 
 ---
 
-<a name="method_times" href="#method_times">#</a> **times:** `Array.prototype.times(dim = 0, mult = 2)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_tile" href="#method_tile">#</a> **tile:** `Array.prototype.tile(dim = 0, mult = 2, ret = 'full')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Repeat along dimension `dim` `mult` times.
+
+`ret` specifies what to return:
+
+* `'full'`: cube with keys and labels inherited from the original array except on dimension `dim` which has no keys or labels
+
+* `'core'`: cube with no keys or labels
 
 Returns a new cube.
 
 ---
 
-<a name="method_to" href="#method_to">#</a> **to:** `Array.prototype.to(target)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_tile_to" href="#method_tile_to">#</a> **tileTo:** `Array.prototype.tileTo(y, ret = 'full')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
-Repeat dimensions of the original array that have length 1 to match the shape of `target`. Dimensions of the original array that do not have length 1 must have the same length as the corresponding dimensions of `target`. 
+Repeat original array as required so that the returned cube has the same shape as `y`.
+
+On each dimension, the length of `y` must be a multiple of the length of the original array. 
+
+`ret` specifies what to return:
+
+* `'full'`: cube with keys and labels inherited from the original array on dimensions where the original array and `y` are the same length; no keys or labels on other dimensions
+
+* `'core'`: cube with no keys or labels
 
 Returns a new cube.
 
