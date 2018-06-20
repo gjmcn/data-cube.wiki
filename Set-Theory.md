@@ -4,7 +4,7 @@ Comparison between 'set elements' is based on `===`.
 
 ### Basic Set Theory
 
-These methods ignore shape, keys and labels and return a new array with no duplicate entries. The entries of the returned array appear in the same order as they do in the original array and the argument (starting with the original array).
+These methods ignore shape, keys and labels and return a new array with no duplicate entries. The entries of the returned array appear in the same order as they do in the original array and the arguments (starting with the original array, then the first argument, ...).
 
 ---
 
@@ -14,13 +14,16 @@ Remove duplicates.
 
 ---
 
-<a name="method_set_classic" href="#method_set_classic">#</a><br>
-**inter:** `Array.prototype.inter(b)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup><br>
-**union:** `Array.prototype.union(b)`<br>
-**diff:** `Array.prototype.diff(b)`<br>
-**symmDiff:** `Array.prototype.symmDiff(b)`<br>
+<a name="method_basic_set_theory" href="#method_basic_set_theory">#</a><br>
+**union:** `Array.prototype.union(arg0, arg1, arg2, ...)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup><br>
+**inter:** `Array.prototype.inter(arg0, arg1, arg2, ...)`<br>
+**diff:** `Array.prototype.diff(arg0, arg1, arg2, ...)`<br>
 
-Intersection (`inter`), union (`union`), difference (`diff`) and symmetric difference (`symmDiff`).
+`union`: entries that appear in the original array _or any_ of the arguments.
+
+`inter` (intersection): entries that appear in the original array _and all_ of the arguments.
+
+`diff`  (difference): entries that appear in the original array _and none_ of the arguments.
 
 ---
 
@@ -34,9 +37,9 @@ Returns `true` if no two entries are equal to each other, otherwise returns `fal
 
 ---
 
-<a name="method_in" href="#method_in">#</a> **in:** `Array.prototype.in(b)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_is_in" href="#method_is_in">#</a> **isIn:** `Array.prototype.isIn(arg0, arg1, arg2, ...)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
-Returns a new cube with boolean entries and the same shape, keys and labels as the original array. An entry of the returned cube is `true` if the corresponding entry of the original array is equal to any entry of `b`.
+Returns a new cube with boolean entries and the same shape, keys and labels as the original array. An entry of the returned cube is `true` if the corresponding entry of the original array appears in any of the arguments.
 
 ---
 
