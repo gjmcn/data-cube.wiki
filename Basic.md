@@ -35,9 +35,9 @@ Returns a new cube.
 
 ---
 
-<a name="method_tile" href="#method_tile">#</a> **tile:** `Array.prototype.tile(dim = 0, mult = 2, ret = 'full')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_tile" href="#method_tile">#</a> **tile:** `Array.prototype.tile(dim = 0, n = 2, ret = 'full')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
-Repeat along dimension `dim` `mult` times.
+Repeat along dimension `dim` `n` times.
 
 `ret` specifies what to return:
 
@@ -53,11 +53,11 @@ Returns a new cube.
 
 Repeat original array as required so that the returned cube has the same shape as `y`.
 
-On each dimension, the length of `y` must be a multiple of the length of the original array. 
+On each dimension, the length of `y` divided by the length of the original array must be a positive integer. 
 
 `ret` specifies what to return:
 
-* `'full'`: cube with keys and labels inherited from the original array on dimensions where the original array and `y` are the same length; no keys or labels on other dimensions
+* `'full'`: cube with keys and labels inherited from the original array on 'unrepeated dimensions'; no keys or labels on 'repeated dimensions'.
 
 * `'core'`: cube with no keys or labels
 
