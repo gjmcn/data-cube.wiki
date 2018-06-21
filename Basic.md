@@ -53,11 +53,11 @@ Returns a new cube.
 
 Repeat original array as required so that the returned cube has the same shape as `y`.
 
-On each dimension, the required number of repeats must be a non-negative integer.
+On each dimension, the required number of 'tiles' must be a non-negative integer.
 
 `ret` specifies what to return:
 
-* `'full'`: cube with keys and labels inherited from the original array on 'unrepeated dimensions'; no keys or labels on 'repeated dimensions'
+* `'full'`: on dimensions where the original array and `y` are the same length, the returned cube inherits the keys and labels from the original array; the returned cube has no keys or labels on other dimensions
 
 * `'core'`: cube with no keys or labels
 
