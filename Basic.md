@@ -94,13 +94,13 @@ If `k` is passed, `hasKey` returns `true` if the original array has the key `k` 
 ---
 
 <a name="method_concatenate" href="#method_concatenate">#</a><br>
-**v:** `Array.prototype.v(arg0, arg1, arg2, ...)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup><br>
-**h:** `Array.prototype.h(arg0, arg1, arg2, ...)`<br>
-**d:** `Array.prototype.d(arg0, arg1, arg2, ...)`
+**vert:** `Array.prototype.vert(arg0, arg1, arg2, ...)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup><br>
+**horiz:** `Array.prototype.horiz(arg0, arg1, arg2, ...)`<br>
+**depth:** `Array.prototype.depth(arg0, arg1, arg2, ...)`
 
-Concatenate vertically (`v`), horizontally (`h`) or 'depthwise' (`d`).
+Concatenate vertically (`vert`), horizontally (`horiz`) or 'depthwise' (`depth`).
 
-The original array and all of the arguments must have the same shape except on the 'concatenating dimension'. For example, when concatenating matrices with `h`, the matrices must have the same number of rows, but need not have the same number of columns.
+The original array and all of the arguments must have the same shape except on the 'concatenating dimension'. For example, when concatenating matrices with `horiz`, the matrices must have the same number of rows, but need not have the same number of columns.
 
 None of the arguments are broadcast.
 
@@ -108,9 +108,9 @@ Returns a new cube.
 
 Notes:
 
-* It is more efficient to call `v`, `h` or `d` once with multiple arguments than multiple times with a single argument. For example, `a.h(b,c,d)` is more efficient than `a.h(b).h(c).h(d)`.
+* It is more efficient to call `vert`, `horiz` or `depth` once with multiple arguments rather than multiple times with a single argument. For example, `a.horiz(b,c,d)` is more efficient than `a.horiz(b).horiz(c).horiz(d)`.
 
-* Use the native array method [concat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat) when the original array and the arguments are standard arrays (and/or non-arrays) or to ignore their shape, keys and labels.
+* Use the native array method [concat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat) to ignore the shape, keys and labels of the original array and all arguments.
 
 ---
 
