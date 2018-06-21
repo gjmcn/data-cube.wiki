@@ -86,7 +86,7 @@ Returns a new cube.
 
 Each entry of the returned cube is a subcube of the original array. For example, the entries of `x.wrap(1)` are 'row vectors'.
 
-`sc` specifies whether each subcube should be a `'full'` subcube, `'core'` subcube or `'array'` (see the `ret` argument of [[sc|Get-and-Set-Subcubes#method_sc]] for details).
+`sc` specifies whether each subcube should be a `'full'` subcube, `'core'` subcube or `'array'` (see the `ret` argument of [[subcube|Get-and-Set-Subcubes#method_subcube]] for details).
 
 Returns a new cube.
 
