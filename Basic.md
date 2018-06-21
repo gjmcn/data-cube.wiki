@@ -57,7 +57,7 @@ On each dimension, the length of `y` divided by the length of the original array
 
 `ret` specifies what to return:
 
-* `'full'`: cube with keys and labels inherited from the original array on 'unrepeated dimensions'; no keys or labels on 'repeated dimensions'.
+* `'full'`: cube with keys and labels inherited from the original array on 'unrepeated dimensions'; no keys or labels on 'repeated dimensions'
 
 * `'core'`: cube with no keys or labels
 
