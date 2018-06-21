@@ -12,7 +12,7 @@ Name | Description | Default |
 `'row'` | index/key of focal row | `null` (first row)
 `'col` | index/key of focal column| `null` (first column)
 `'page'` | index/key of focal page | `null` (first page)
-`'sc'` | focal subcube type (`'full'`, `'core'`, or `'array'`) |
+`'subcube'` | focal subcube type (`'full'`, `'core'`, or `'array'`) |
 `'ext'` | external focal values |
 `'cond'` | selection condition | `'null`' (select if truthy)
 `'group'` | how to group selected rows/columns/pages | `null` (no groups)
@@ -41,16 +41,16 @@ Notes:
 
 ---
 
-##### `'row'`, `'col'`, `'page'`, `'sc'`, `'ext'`
+##### `'row'`, `'col'`, `'page'`, `'subcube'`, `'ext'`
 Each row of a cube may have multiple entries since the cube may have multiple columns and pages. However, any decision about a row (e.g. whether to select it or which group it belongs to) is based on a single value &mdash; its **focal value**. The focal values can be:
 
 * The vector associated with a given column and page of the original array; these are specified using the `'col'` and `'page'` options.
 
-* The subcube of the original array associated with a row. In this case, the `'sc'` option must be used to specify the type of subcube (`'full'`, `'core'` or `'array'` &mdash; see [[sc|Get-and-Set-Subcubes#method_sc]] for details) and the `'cond'` option must be a function (since each focal 'value' is actually a subcube).
+* The subcube of the original array associated with a row. In this case, the `'subcube'` option must be used to specify the type of subcube (`'full'`, `'core'` or `'array'` &mdash; see [[subcube|Get-and-Set-Subcubes#method_subcube]] for details) and the `'cond'` option must be a function (since each focal 'value' is actually a subcube).
 
 * An external set of focal values can be supplied using the `'ext'` option. There must be the same number of focal values as the original array has rows.
 
-Only one of the above approaches can be used in a single method call. If none of `'col'`, `'page'`, `'sc'` or `'ext'` is used, the entries in the first column and first page are used. A useful consequence of this default behavior is that neither `'col'` nor `'page'` need be used with vectors and `'page'` need not be used with matrices.
+Only one of the above approaches can be used in a single method call. If none of `'col'`, `'page'`, `'subcube'` or `'ext'` is used, the entries in the first column and first page are used. A useful consequence of this default behavior is that neither `'col'` nor `'page'` need be used with vectors and `'page'` need not be used with matrices.
 
 ---
 
@@ -126,7 +126,7 @@ The `'order'` option specifies how selected rows are ordered:
 ---
 
 ##### `'ret'`
-The `'ret'` option specifies the type of subcube to return: `'full'` (default), `'core'` or `'array'` (see [[sc|Get-and-Set-Subcubes#method_sc]] for details) or alternatively, `'ret'` can be `'posn'` or `'count'`:
+The `'ret'` option specifies the type of subcube to return: `'full'` (default), `'core'` or `'array'` (see [[subcube|Get-and-Set-Subcubes#method_subcube]] for details) or alternatively, `'ret'` can be `'posn'` or `'count'`:
 
 ```js
 // rows with a truthy value in the pass column
