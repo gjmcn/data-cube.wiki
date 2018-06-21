@@ -35,7 +35,7 @@ Returns a new cube.
 
 ---
 
-<a name="method_tile" href="#method_tile">#</a> **tile:** `Array.prototype.tile(dim = 0, n = 2, ret = 'full')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_tile" href="#method_tile">#</a> **tile:** `Array.prototype.tile(dim = 0, n = 2, ret = 'full')`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Repeat along dimension `dim` `n` times.
 
@@ -49,7 +49,7 @@ Returns a new cube.
 
 ---
 
-<a name="method_tile_to" href="#method_tile_to">#</a> **tileTo:** `Array.prototype.tileTo(y, ret = 'full')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_tile_to" href="#method_tile_to">#</a> **tileTo:** `Array.prototype.tileTo(y, ret = 'full')`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Repeat original array as required so that the returned cube has the same shape as `y`.
 
