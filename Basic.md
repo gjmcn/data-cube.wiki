@@ -53,7 +53,7 @@ Returns a new cube.
 
 Repeat original array as required so that the returned cube has the same shape as `y`.
 
-On each dimension, the length of `y` divided by the length of the original array must be a positive integer. 
+On each dimension, the required number of repeats must be a non-negative integer.
 
 `ret` specifies what to return:
 
