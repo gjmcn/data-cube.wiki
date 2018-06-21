@@ -5,9 +5,9 @@ Setters return the modified cube; this allows setters to be chained.
 A setter takes the same arguments as the corresponding getter, plus one additional argument: the new value(s) for the thing being set. All setters use the last argument passed as the new value; this allows getter arguments to be omitted:
 
 ```js
-let x = [5,4,3].rand();     //5-by-4-by-3
-x.$sc([0,4], 2, null, 9);   //set subcube entries to 9 (rows 0 and 4, col 2, all pages)
-x.$sc([0,4], 2, 9);         //same, use default null to indicate 'all pages'
+let x = [5,4,3].rand();          //5-by-4-by-3
+x.$subcube([0,4], 2, null, 9);   //set subcube entries to 9 (rows 0 and 4, col 2, all pages)
+x.$subcube([0,4], 2, 9);         //same, use default null to indicate 'all pages'
 ```
 
 As demonstrated in the above example, getters and setters use `null` to indicate a 'default behavior' rather than a default value. Here is another example:
