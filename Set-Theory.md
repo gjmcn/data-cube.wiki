@@ -1,4 +1,4 @@
-Comparison between 'set elements' is based on `===`.
+Comparison between 'set elements' is based on the same rules as `===`.
 
 ---
 
