@@ -39,7 +39,7 @@ Returns `true` if no two entries are equal to each other, otherwise returns `fal
 
 <a name="method_is_in" href="#method_is_in">#</a> **isIn:** `Array.prototype.isIn(arg0, arg1, arg2, ...)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
-Returns a new cube with boolean entries and the same shape, keys and labels as the original array. An entry of the returned cube is `true` if the corresponding entry of the original array appears in any of the arguments.
+Returns a new cube with boolean entries and the same shape, keys and labels as the original array. An entry of the returned cube is `true` if the corresponding entry of the original array appears _in any_ of the arguments.
 
 ---
 
