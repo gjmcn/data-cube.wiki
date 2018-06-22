@@ -1,4 +1,8 @@
-Comparison between 'set elements' uses the same rules as `===` except that `NaN` elements are considered equal (whereas `NaN === NaN` is `false`).
+Notes on set theory methods:
+
+* Comparison between 'set elements' uses the same rules as `===` except that `NaN` elements are considered equal (whereas `NaN === NaN` is `false`).
+
+* Passing `undefined` (or `[undefined]`) as an argument is *not* the same as omitting the argument &mdash;  `undefined` is a 1-element 'set'.
 
 ---
 
