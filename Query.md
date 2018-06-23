@@ -19,7 +19,7 @@ Name | Description | Default (`undefined`)|
 `col` | index/key of focal column| first column
 `page` | index/key of focal page | first page
 `subcube` | focal subcube type (`'full'`, `'core'`, or `'array'`) |
-`ext` | external focal values |
+`focal` | focal values |
 `where` | selection condition | select if truthy
 `group` | how to group selected rows/columns/pages | no groups
 `order` | how to order selected rows/columns/pages | as appear in calling array
@@ -30,16 +30,16 @@ Name | Description | Default (`undefined`)|
 
 ---
 
-##### `row`, `col`, `page`, `subcube`, `ext`
+##### `row`, `col`, `page`, `subcube`, `focal`
 Each row of a cube may have multiple entries since the cube may have multiple columns and pages. However, any decision about a row (e.g. whether to select it or which group it belongs to) is based on a single value &mdash; its **focal value**. The focal values can be:
 
 * The vector associated with a given column and page of the original array; these are specified using the `col` and `page` options.
 
 * The subcube of the original array associated with a row. In this case, the `subcube` option must be used to specify the type of subcube (`full`, `core` or `array` &mdash; see [[subcube|Get-and-Set-Subcubes#method_subcube]] for details) and the `where` option must be a function (since each focal 'value' is actually a subcube).
 
-* An external set of focal values can be supplied using the `ext` option. There must be the same number of focal values as the original array has rows.
+* An explicit set of focal values can be supplied using the `focal` option. There must be the same number of focal values as the original array has rows.
 
-Only one of the above approaches can be used in a single method call. If none of `col`, `page`, `subcube` or `ext` is used, the entries in the first column and first page are used. A useful consequence of this default behavior is that neither `col` nor `page` need be used with vectors and `page` need not be used with matrices.
+Only one of the above approaches can be used in a single method call. If none of `col`, `page`, `subcube` or `focal` is used, the entries in the first column and first page are used. A useful consequence of this default behavior is that neither `col` nor `page` need be used with vectors and `page` need not be used with matrices.
 
 ---
 
