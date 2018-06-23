@@ -44,20 +44,6 @@ Each entry of the returned cube is a sample from a normal distribution with mean
 
 ---
 
-<a name="method_categ" href="#method_categ">#</a> **categ:** `Array.prototype.categ(prob, ret = 'index')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
-
-Returns a new cube with shape specified by the original array: `[nRows, nColumns, nPages]`. If a dimension length is omitted or `undefined`, it defaults to 1.
-
-Each entry of the returned cube is a sample from the categorical distribution `prob`. The entries of `prob` must be non-negative and finite, but need not sum to 1 since `categ` will normalize them.
-
-`ret` specifies what each entry of the returned cube should contain:
-
-* `index`: vector index of the corresponding entry of `prob`
-
-* `key`: row key of the corresponding entry of `prob` &mdash; `prob` must be a dictionary when this option is used
-
----
-
 <a name="method_step" href="#method_step">#</a> **step:** `Array.step()`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 The entries of the original array are interpreted as: `[start, finish, jump, unit, utc]`.
