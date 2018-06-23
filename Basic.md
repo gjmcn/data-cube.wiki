@@ -6,25 +6,7 @@
 Reverse the order of dimension `dim`.
 
 Returns a new cube.
-
----
-
-<a name="method_shuffle" href="#method_shuffle">#</a> **shuffle:** `Array.prototype.shuffle(dim = 0)`
-&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
-
-Shuffle dimension `dim`.
-
-Returns a new cube.
-
----
-
-<a name="method_sample" href="#method_sample">#</a> **sample:** `Array.prototype.sample(dim = 0, ns = 1)`
-&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
-
-Sample `ns` rows, columns or pages with replacement.
-
-Returns a new cube.
-
+ 
 ---
 
 <a name="method_roll" href="#method_roll">#</a> **roll:** `Array.prototype.roll(dim = 0, shift = 1)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
@@ -32,6 +14,28 @@ Returns a new cube.
 Circular shift dimension `dim` by `shift`. Use a negative `shift` to shift backwards.
 
 Returns a new cube.
+
+---
+
+<a name="method_shuffle" href="#method_shuffle">#</a> **shuffle:** `Array.prototype.shuffle(dim = 0, n = null)`
+&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+
+Shuffle dimension `dim`.
+
+`n` is the length of dimension `dim` on the returned cube. Pass `null` (or `undefined` or omit `n`) to get all shuffled rows/columns/pages; pass a number to 'sample without replacement'.
+
+Returns a new cube.
+
+---
+
+<a name="method_sample" href="#method_sample">#</a> **sample:** `Array.prototype.sample(dim = 0, n = 1)`
+&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+
+Sample `n` rows, columns or pages with replacement.
+
+Returns a new cube.
+
+Note: the returned cube does not have keys or a label on dimension `dim`.
 
 ---
 
