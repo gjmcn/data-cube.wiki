@@ -22,16 +22,18 @@ Returns a new cube.
 
 Shuffle dimension `dim`.
 
-`n` is the length of dimension `dim` on the returned cube. Pass `null` (or `undefined` or omit `n`) to get all shuffled rows/columns/pages; pass a number to 'sample without replacement'.
+`n` is the number of rows (or columns or pages depending on `dim`) in the returned cube. Omit `n` (or pass `undefined` or `null`) to get all rows; pass a number to 'sample without replacement'.
 
 Returns a new cube.
 
 ---
 
-<a name="method_sample" href="#method_sample">#</a> **sample:** `Array.prototype.sample(dim = 0, n = 1)`
+<a name="method_sample" href="#method_sample">#</a> **sample:** `Array.prototype.sample(dim = 0, n = 1, prob = null)`
 &emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Sample `n` rows, columns or pages with replacement.
+
+If `prob` is omitted (or `undefined` or `null`), each row (or column or page depending on `dim`) is chosen with equal probability. Otherwise, `prob` specifies the probability of each row. The entries of `prob` must be non-negative and finite, but need not sum to 1 (`sample` will normalize them).
 
 Returns a new cube.
 
