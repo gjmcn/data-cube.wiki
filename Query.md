@@ -9,7 +9,7 @@ These methods have a distinctive feel. In particular:
 
 * A single 'options object' is passed as an argument.
 
-* Multiple tasks can be combined into a single 'query'. For example: select rows where a given condition is satisfied, order the results, return the top 5 rows only.
+* Multiple tasks can be combined into a single 'query'. For example: get rows where a given condition is satisfied, order them, return the top 5 rows only.
 
 The possible options (i.e. properties of an options object) are:
 
@@ -18,13 +18,14 @@ Name | Description | Default (`undefined`)|
 `row` | index/key of focal row | first row
 `col` | index/key of focal column| first column
 `page` | index/key of focal page | first page
-`subcube` | focal subcube type (`'full'`, `'core'`, or `'array'`) |
-`focal` | focal values |
-`where` | selection condition | select if truthy
-`group` | how to group selected rows/columns/pages | no groups
+`use` | focal values |
+`where` | condition | if truthy
 `order` | how to order selected rows/columns/pages | as appear in calling array
-`result` | what to return | selected rows/columns/pages
+`getRow` | indices/keys of rows to return | all
+`getCol` | indices/keys of columns to return | all
+`getPage` | indices/keys of pages to return | all
 `top` | maximum number of rows/columns/pages to return | all
+`return` | what to return | selected rows/columns/pages
 
 **The following sections describe the individual options in the context of `rowQ`; the behavior of options generalizes to `colQ` and `pageQ` intuitively.**
 
@@ -69,35 +70,6 @@ x.rowQ({col: 'points', where: [50,60,70]});
 
 //select rows with less than 50 in the points column
 x.rowQ({col: 'points', where: v => v < 50});
-```
-
----
-
-##### `group`
-
-The `group` option specifies how selected rows are grouped:
-
-* omitted or `undefined`: no grouping
-
-* `true`: `rowQ` returns an array where each entry contains a subcube (or array or count depending on `result`) of rows in the same group
-
-* function: focal value, row index/key and calling array passed to function; (selected) rows grouped on returned values (`rowQ` returns an array as when `group` is `true`)
-
-Examples:
-
-```js
-//group based on entries in the pass column
-x.rowQ({col: 'pass', group: true});
-
-//group (bin) on entries in the points column
-x.rowQ({
-  col: 'points',
-  group: pts => {
-    if      (pts < 20) return '0-19';
-    else if (pts < 50) return '20-49';
-    else               return '50+';
-  }
-});
 ```
 
 ---
@@ -148,5 +120,6 @@ x.rowQ({col: 'pass', top: 10});
   ```js
   x.rowQ({col: 'pass'}).rowQ({col: 'points', order: 'asc'});
   ```
+* Use [[group|Basic#method_group]] for grouping.
 
 * There is currently no method for database style joins.
