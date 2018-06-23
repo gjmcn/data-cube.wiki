@@ -9,7 +9,7 @@ These methods have a distinctive feel. In particular:
 
 * A single 'options object' is passed as an argument.
 
-* Multiple tasks can be combined into a single 'query'. For example: select rows based on a given condition, order the results, return the top 5 rows only.
+* Multiple tasks can be combined into a single 'query'. For example: select rows where a given condition is satisfied, order the results, return the top 5 rows only.
 
 The possible options (i.e. properties of an options object) are:
 
@@ -20,7 +20,7 @@ Name | Description | Default (`undefined`)|
 `page` | index/key of focal page | first page
 `subcube` | focal subcube type (`'full'`, `'core'`, or `'array'`) |
 `ext` | external focal values |
-`cond` | selection condition | select if truthy
+`where` | selection condition | select if truthy
 `group` | how to group selected rows/columns/pages | no groups
 `order` | how to order selected rows/columns/pages | as appear in calling array
 `result` | what to return | selected rows/columns/pages
@@ -35,7 +35,7 @@ Each row of a cube may have multiple entries since the cube may have multiple co
 
 * The vector associated with a given column and page of the original array; these are specified using the `col` and `page` options.
 
-* The subcube of the original array associated with a row. In this case, the `subcube` option must be used to specify the type of subcube (`full`, `core` or `array` &mdash; see [[subcube|Get-and-Set-Subcubes#method_subcube]] for details) and the `cond` option must be a function (since each focal 'value' is actually a subcube).
+* The subcube of the original array associated with a row. In this case, the `subcube` option must be used to specify the type of subcube (`full`, `core` or `array` &mdash; see [[subcube|Get-and-Set-Subcubes#method_subcube]] for details) and the `where` option must be a function (since each focal 'value' is actually a subcube).
 
 * An external set of focal values can be supplied using the `ext` option. There must be the same number of focal values as the original array has rows.
 
@@ -43,13 +43,13 @@ Only one of the above approaches can be used in a single method call. If none of
 
 ---
 
-##### `cond`
+##### `where`
 
-The `cond` option specifies how rows are selected:
+The `where` option specifies how rows are selected:
 
 * omitted or `undefined`:  truthy focal value
 
-* singleton: focal value equal to (`===`) value of `cond`
+* singleton: focal value equal to (`===`) value of `where`
 
 * array: focal value equal to any value in the array
 
@@ -62,13 +62,13 @@ Examples:
 x.rowQ({col: 'points'});
 
 //select rows with 50 in the points column
-x.rowQ({col: 'points', cond: 50});
+x.rowQ({col: 'points', where: 50});
 
 //select rows with 50, 60 or 70 in the points column
-x.rowQ({col: 'points', cond: [50,60,70]});
+x.rowQ({col: 'points', where: [50,60,70]});
 
 //select rows with less than 50 in the points column
-x.rowQ({col: 'points', cond: v => v < 50});
+x.rowQ({col: 'points', where: v => v < 50});
 ```
 
 ---
