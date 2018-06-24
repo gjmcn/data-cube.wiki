@@ -38,7 +38,7 @@ Name | Returns | Default behavior|
 |:--|:--|:--|
 `count` | number of rows | 
 `posn` | row indices/keys |
-`get` | subcube of original array | all columns and pages 
+`ret` | subcube of original array | all columns and pages 
 
 **Notes**
 
@@ -71,27 +71,27 @@ All decisions about a row (such as whether to keep it or whether it appears befo
 
 ```js
 //rows with truthy value in pass column (first page)
-x.rowQ('pass').sift().get();
+x.rowQ('pass').sift().ret();
 
 //same
-x.rowQ.focus('pass').sift().get();
+x.rowQ.focus('pass').sift().ret();
 ```
 
 The focal values can be changed during a query:
  
 ```js
 //rows with truthy in pass column and >50 in points column
-x.rowQ('pass').sift().focus('points').sift(v => v > 50).get();
+x.rowQ('pass').sift().focus('points').sift(v => v > 50).ret();
 
 //rows with truthy in pass column, ordered by values in points column
-x.rowQ('pass').sift().focus('points').order().get();
+x.rowQ('pass').sift().focus('points').order().ret();
 ```
 
 The following example uses focal values that depend on multiple columns:
 
 ```js
 //rows that sum to >100
-x.rowQ().use(x.sum(1)).sift(s => s > 100).get();
+x.rowQ().use(x.sum(1)).sift(s => s > 100).ret();
 ```
 
 ---
@@ -112,16 +112,16 @@ Examples:
 
 ```js
 //rows with a truthy value in the points column
-x.rowQ('points').sift().get();
+x.rowQ('points').sift().ret();
 
 //rows with 50 in the points column
-x.rowQ('points').sift(50).get();
+x.rowQ('points').sift(50).ret();
 
 //rows with 'A' or 'E' in the grade column
-x.rowQ('grade').sift(['A','E']).get();
+x.rowQ('grade').sift(['A','E']).ret();
 
 //rows with less than 50 in the points column
-x.rowQ('points').sift(p => p < 50).get();
+x.rowQ('points').sift(p => p < 50).ret();
 ```
 
 ---
@@ -134,7 +134,7 @@ Example:
 
 ```js
 //rows with first appearance of each unique value in grade column
-x.rowQ('grade').unique().get();
+x.rowQ('grade').unique().ret();
 ```
 
 ---
@@ -147,10 +147,10 @@ Examples:
 
 ```js
 //order on points column, 'number-asc' used by default
-x.rowQ('points').order().get();
+x.rowQ('points').order().ret();
 
 //order on grade column, descending
-x.rowQ('grade').order('string-desc').get();
+x.rowQ('grade').order('string-desc').ret();
 ```
 
 ---
@@ -161,7 +161,7 @@ The `top` modifier limits the number of focal values:
 
 ```js
 //up to first 10 rows with a truthy value in the pass column
-x.rowQ('pass').top(10).get();
+x.rowQ('pass').top(10).ret();
 ```
 
 ---
@@ -196,18 +196,18 @@ x.rowQ('pass').sift().posn();
 
 ---
 
-##### <a name="query_method_get" href="#query_method_get">#</a> `get`
+##### <a name="query_method_ret" href="#query_method_ret">#</a> `ret`
 
-Returns a subcube of the original array &mdash; the rows that satisfy the query. The first argument of `get` is the indices/keys of the columns to include in the subcube. All columns are included if the argument is omitted (or if `null` or `undefined` is passed). Similarly, the second argument of `get` is the indices/keys of the pages to include in the returned subcube.
+Returns a subcube of the original array &mdash; the rows that satisfy the query. The first argument of `ret` is the indices/keys of the columns to include in the subcube. All columns are included if the argument is omitted (or if `null` or `undefined` is passed). Similarly, the second argument of `ret` is the indices/keys of the pages to include in the returned subcube.
 
 Examples:
 
 ```js
 //rows with truthy in pass column; return points column 
-x.rowQ('pass').sift().get('points');
+x.rowQ('pass').sift().ret('points');
 
 //rows with truthy in pass column; return points and grade columns
-x.rowQ('pass').sift().get(['points','grade']);
+x.rowQ('pass').sift().ret(['points','grade']);
 ```
 
 ---
