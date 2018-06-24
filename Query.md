@@ -13,143 +13,166 @@ A query has the following steps:
 
 * *modfiers* (methods of the query object) are used to modify the query
 
-* `do` *resolves the query* and returns the result &mdash; a new cube
+* `do` *resolves the query* and return the result
 
-The arguments of `rowQ` are discussed with the `focal` and `use` modifiers below.
+The arguments of `rowQ` are discussed with the `focus` and `use` modifiers below.
 
-The modifiers are:
-
-FOCAL AND FOCUS!!!!!!!!!!!!!!!!
+The modifiers are summarized in the following table and discussed in detail below.
 
 Name | Description | Default behavior| 
 |:--|:--|:--|
 `focus` | focal column and page | first row/column/page
-`use` | focal values | 
-`where` | filter condition for focal values | if truthy
+`use` | explicit focal values | 
+`sift` | filter focal values | truthy
+`unique` | unique focal values
 `order` | order rows | assume strings, ascending
-`row` | indices/keys of rows to return<br>(only used with `colQ` or `pageQ`) | all
+`row` | indices/keys of rows to return<br>(only used with `colQ` or `pageQ`) | all  
 `col` | indices/keys of columns to return | all
 `page` | indices/keys of pages to return | all
 `top` | maximum number of rows to return | all
-`return` | what to return | filtered rows
+`return` | what to return | rows
 `do` | resolve query |
 
-The order in which modifiers are called *is* important as discussed below.  
+Notes
+
+* The order in which modifiers are passed *is* important &mdash; the modifiers are applied in this order.
+
+* The same modifier can be used multiple times.
+
+* As with other DataCube methods, a non-array argument is equivalent to a 1-entry array. The arguments of modifiers are not broadcast.
+
+* `rowQ` returns a new cube unless `return('count')` is used &mdash; in which case a number is returned.
+
+* `rowQ` is not used for grouping; use [[group|Basic#method_group]].
 
 ---
 
-##### `focal`, `use`
+##### `focus`, `use`
 Each row of a cube may have multiple entries since the cube may have multiple columns and pages. However, any decision about a row (e.g. whether to select it or what to order it on) is based on a single value &mdash; its **current focal value**. The focal values can be:
 
-* The vector associated with a given column and page of the original array. These are specified with the `focal` method; the first argument is the column index/key, the second is the page index/key. Omit an argument or pass `null` or `undefined` to use the first column/page.
+* The vector associated with a given column and page of the original array. These are specified using the `focus` method; the first argument is a column index/key, the second is the page index/key. Omit an argument or pass `null` or `undefined` to use the first column/page.
 
 * An explicit set of focal values can be supplied with the `use` method. There must be the same number of focal values as the original array has rows.
 
-If neither of `focal` or `use` is called, the entries in the first column and first page are used. A useful consequence of this default behavior is that neither `col` nor `page` need be used with vectors and `page` need not be used with matrices.
+If neither of `focus` or `use` is called, the entries in the first column and first page are used. A useful consequence of this default behavior is that neither `col` nor `page` need be used with vectors and `page` need not be used with matrices.
 
-`rowQ` calls `focal` automatically. For example
+`rowQ` calls `focus` automatically:
 
 ```js
-//rows with truthy values in points column (and first page)
-x.rowQ('points').where().do();
+//rows with truthy value in pass column (first page)
+x.rowQ('pass').sift().do();
 
 //same
-x.rowQ().focal('points').where().do();
+x.rowQ.focus('pass').sift().do();
 ```
 
+Call `focus` or `use` multiple times to use different focal values:
+ 
+```js
+//rows with truthy in pass column and >50 in points column
+x.rowQ('pass').sift().focus('points').sift(v => v > 50).do();
 
-Notes:
+//rows with truthy in pass column, ordered by values in points column
+x.rowQ('pass').sift().focus('points').order().do();
+```
 
-* Call `focal` or `use` multiple times to use different focal values:
-  ```js
-  //rows with truthy in pass column and >50 in points column
-  x.rowQ('pass').where().focus('points').where(v => v > 50).do();
+`use` can be used for focal values that depend on multiple columns:
 
-  //rows with truthy in pass column, ordered by values in points column
-  x.rowQ('pass').where().focus('points').order().do();
-  ```
-
-* Current choices are remembered. For example, if `page` is called then co`
-
+```js
+//rows that sum to >100
+x.rowQ().use(x.sum(1)).sift(s => s > 100).do();
+```
 
 ---
 
-##### `where`
+##### `sift`
 
-The `where` option specifies how rows are selected:
+The `sift` modifier filters rows. The argument specifies how focal values (and hence the rows) are filtered:
 
-* omitted or `undefined`:  truthy focal value
+* no argument or `undefined`: truthy focal value
 
-* singleton: focal value equal to (`===`) value of `where`
+* non-array: focal value equal to (`===`) to argument
 
-* array: focal value equal to any value in the array
+* array: focal value equal to any entry of the argument
 
-* function: focal value, row index/key and calling array passed to function; row selected if function returns truthy
+* function: focal value, (original) row index/key and calling array passed to function; row retained if function returns truthy
 
 Examples:
 
 ```js
-//select rows with a truthy value in the points column
-x.rowQ({col: 'points'});
+//rows with a truthy value in the points column
+x.rowQ('points').sift().do();
 
 //select rows with 50 in the points column
-x.rowQ({col: 'points', where: 50});
+x.rowQ('points').sift(50).do();
 
 //select rows with 50, 60 or 70 in the points column
-x.rowQ({col: 'points', where: [50,60,70]});
+x.rowQ('points').sift([50,60,70]).do();
 
 //select rows with less than 50 in the points column
-x.rowQ({col: 'points', where: v => v < 50});
+x.rowQ('points').sift(p => p < 50).do();
+```
+
+---
+
+##### `unique`
+
+The `unique` modifier removes duplicate focal values &mdash; only rows corresponding to the first appearance of each unique focal value are retained. Focal values are compared using the same algorithm as [[set theory methods|Set-Theory]] use when comparing elements.
+
+Example:
+
+```js
+//rows with first appearance of each unique value in rank column
+x.rowQ('rank').unique().do();
 ```
 
 ---
 
 ##### `order`
 
-The `order` option specifies how selected rows are ordered:
+`rowQ` preserves row order by default. Use the `order` modifier to change this. The argument of `order` specifies how the focal values (and hence the rows) are ordered. The argument of `order` can be a string or a function &mdash; see [[order|basic#method_order]].
 
-* omitted or `undefined`: as appear in calling array
-
-* `'asc'` or `'desc'`: ascending or descending &mdash; see [[order|Basic#method_order]] 
-
-* function: comparison function for focal values &mdash; see the native [sort](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort) method
-
----
-
-##### `result`
-The `result` option specifies what to return. Omit this option (or pass `undefined`) to get the selected rows, columns or pages. Alternatively, pass `'posn'` or `'count'`:
+Examples:
 
 ```js
-// rows with a truthy value in the pass column
-x.rowQ({col: 'pass'});
+//order on points column, 'number-asc' used by default
+x.rowQ('points').order().do();
 
-// row indices/keys of selected rows
-x.rowQ({col: 'pass', result: 'posn'});
-
-// count rows with a truthy value in the pass column
-x.rowQ({col: 'pass', result: 'count'});
+//order on grade column, descending
+x.rowQ('grade').order('string-desc').do();
 ```
 
 ---
 
 ##### `top`
 
-The `top` option specifies the maximum number of rows to return:
+The `top` modifier specifies the maximum number of rows to return:
 
 ```js
 // up to first 10 rows with a truthy value in the pass column
-x.rowQ({col: 'pass', top: 10});
+x.rowQ('pass').top(10).do();
 ```
 
 ---
 
-### Notes
+`row`, `col`, `page`
 
-* A single query cannot use different sets of focal values; use multiple queries:
+CAN GO ANYWHERE, ONLY APPLED TO  RESULTS
 
-  ```js
-  x.rowQ({col: 'pass'}).rowQ({col: 'points', order: 'asc'});
-  ```
-* Use [[group|Basic#method_group]] for grouping.
+---
 
-* There is currently no method for database style joins.
+##### `return`
+The `return` modifier specifies what to return. If not used (or called with no argument or `undefined`) a query returns a subcube of the original array &mdash; the filtered rows and the specified columns and pages. Call `return` with `'posn'` or `'count'` to modify this behavior:
+
+```js
+// rows with a truthy value in the pass column
+x.rowQ('pass').sift().do();
+
+// row indices/keys of selected rows
+x.rowQ('pass').sift().return('posn').do();
+
+// count rows with a truthy value in the pass column
+x.rowQ('pass').sift().return('count').do();
+```
+
+---
