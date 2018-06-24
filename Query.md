@@ -13,7 +13,10 @@ A query has the following steps:
 
 * *modfiers* (methods of the query object) are used to modify the query
 
-* `do` *resolves the query* and return the result
+!!!!!HERE - DO USE FINAL CALL TO SELECT COLS AND PAGES IF REQD (SO REMOVE ROW COL PAGE), BUT WHAT CALL?
+DO SEL SELECT GET ... ?
+
+* select the required columns and pages by calling `sel`
 
 The arguments of `rowQ` are discussed with the `focus` and `use` modifiers below.
 
@@ -26,12 +29,9 @@ Name | Description | Default behavior|
 `sift` | filter focal values | truthy
 `unique` | unique focal values
 `order` | order rows | assume strings, ascending
-`row` | indices/keys of rows to return<br>(only used with `colQ` or `pageQ`) | all  
-`col` | indices/keys of columns to return | all
-`page` | indices/keys of pages to return | all
 `top` | maximum number of rows to return | all
 `return` | what to return | rows
-`do` | resolve query |
+`sel` | select columns and pages | all
 
 Notes
 
@@ -60,10 +60,10 @@ If neither of `focus` or `use` is called, the entries in the first column and fi
 
 ```js
 //rows with truthy value in pass column (first page)
-x.rowQ('pass').sift().do();
+x.rowQ('pass').sift().sel();
 
 //same
-x.rowQ.focus('pass').sift().do();
+x.rowQ.focus('pass').sift().sel();
 ```
 
 Call `focus` or `use` multiple times to use different focal values:
@@ -155,9 +155,21 @@ x.rowQ('pass').top(10).do();
 
 ---
 
-`row`, `col`, `page`
+##### `row`, `col`, `page`
 
-CAN GO ANYWHERE, ONLY APPLED TO  RESULTS
+By default, the result of a `rowQ` query includes all of the columns and pages of the original array. To include only specific columns and pages, pass their indices/keys to the `col` and `page` modifiers respectively.
+
+The position of these modifiers within the query is *not* important. Since they only affect the query when it is being resolved, they are normally called immediately prior to `do`.
+
+Examples:
+
+```js
+//rows with truthy in pass column; return points column 
+x.rowQ('pass').sift().col('points').do();
+
+//rows with truthy in pass column; return points and grade columns
+x.rowQ('pass').sift().col(['points','grade']).do();
+```
 
 ---
 
@@ -165,14 +177,14 @@ CAN GO ANYWHERE, ONLY APPLED TO  RESULTS
 The `return` modifier specifies what to return. If not used (or called with no argument or `undefined`) a query returns a subcube of the original array &mdash; the filtered rows and the specified columns and pages. Call `return` with `'posn'` or `'count'` to modify this behavior:
 
 ```js
-// rows with a truthy value in the pass column
+//rows with a truthy value in the pass column
 x.rowQ('pass').sift().do();
 
-// row indices/keys of selected rows
+//row indices/keys of selected rows
 x.rowQ('pass').sift().return('posn').do();
 
-// count rows with a truthy value in the pass column
-x.rowQ('pass').sift().return('count').do();
+//count rows with a truthy value in the pass column
+x.rowQ('pass').sift().return('count').do(); 
 ```
 
 ---
