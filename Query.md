@@ -9,121 +9,135 @@
 
 A query has the following steps:
 
-* `rowQ` creates a _query object_
+* call `rowQ` to creates a _query object_
 
-* *modfiers* (methods of the query object) are used to modify the query
+* call *modifiers* to modify the query
 
-!!!!!HERE - DO USE FINAL CALL TO SELECT COLS AND PAGES IF REQD (SO REMOVE ROW COL PAGE), BUT WHAT CALL?
-DO SEL SELECT GET ... ?
+* call a *terminator* to end the query and return the result.
 
-* select the required columns and pages by calling `sel`
+Modifiers and terminators are methods of the query object.
 
-The arguments of `rowQ` are discussed with the `focus` and `use` modifiers below.
+The arguments of `rowQ` are discussed in the section on `focus` and `use`.
 
-The modifiers are summarized in the following table and discussed in detail below.
+The modifiers and terminators are summarized below and discussed in detail in the following sections.
+
+**Modifiers**
 
 Name | Description | Default behavior| 
 |:--|:--|:--|
-`focus` | focal column and page | first row/column/page
+`focus` | focal column and page | first column and page
 `use` | explicit focal values | 
-`sift` | filter focal values | truthy
+`sift` | filter focal values | filter on truthy/falsy
 `unique` | unique focal values
-`order` | order rows | assume strings, ascending
-`top` | maximum number of rows to return | all
-`return` | what to return | rows
-`sel` | select columns and pages | all
+`order` | order focal values | assume strings, ascending
+`top` | limit number of focal values | 
 
-Notes
+**Terminators**
 
-* The order in which modifiers are passed *is* important &mdash; the modifiers are applied in this order.
+Name | Returns | Default behavior| 
+|:--|:--|:--|
+`count` | number of rows | 
+`posn` | row indices/keys |
+`get` | subcube of original array | all columns and pages 
+
+**Notes**
+
+* The order in which modifiers are called *is* important &mdash; the modifiers are applied in this order.
 
 * The same modifier can be used multiple times.
 
-* As with other DataCube methods, a non-array argument is equivalent to a 1-entry array. The arguments of modifiers are not broadcast.
+* As usual, a non-array argument is equivalent to a 1-entry array. Arguments are not broadcast.
 
-* `rowQ` returns a new cube unless `return('count')` is used &mdash; in which case a number is returned.
+* Queries are not used for grouping; use [[group|Basic#method_group]].
 
-* `rowQ` is not used for grouping; use [[group|Basic#method_group]].
+---
+
+### Modifiers
 
 ---
 
 ##### `focus`, `use`
-Each row of a cube may have multiple entries since the cube may have multiple columns and pages. However, any decision about a row (e.g. whether to select it or what to order it on) is based on a single value &mdash; its **current focal value**. The focal values can be:
+During a query, each row is represented by a **focal value**. The focal values can be:
 
-* The vector associated with a given column and page of the original array. These are specified using the `focus` method; the first argument is a column index/key, the second is the page index/key. Omit an argument or pass `null` or `undefined` to use the first column/page.
+* The vector associated with a given column and page of the original array. These are specified using the `focus` method; the first argument is a column index/key, the second is the page index/key. Omit an argument (or pass `null` or `undefined`) to use the first column/page.
 
-* An explicit set of focal values can be supplied with the `use` method. There must be the same number of focal values as the original array has rows.
+* Set explicitly with the `use` modifier. There must be the same number of focal values as the original array has rows.
 
 If neither of `focus` or `use` is called, the entries in the first column and first page are used. A useful consequence of this default behavior is that neither `col` nor `page` need be used with vectors and `page` need not be used with matrices.
+
+All decisions about a row (such as whether to keep it or whether it appears before or after another row when ordering) are based on its focal value. Hence, we use terms such as 'filter rows' and 'filter focal values' interchangeably.
 
 `rowQ` calls `focus` automatically:
 
 ```js
 //rows with truthy value in pass column (first page)
-x.rowQ('pass').sift().sel();
+x.rowQ('pass').sift().get();
 
 //same
-x.rowQ.focus('pass').sift().sel();
+x.rowQ.focus('pass').sift().get();
 ```
 
-Call `focus` or `use` multiple times to use different focal values:
+The focal values can be changed during a query:
  
 ```js
 //rows with truthy in pass column and >50 in points column
-x.rowQ('pass').sift().focus('points').sift(v => v > 50).do();
+x.rowQ('pass').sift().focus('points').sift(v => v > 50).get();
 
 //rows with truthy in pass column, ordered by values in points column
-x.rowQ('pass').sift().focus('points').order().do();
+x.rowQ('pass').sift().focus('points').order().get();
 ```
 
-`use` can be used for focal values that depend on multiple columns:
+The following example uses focal values that depend on multiple columns:
 
 ```js
 //rows that sum to >100
-x.rowQ().use(x.sum(1)).sift(s => s > 100).do();
+x.rowQ().use(x.sum(1)).sift(s => s > 100).get();
 ```
 
 ---
 
 ##### `sift`
 
-The `sift` modifier filters rows. The argument specifies how focal values (and hence the rows) are filtered:
+Filter focal values based on the passed argument:
 
-* no argument or `undefined`: truthy focal value
+* no argument or `undefined`: retain truthy focal values
 
-* non-array: focal value equal to (`===`) to argument
+* non-array: retain focal values equal to (`===`) to argument
 
-* array: focal value equal to any entry of the argument
+* array: retain focal values equal to any entry of the argument
 
-* function: focal value, (original) row index/key and calling array passed to function; row retained if function returns truthy
+* function: called on each focal value; the focal value, row index/key and original array is passed to the function; the focal value is retained if the function returns truthy
 
 Examples:
 
 ```js
 //rows with a truthy value in the points column
-x.rowQ('points').sift().do();
+x.rowQ('points').sift().get();
 
-//select rows with 50 in the points column
-x.rowQ('points').sift(50).do();
+//rows with 50 in the points column
+x.rowQ('points').sift(50).get();
 
-//select rows with 50, 60 or 70 in the points column
-x.rowQ('points').sift([50,60,70]).do();
+//rows with 'A' or 'E' in the grade column
+x.rowQ('grade').sift(['A','E']).get();
 
-//select rows with less than 50 in the points column
-x.rowQ('points').sift(p => p < 50).do();
+//rows with less than 50 in the points column
+x.rowQ('points').sift(p => p < 50).get();
 ```
 
 ---
 
 ##### `unique`
 
-The `unique` modifier removes duplicate focal values &mdash; only rows corresponding to the first appearance of each unique focal value are retained. Focal values are compared using the same algorithm as [[set theory methods|Set-Theory]] use when comparing elements.
+
+!HERE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1
+
+The `unique` modifier removes duplicate focal values &mdash; the first appearance of each unique focal value is retained. Focal values are compared using the same algorithm as [[set theory methods|Set-Theory]] use when comparing elements.
 
 Example:
 
 ```js
 //rows with first appearance of each unique value in rank column
-x.rowQ('rank').unique().do();
+x.rowQ('rank').unique().get();
 ```
 
 ---
@@ -136,10 +150,10 @@ Examples:
 
 ```js
 //order on points column, 'number-asc' used by default
-x.rowQ('points').order().do();
+x.rowQ('points').order().get();
 
 //order on grade column, descending
-x.rowQ('grade').order('string-desc').do();
+x.rowQ('grade').order('string-desc').get();
 ```
 
 ---
@@ -150,41 +164,53 @@ The `top` modifier specifies the maximum number of rows to return:
 
 ```js
 // up to first 10 rows with a truthy value in the pass column
-x.rowQ('pass').top(10).do();
+x.rowQ('pass').top(10).get();
 ```
 
 ---
 
-##### `row`, `col`, `page`
+### Terminators
 
-By default, the result of a `rowQ` query includes all of the columns and pages of the original array. To include only specific columns and pages, pass their indices/keys to the `col` and `page` modifiers respectively.
+---
 
-The position of these modifiers within the query is *not* important. Since they only affect the query when it is being resolved, they are normally called immediately prior to `do`.
+##### `count`
+
+Returns the number of rows that satisfy the query.
+
+Example:
+
+```js
+//number of rows with a truthy value in the pass column
+x.rowQ('pass').sift().count();
+```
+
+---
+
+##### `posn`
+
+Returns an array containing the indices/keys of the rows that satisfy the query.
+
+Example:
+
+```js
+//indices/keys of rows with a truthy value in the pass column
+x.rowQ('pass').sift().posn();
+```
+
+---
+
+##### `get`
+
+Returns a subcube of the original array &mdash; the rows that satisfy the query. The first argument of `get` is the indices/keys of the columns to include in the subcube &mdash; all columns are included by default (or if `null` or `undefined` is passed). Similarly, the second argument of `get` is the indices/keys of the pages to include in the returned subcube.
 
 Examples:
 
 ```js
 //rows with truthy in pass column; return points column 
-x.rowQ('pass').sift().col('points').do();
+x.rowQ('pass').sift().get('points');
 
 //rows with truthy in pass column; return points and grade columns
-x.rowQ('pass').sift().col(['points','grade']).do();
-```
-
----
-
-##### `return`
-The `return` modifier specifies what to return. If not used (or called with no argument or `undefined`) a query returns a subcube of the original array &mdash; the filtered rows and the specified columns and pages. Call `return` with `'posn'` or `'count'` to modify this behavior:
-
-```js
-//rows with a truthy value in the pass column
-x.rowQ('pass').sift().do();
-
-//row indices/keys of selected rows
-x.rowQ('pass').sift().return('posn').do();
-
-//count rows with a truthy value in the pass column
-x.rowQ('pass').sift().return('count').do(); 
+x.rowQ('pass').sift().get(['points','grade']);
 ```
 
 ---
