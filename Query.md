@@ -1,46 +1,76 @@
 ---
 
 <a name="method_query" href="#method_query">#</a><br>
-**rowQ:** `Array.prototype.rowQ(ops)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup><br>
-**colQ:** `Array.prototype.colQ(ops)`<br>
-**pageQ:** `Array.prototype.pageQ(ops)`
+**rowQ:** `Array.prototype.rowQ(col = null, page = null)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup><br>
+**colQ:** `Array.prototype.colQ(row = null, page = null)`<br>
+**pageQ:** `Array.prototype.pageQ(row = null, col = null)`
 
-These methods have a distinctive feel. In particular:
+**For simplicity, this section describes `rowQ`; the behavior generalizes to `colQ` and `pageQ` intuitively.**
 
-* A single 'options object' is passed as an argument.
+A query has the following steps:
 
-* Multiple tasks can be combined into a single 'query'. For example: get rows where a given condition is satisfied, order them, return the top 5 rows only.
+* `rowQ` creates a _query object_
 
-The possible options (i.e. properties of an options object) are:
+* *modfiers* (methods of the query object) are used to modify the query
 
-Name | Description | Default (`undefined`)| 
+* `do` *resolves the query* and returns the result &mdash; a new cube
+
+The arguments of `rowQ` are discussed with the `focal` and `use` modifiers below.
+
+The modifiers are:
+
+FOCAL AND FOCUS!!!!!!!!!!!!!!!!
+
+Name | Description | Default behavior| 
 |:--|:--|:--|
-`row` | index/key of focal row | first row
-`col` | index/key of focal column| first column
-`page` | index/key of focal page | first page
-`use` | focal values |
-`where` | condition | if truthy
-`order` | how to order selected rows/columns/pages | as appear in calling array
-`getRow` | indices/keys of rows to return | all
-`getCol` | indices/keys of columns to return | all
-`getPage` | indices/keys of pages to return | all
-`top` | maximum number of rows/columns/pages to return | all
-`return` | what to return | selected rows/columns/pages
+`focus` | focal column and page | first row/column/page
+`use` | focal values | 
+`where` | filter condition for focal values | if truthy
+`order` | order rows | assume strings, ascending
+`row` | indices/keys of rows to return<br>(only used with `colQ` or `pageQ`) | all
+`col` | indices/keys of columns to return | all
+`page` | indices/keys of pages to return | all
+`top` | maximum number of rows to return | all
+`return` | what to return | filtered rows
+`do` | resolve query |
 
-**The following sections describe the individual options in the context of `rowQ`; the behavior of options generalizes to `colQ` and `pageQ` intuitively.**
+The order in which modifiers are called *is* important as discussed below.  
 
 ---
 
-##### `row`, `col`, `page`, `subcube`, `focal`
-Each row of a cube may have multiple entries since the cube may have multiple columns and pages. However, any decision about a row (e.g. whether to select it or which group it belongs to) is based on a single value &mdash; its **focal value**. The focal values can be:
+##### `focal`, `use`
+Each row of a cube may have multiple entries since the cube may have multiple columns and pages. However, any decision about a row (e.g. whether to select it or what to order it on) is based on a single value &mdash; its **current focal value**. The focal values can be:
 
-* The vector associated with a given column and page of the original array; these are specified using the `col` and `page` options.
+* The vector associated with a given column and page of the original array. These are specified with the `focal` method; the first argument is the column index/key, the second is the page index/key. Omit an argument or pass `null` or `undefined` to use the first column/page.
 
-* The subcube of the original array associated with a row. In this case, the `subcube` option must be used to specify the type of subcube (`full`, `core` or `array` &mdash; see [[subcube|Get-and-Set-Subcubes#method_subcube]] for details) and the `where` option must be a function (since each focal 'value' is actually a subcube).
+* An explicit set of focal values can be supplied with the `use` method. There must be the same number of focal values as the original array has rows.
 
-* An explicit set of focal values can be supplied using the `focal` option. There must be the same number of focal values as the original array has rows.
+If neither of `focal` or `use` is called, the entries in the first column and first page are used. A useful consequence of this default behavior is that neither `col` nor `page` need be used with vectors and `page` need not be used with matrices.
 
-Only one of the above approaches can be used in a single method call. If none of `col`, `page`, `subcube` or `focal` is used, the entries in the first column and first page are used. A useful consequence of this default behavior is that neither `col` nor `page` need be used with vectors and `page` need not be used with matrices.
+`rowQ` calls `focal` automatically. For example
+
+```js
+//rows with truthy values in points column (and first page)
+x.rowQ('points').where().do();
+
+//same
+x.rowQ().focal('points').where().do();
+```
+
+
+Notes:
+
+* Call `focal` or `use` multiple times to use different focal values:
+  ```js
+  //rows with truthy in pass column and >50 in points column
+  x.rowQ('pass').where().focus('points').where(v => v > 50).do();
+
+  //rows with truthy in pass column, ordered by values in points column
+  x.rowQ('pass').where().focus('points').order().do();
+  ```
+
+* Current choices are remembered. For example, if `page` is called then co`
+
 
 ---
 
