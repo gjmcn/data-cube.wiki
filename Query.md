@@ -17,7 +17,7 @@ A query has the following steps:
 
 Modifiers and terminators are methods of the query object.
 
-The arguments of `rowQ` are discussed in the section on `focus` and `use`.
+The arguments of `rowQ` are discussed with the [[focus|Query#query_method_focus]] modifier.
 
 The modifiers and terminators are summarized below and discussed in detail in the following sections.
 
@@ -56,7 +56,7 @@ Name | Returns | Default behavior|
 
 ---
 
-##### `focus`, `use`
+##### <a name="query_method_focus" href="#query_method_focus">#</a> `focus`, `use`
 During a query, each row is represented by a **focal value**. The focal values can be:
 
 * The vector associated with a given column and page of the original array. These are specified using the `focus` method; the first argument is a column index/key, the second is the page index/key. Omit an argument (or pass `null` or `undefined`) to use the first column/page.
@@ -96,7 +96,7 @@ x.rowQ().use(x.sum(1)).sift(s => s > 100).get();
 
 ---
 
-##### `sift`
+##### <a name="query_method_sift" href="#query_method_sift">#</a> `sift`
 
 Filter focal values based on the passed argument:
 
@@ -126,25 +126,22 @@ x.rowQ('points').sift(p => p < 50).get();
 
 ---
 
-##### `unique`
-
-
-!HERE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1
+##### <a name="query_method_unique" href="#query_method_unique">#</a> `unique`
 
 The `unique` modifier removes duplicate focal values &mdash; the first appearance of each unique focal value is retained. Focal values are compared using the same algorithm as [[set theory methods|Set-Theory]] use when comparing elements.
 
 Example:
 
 ```js
-//rows with first appearance of each unique value in rank column
-x.rowQ('rank').unique().get();
+//rows with first appearance of each unique value in grade column
+x.rowQ('grade').unique().get();
 ```
 
 ---
 
-##### `order`
+##### <a name="query_method_order" href="#query_method_order">#</a> `order`
 
-`rowQ` preserves row order by default. Use the `order` modifier to change this. The argument of `order` specifies how the focal values (and hence the rows) are ordered. The argument of `order` can be a string or a function &mdash; see [[order|basic#method_order]].
+Row order is preserved by default, but this can be changed using the `order` modifier. The argument of `order` specifies how the focal values are ordered. The argument can be a string or a function &mdash; see the DataCube array method [[order|basic#method_order]].
 
 Examples:
 
@@ -158,12 +155,12 @@ x.rowQ('grade').order('string-desc').get();
 
 ---
 
-##### `top`
+##### <a name="query_method_top" href="#query_method_top">#</a> `top`
 
-The `top` modifier specifies the maximum number of rows to return:
+The `top` modifier limits the number of focal values:
 
 ```js
-// up to first 10 rows with a truthy value in the pass column
+//up to first 10 rows with a truthy value in the pass column
 x.rowQ('pass').top(10).get();
 ```
 
@@ -173,7 +170,7 @@ x.rowQ('pass').top(10).get();
 
 ---
 
-##### `count`
+##### <a name="query_method_count" href="#query_method_count">#</a> `count`
 
 Returns the number of rows that satisfy the query.
 
@@ -186,7 +183,7 @@ x.rowQ('pass').sift().count();
 
 ---
 
-##### `posn`
+##### <a name="query_method_posn" href="#query_method_posn">#</a> `posn`
 
 Returns an array containing the indices/keys of the rows that satisfy the query.
 
@@ -199,9 +196,9 @@ x.rowQ('pass').sift().posn();
 
 ---
 
-##### `get`
+##### <a name="query_method_get" href="#query_method_get">#</a> `get`
 
-Returns a subcube of the original array &mdash; the rows that satisfy the query. The first argument of `get` is the indices/keys of the columns to include in the subcube &mdash; all columns are included by default (or if `null` or `undefined` is passed). Similarly, the second argument of `get` is the indices/keys of the pages to include in the returned subcube.
+Returns a subcube of the original array &mdash; the rows that satisfy the query. The first argument of `get` is the indices/keys of the columns to include in the subcube. All columns are included if the argument is omitted (or if `null` or `undefined` is passed). Similarly, the second argument of `get` is the indices/keys of the pages to include in the returned subcube.
 
 Examples:
 
