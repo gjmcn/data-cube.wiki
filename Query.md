@@ -5,7 +5,7 @@
 **colWhere:** `Array.prototype.colWhere(val, ret = 'full')`<br>
 **pageWhere:** `Array.prototype.pageWhere(val, ret = 'full')`
 
-Return rows (or column or pages) where corresponding entry of `val` is truthy.
+Return rows (or columns or pages) where corresponding entry of `val` is truthy.
 
 `val` must have the same number of entries as the original array has rows (or columns or pages).
 
@@ -20,7 +20,7 @@ Returns a new cube.
 **colOrder:** `Array.prototype.colOrder(val, how = 'string-asc')`<br>
 **pageOrder:** `Array.prototype.pageOrder(val, how = 'string-asc')`
 
-Order rows (or column or pages) by ordering the corresponding entries of `val`.
+Order rows (or columns or pages) by ordering the corresponding entries of `val`.
 
 `val` must have the same number of entries as the original array has rows (or columns or pages).
 
@@ -35,7 +35,7 @@ Returns a new cube.
 **colGroup:** `Array.prototype.colGroup(val, ret = 'full', f)`<br>
 **pageGroup:** `Array.prototype.pageGroup(val, ret = 'full', f)`
 
-Group rows (or column or pages) based on corresponding entries of `val`.
+Group rows (or columns or pages) based on corresponding entries of `val`.
 
 `val` must have the same number of entries as the original array has rows (or columns or pages). Entries of `val` are compared using the same algorithm that [[set theory methods|Set-Theory]] use to compare set elements. 
 
@@ -45,7 +45,7 @@ Group rows (or column or pages) based on corresponding entries of `val`.
 
 * `count`: the number of rows (or columns or pages) in each group.
 
-If passed, the function `f` is called on the result for each group (the subcube or count depending on `ret`). The function is passed the result, the ???? and the original array. the retuned  
+If passed, the function `f` is called for each group. The function is passed the subcube/count for the group (depending on `ret`), the corresponding value of `val` and the original array. The returned value is used to represent the group instead of the subcube/count.
 
 Returns a new cube.
 
