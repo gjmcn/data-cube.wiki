@@ -1,7 +1,7 @@
 ---
 
 <a name="method_flip" href="#method_flip">#</a> **flip:** `Array.prototype.flip(dim = 0)`
-&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Reverse the order of dimension `dim`.
 
