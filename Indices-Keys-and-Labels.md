@@ -21,4 +21,4 @@ Notes:
   ```
 
 ## Labels
-Each dimension can have a string label. Labels are useful for keeping track of what each dimension represents and also, for printing and plotting cubes. However, labels are not used to the same extent that keys are. Whereas keys replace indices, labels *do not* replace dimension numbers &mdash; i.e. methods will not accept a dimension's label instead of its number.
+Each dimension can have a (non-empty) string label. Labels are useful for keeping track of what each dimension represents and also, for printing and plotting cubes. However, labels are not used to the same extent that keys are. Whereas keys replace indices, labels *do not* replace dimension numbers &mdash; i.e. methods will _not_ accept a dimension's label instead of its number.
