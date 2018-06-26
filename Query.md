@@ -1,15 +1,19 @@
+**For simplicity, the description for each set of methods focuses on the 'row version', e.g.`rowWhere`. The behavior generalizes to other dimensions intuitively.**
+
 ---
 
-<a name="method_where" href="#method_where">#</a> **where:** `Array.prototype.where(dim = 0, val = this)`
-&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_row_where" href="#method_row_where">#</a><br>
+**rowWhere:** `Array.prototype.rowWhere(val = this)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup><br>
+**colWhere:** `Array.prototype.colWhere(val = this)`<br>
+**pageWhere:** `Array.prototype.pageWhere(val = this)`<br>
 
-Select rows, columns or pages (depending on `dim`) where the corresponding entry of `val` is truthy. The order of rows/columns/pages is preserved.
+Select rows where the corresponding entry of `val` is truthy. The order of rows is preserved.
 
-`val` must have the same number of entries as the length of dimension `dim` on the original array. If `val` is omitted, the original array is used. For example, if `x` is a vector, `x.where()` returns the truthy values of `x` while retaining keys and labels &mdash; unlike e.g. `x.filter(v => v)`.
+`val` must have the same number of entries as the original array has rows. If `val` is omitted, the vector corresponding to the first column and page of the original array is used.
 
 Notes:
 
-* `val` can only be omitted when the original array is a vector &mdash; or a 'row-vector' or a 'page vector' depending on `dim`.
+* If `x` is a vector, `x.where()` returns the truthy values of `x` while retaining keys and labels &mdash; unlike e.g. `x.filter(v => v)`.
 
 * `val` must be omitted for the original array to be used. If `undefined` is passed (which is equivalent to `[undefined]`) it is taken as the actual value of `val`.
 
@@ -17,12 +21,14 @@ Returns a new cube.
 
 ---
 
-<a name="method_by" href="#method_by">#</a> **by:** `Array.prototype.by(dim = 0, val, how = 'unicode')`
-&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_row_by" href="#method_row_by">#</a><br>
+**rowBy:** `Array.prototype.rowBy(val, how = 'unicode')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup><br>
+**colBy:** `Array.prototype.colBy(val, how = 'unicode')`<br>
+**pageBy:** `Array.prototype.pageBy(val, how = 'unicode')`<br>
 
-Order rows, columns or pages (depending on `dim`) by ordering the corresponding entries of `val`.
+Order rows by ordering the corresponding entries of `val`.
 
-`val` must have the same number of entries as the length of dimension `dim` on the original array.
+`val` must have the same number of entries as the original array has rows.
 
 `how` specifies how `val` is sorted &mdash; see [[order|Basic#method_order]].
 
@@ -30,14 +36,16 @@ Returns a new cube.
 
 ---
 
-<a name="method_group" href="#method_group">#</a> **group:** `Array.prototype.group(dim = 0, val, ret = 'full', f)`
-&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_row_group" href="#method_row_group">#</a><br>
+**rowGroup:** `Array.prototype.rowGroup(val, ret = 'full', f)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup><br>
+**colGroup:** `Array.prototype.colGroup(val, ret = 'full', f)`<br>
+**pageGroup:** `Array.prototype.pageGroup(val, ret = 'full', f)`<br>
 
-Group rows, columns or pages (depending on `dim`) based on corresponding entries of `val`.
+Group rows based on the corresponding entries of `val`.
 
-`val` must have the same number of entries as the length of dimension `dim` on the original array. Entries of `val` are compared using the same algorithm that [[set theory methods|Set-Theory]] use to compare set elements. 
+`val` must have the same number of entries as the original array has rows. Entries of `val` are compared using the same algorithm that [[set theory methods|Set-Theory]] use to compare set elements. 
 
-`group` returns a new cube: a vector with the unique values of `val` (order preserved) as row keys. Each entry of the vector is a subcube of the original array with rows (or columns or pages) whose corresponding entries of `val` are the same.
+`group` returns a new cube: a vector with the unique values of `val` (order preserved) as row keys. Each entry of the vector is a subcube of the original array with rows whose corresponding entries of `val` are the same.
 
 `ret` specifies the type of subcube to use for the entries of the returned vector: `'full'`, `'core'` or `'array'` (see [[subcube|Get-and-Set-Subcubes#subcube]]).
 
