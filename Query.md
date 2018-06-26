@@ -3,17 +3,17 @@
 ---
 
 <a name="method_row_where" href="#method_row_where">#</a><br>
-**rowWhere:** `Array.prototype.rowWhere(val)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup><br>
-**colWhere:** `Array.prototype.colWhere(val)`<br>
-**pageWhere:** `Array.prototype.pageWhere(val)`<br>
+**rowWhere:** `Array.prototype.rowWhere(val = <original array>)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup><br>
+**colWhere:** `Array.prototype.colWhere(val = <original array>)`<br>
+**pageWhere:** `Array.prototype.pageWhere(val = <original array>)`<br>
 
 Select rows where the corresponding entry of `val` is truthy. The order of rows is preserved.
 
 `val` must have the same number of entries as the original array has rows.
 
-Returns a new cube.
+If `val` is omitted, the original array is used. This default behavior is only valid for vectors, but is useful. For example, `x.rowWhere()` returns the truthy values of `x` and the returned cube inherits the keys and labels of the original array (unlike e.g. `x.filter(v => v)`). Note that `val` must be omitted to use this default behavior. If `undefined` is passed (which is equivalent to `[undefined]`), it is taken to be the actual value of `val`.
 
-Note: If `x` is a vector, `x.rowWhere(x)` returns the truthy values of `x`. Furthermore, the returned cube inherits the keys and labels of the original array &mdash; unlike e.g. `x.filter(v => v)`.
+Returns a new cube.
 
 ---
 
