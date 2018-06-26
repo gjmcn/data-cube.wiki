@@ -1,17 +1,19 @@
 ---
 
-<a name="method_where" href="#method_where">#</a> **where:** `Array.prototype.where(dim = 0, val, ret = 'cube')`
+<a name="method_where" href="#method_where">#</a> **where:** `Array.prototype.where(dim = 0, val = this)`
 &emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
-Select rows, columns or pages (depending on `dim`) where corresponding entry of `val` is truthy. The order of rows/columns/pages is preserved.
+Select rows, columns or pages (depending on `dim`) where the corresponding entry of `val` is truthy. The order of rows/columns/pages is preserved.
 
-`val` must have the same number of entries as the length of dimension `dim` on the original array.
+`val` must have the same number of entries as the length of dimension `dim` on the original array. If `val` is omitted, the original array is used. E.g. if `x` is a vector, `x.where()` returns the truthy values of `x` while retaining keys and labels &mdash; unlike e.g. `x.filter(v => v)`.
 
-`ret` specifies what to return:
+Notes:
 
-* `cube`: selected rows, columns or pages
+* `val` can only be omitted when the original array is a vector &mdash; or a 'row-vector' or a 'page vector' depending on `dim`.
 
-* `'posn'`: array containing the indices/keys of selected rows, columns or pages
+* `val` must be omitted for the original array to be used. If `undefined` is passed (which is equivalent to `[undefined]`) it is taken as the actual value of `val`.
+
+Returns a new cube.
 
 ---
 
