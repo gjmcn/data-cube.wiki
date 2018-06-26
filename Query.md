@@ -17,7 +17,7 @@ Select rows, columns or pages (depending on `dim`) where corresponding entry of 
 
 ---
 
-<a name="method_by" href="#method_by">#</a> **by:** `Array.prototype.by(dim = 0, val, cf = dc.numberAsc)`
+<a name="method_by" href="#method_by">#</a> **by:** `Array.prototype.by(dim = 0, val, cf = null)`
 &emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Order rows, columns or pages (depending on `dim`) by ordering the corresponding entries of `val`.
