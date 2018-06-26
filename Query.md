@@ -1,4 +1,4 @@
-**For simplicity, the description for each set of methods focuses on the 'row version', e.g.`rowWhere`. The behavior generalizes to other dimensions intuitively.**
+**To keep the descriptions simple, only row-based methods are discussed. Their behavior generalizes to other dimensions intuitively.**
 
 ---
 
@@ -9,13 +9,13 @@
 
 Select rows where the corresponding entry of `val` is truthy. The order of rows is preserved.
 
-`val` must have the same number of entries as the original array has rows. If `val` is omitted, the vector corresponding to the first column and page of the original array is used.
+`val` must have the same number of entries as the original array has rows. If `val` is omitted, the vector corresponding to the first column and first page of the original array is used.
 
 Notes:
 
-* If `x` is a vector, `x.where()` returns the truthy values of `x` while retaining keys and labels &mdash; unlike e.g. `x.filter(v => v)`.
+* If `x` is a vector, `x.rowWhere()` returns the truthy values of `x` while retaining keys and labels &mdash; unlike e.g. `x.filter(v => v)`.
 
-* `val` must be omitted for the original array to be used. If `undefined` is passed (which is equivalent to `[undefined]`) it is taken as the actual value of `val`.
+* The default behavior described above is only used when `val` is omitted. If `undefined` is passed (which is equivalent to `[undefined]`) it is taken as the actual value of `val`.
 
 Returns a new cube.
 
