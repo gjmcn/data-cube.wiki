@@ -182,6 +182,8 @@ Returns a new cube.
 
 Count occurrences of each unique value.
 
+The original array is treated as a vector; keys and labels are ignored.
+
 Entries are compared using the same algorithm that [[set theory methods|Set-Theory]] use to compare set elements.
 
 If `key` is falsy, `freq` returns a 2-column matrix with column keys `'value'` and `'count'`.
@@ -189,5 +191,21 @@ If `key` is falsy, `freq` returns a 2-column matrix with column keys `'value'` a
 If `key` is truthy, `freq` returns a vector with the values as rows keys and the counts as entries.
 
 The order of values in the returned cube matches the order in which they first appear in the original array.
+
+---
+
+<a name="method_bin" href="#method_bin">#</a> **bin:** `Array.prototype.bin(lim, key, fmt)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+
+Count number of entries in each bin.
+
+The original array is treated as a vector; keys and labels are ignored.
+
+`lim` contains the bin limits. `bin` converts the limits to numbers and sorts them. The first bin includes its lower and upper limits; the other bins include their upper limit, but not their lower limit.
+
+If `key` is falsy, `bin` returns a 3-column matrix with column keys `lower`, `upper` and `count`; the lower bin limits are in the first column, the upper bin limits in the second and the counts in the third.
+
+If `key` is truthy, `freq` returns a vector with bin descriptions (strings) as rows keys and counts as entries.
+
+If passed (and if `key` is truthy), the function `fmt` is used to construct custom bin descriptions. For each bin, `fmt` is passed the lower bin limit, upper bin limit and the bin index.
 
 ---
