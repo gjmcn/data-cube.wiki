@@ -1,6 +1,6 @@
 ---
 
-<a name="method_where" href="#method_where">#</a> **where:** `Array.prototype.where(dim = 0, val, ret = 'full')`
+<a name="method_where" href="#method_where">#</a> **where:** `Array.prototype.where(dim = 0, val, ret = 'cube')`
 &emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Select rows, columns or pages (depending on `dim`) where corresponding entry of `val` is truthy. The order of rows/columns/pages is preserved.
@@ -9,11 +9,11 @@ Select rows, columns or pages (depending on `dim`) where corresponding entry of 
 
 `ret` specifies what to return:
 
-* `'full'`, `'core'` or `'array'`: subcube of the original array &mdash; see [[subcube|Get-and-Set-Subcubes#subcube]] for the meanings of `'full'`, `'core'` and `'array'`.
+* `cube`: selected rows, columns or pages
 
-* `'count'`: number of selected rows, columns or pages.
+* `'count'`: number of selected rows, columns or pages
 
-* `'posn'`: array containing the indices/keys of selected rows, columns or pages.
+* `'posn'`: array containing the indices/keys of selected rows, columns or pages
 
 ---
 
