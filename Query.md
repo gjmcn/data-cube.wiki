@@ -43,6 +43,6 @@ Group rows, columns or pages (depending on `dim`) based on corresponding entries
 
 If passed, the function `f` is called on each subcube. The function is passed the subcube, the corresponding value of `val` and the original array. The vector returned by `group` contains the values returned by `f` instead of the subcubes.
 
-Note: if `val` contains `undefined` or `null`, the corresponding row keys of the returned vector are the strings `'_undefined_'` and `'_null_'` respectively &mdash; since `undefined` and `null` cannot be keys.
+Note: `undefined` and `null` cannot be used as keys. If `val` contains `undefined`, the corresponding row key of the returned vector is the string `'_undefined_'`. Similarly, `'_null_'` is used for `null`.
 
 --- 
