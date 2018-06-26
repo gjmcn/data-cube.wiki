@@ -5,7 +5,7 @@
 
 Select rows, columns or pages (depending on `dim`) where the corresponding entry of `val` is truthy. The order of rows/columns/pages is preserved.
 
-`val` must have the same number of entries as the length of dimension `dim` on the original array. If `val` is omitted, the original array is used. E.g. if `x` is a vector, `x.where()` returns the truthy values of `x` while retaining keys and labels &mdash; unlike e.g. `x.filter(v => v)`.
+`val` must have the same number of entries as the length of dimension `dim` on the original array. If `val` is omitted, the original array is used. For example, if `x` is a vector, `x.where()` returns the truthy values of `x` while retaining keys and labels &mdash; unlike e.g. `x.filter(v => v)`.
 
 Notes:
 
