@@ -37,12 +37,10 @@ Group rows, columns or pages (depending on `dim`) based on corresponding entries
 
 `val` must have the same number of entries as the length of dimension `dim` on the original array. Entries of `val` are compared using the same algorithm that [[set theory methods|Set-Theory]] use to compare set elements. 
 
-`group` returns a new cube: a vector with the unique values of `val` (order preserved) as row keys. `ret` specifies what each entry of the vector will contain:
+`group` returns a new cube: a vector with the unique values of `val` (order preserved) as row keys. Each entry of the vector is a subcube of the original array with rows (or columns or pages) whose corresponding entries of `val` are the same.
 
-* `'full'`, `'core'` or `'array'`: subcube of the original array with rows (or columns or pages) whose corresponding entries of `val` are the same. See [[subcube|Get-and-Set-Subcubes#subcube]] for the meanings of `'full'`, `'core'` and `'array'`.
+`ret` specifies the type of subcube to use for the entries of the returned vector: `'full'`, `'core'` or `'array'` (see [[subcube|Get-and-Set-Subcubes#subcube]]).
 
-* `count`: number of rows (or columns or pages) in the group.
-
-If passed, the function `f` is called on each group. The function is passed the subcube/count for the group (depending on `ret`), the corresponding value of `val` and the original array. The vector returned by `group` contains the values returned by `f` instead of the subcubes/counts.
+If passed, the function `f` is called on each subcube. The function is passed the subcube, the corresponding value of `val` and the original array. The vector returned by `group` contains the values returned by `f` instead of the subcubes.
 
 --- 
