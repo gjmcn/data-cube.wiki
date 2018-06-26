@@ -140,56 +140,54 @@ Returns a new array.
 
 ---
 
-<a name="method_order" href="#method_order">#</a> **order:** `Array.prototype.order(how = 'asc', ret = 'value')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_order" href="#method_order">#</a> **order:** `Array.prototype.order(how = 'unicode', ret = 'value')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Sort entries.
 
 The original array is treated as a vector; keys and labels are ignored.
 
-`how` can be `'asc'` (ascending) or `'desc'` (descending). All entries of the original array must be of the same type:
+`how` specifies how entries should be sorted:
 
-* string: sorting is based on Unicode character values
+* function: a 'comparison function' &mdash; see the native array method [sort](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort)
 
-* number: `order` throws an error if any entries are `NaN`
+* `'unicode'` (or omitted, `null`, `undefined`): default behavior of native `sort` method
 
-* date: `order` throws an error if any entries are invalid dates
+* `'asc'`: ascending (comparison function: `(a,b) => a - b`)
 
-* boolean: `true` is greater than `false`
-
-Alternatively, `how` can be a 'comparison function': `order` will behave like the native array method [sort](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort) except that `order` returns a new array rather than sorting in place. When a comparison function is used, there are no type restrictions.
+* `'desc'`: descending (comparison function: `(a,b) => b - a`)
 
 `ret` specifies what the returned array should contain:
 
 * `'value'`: sorted entry values
 
-* `'index'`: original indices of entries
+* `'index'`: original vector indices of entries
 
 * `'rank'`: ranks of entries
 
-Returns a new array.
+Returns a new array (unlike the native `sort` method which mutates the original array).
 
 ---
 
-<a name="method_order_key" href="#method_order_key">#</a> **orderKey:** `Array.prototype.orderKey(dim = 0, how = 'asc', convert = 'none')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_order_key" href="#method_order_key">#</a> **orderKey:** `Array.prototype.orderKey(dim = 0, how = 'asc')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Sort dimension `dim` by its keys.
 
-As with `order`, `how` can be `'asc'`, `'desc'` or a comparison function.
-
-`convert` specifies what type the keys should be converted to for the purpose of sorting. Valid values are `'string'`,  `'number'`, `'date'` and `'none'` (no conversion).
+`how` specifies how the keys should be sorted &mdash; see [[order|Basic#method_order]].
 
 Returns a new cube.
 
 ---
 
-<a name="method_freq" href="#method_freq">#</a> **freq:** `Array.prototype.freq(dict = false)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_freq" href="#method_freq">#</a> **freq:** `Array.prototype.freq(key = false)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
-Count occurrences of each unique value. `===` is used to compare entries.
+Count occurrences of each unique value.
 
-If `dict` is falsy, `freq` returns a 2-column matrix with column keys `'value'` and `'count'`.
+Entries are compared using the same algorithm that [[set theory methods|Set-Theory]] use to compare set elements.
 
-If `dict` is truthy, `freq` returns a dictionary: the row keys are the values, the entries are the counts.
+If `key` is falsy, `freq` returns a 2-column matrix with column keys `'value'` and `'count'`.
 
-The rows of the returned cube are not guaranteed to be in any particular order; sort them explicitly if required.
+If `key` is truthy, `freq` returns a vector with the values as rows keys and the counts as entries.
+
+The order of values in the returned cube matches the order in which they first appear in the original array.
 
 ---
