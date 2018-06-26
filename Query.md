@@ -11,8 +11,6 @@ Select rows, columns or pages (depending on `dim`) where corresponding entry of 
 
 * `cube`: selected rows, columns or pages
 
-* `'count'`: number of selected rows, columns or pages
-
 * `'posn'`: array containing the indices/keys of selected rows, columns or pages
 
 ---
