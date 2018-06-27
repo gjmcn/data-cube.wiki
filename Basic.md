@@ -140,7 +140,7 @@ Returns a new array.
 
 ---
 
-<a name="method_where" href="#method_where">#</a> **where:** `Array.prototype.where(dim = 0, val = <original array>)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_where" href="#method_where">#</a> **where:** `Array.prototype.where(dim = 0, val = <original array>)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Select rows (or columns or pages depending on `dim`) where the corresponding entry of `val` is truthy. The order of rows/columns/pages is preserved.
 
