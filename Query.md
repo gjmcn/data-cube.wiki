@@ -1,17 +1,19 @@
-**To keep the descriptions simple, only row-based methods are discussed. Their behavior generalizes to other dimensions intuitively.**
 
 ---
 
-<a name="method_row_where" href="#method_row_where">#</a><br>
-**rowWhere:** `Array.prototype.rowWhere(val = <original array>)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup><br>
-**colWhere:** `Array.prototype.colWhere(val = <original array>)`<br>
-**pageWhere:** `Array.prototype.pageWhere(val = <original array>)`<br>
+<a name="method_where" href="#method_where">#</a> **where:** `Array.prototype.where(dim = 0, val = <original array>)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup><br>
 
-Select rows where the corresponding entry of `val` is truthy. The order of rows is preserved.
+Select rows (or columns or pages depending on `dim`) where the corresponding entry of `val` is truthy. The order of rows/columns/pages is preserved.
 
-`val` must have the same number of entries as the original array has rows.
+`val` must have the same number of entries as the length of dimension `dim` on the original array.
 
-If `val` is omitted, the original array is used. This default behavior is only valid for vectors, but is useful. For example, `x.rowWhere()` returns the truthy values of `x` and the returned cube inherits the keys and labels of the original array (unlike e.g. `x.filter(v => v)`). Note that `val` must be omitted to use this default behavior. If `undefined` is passed (which is equivalent to `[undefined]`), it is taken to be the actual value of `val`.
+If `val` is omitted, the original array is used. For example, if `x` is a vector, `x.where()` returns the truthy values of `x` and the returned cube inherits the keys and labels of the original array (unlike e.g. `x.filter(v => v)`).
+
+Note that:
+
+* The default behavior can only be used when the original array is essentially 1-dimensional (due to the constraint on the number of entries of `val`).
+
+* `val` must be omitted to use the default behavior. If `undefined` is passed (which is equivalent to `[undefined]`), it is taken to be the actual value of `val`.
 
 Returns a new cube.
 
