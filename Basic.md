@@ -9,7 +9,7 @@ Returns a new cube.
  
 ---
 
-<a name="method_roll" href="#method_roll">#</a> **roll:** `Array.prototype.roll(dim = 0, shift = 1)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_roll" href="#method_roll">#</a> **roll:** `Array.prototype.roll(dim = 0, shift = 1)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Circular shift dimension `dim` by `shift`. Use a negative `shift` to shift backwards.
 
@@ -18,7 +18,7 @@ Returns a new cube.
 ---
 
 <a name="method_shuffle" href="#method_shuffle">#</a> **shuffle:** `Array.prototype.shuffle(dim = 0, n = null)`
-&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Shuffle dimension `dim`.
 
@@ -29,7 +29,7 @@ Returns a new cube.
 ---
 
 <a name="method_sample" href="#method_sample">#</a> **sample:** `Array.prototype.sample(dim = 0, n = 1, prob = null)`
-&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Sample `n` rows (or columns or pages depending on `dim`) with replacement.
 
