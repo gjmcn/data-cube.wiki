@@ -186,7 +186,7 @@ Returns a new array (unlike the native `sort` method which mutates the original 
 
 ---
 
-<a name="method_by" href="#method_by">#</a> **by:** `Array.prototype.by(dim = 0, val, how = 'unicode')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_arrange" href="#method_arrange">#</a> **arrange:** `Array.prototype.arrange(dim = 0, val, how = 'unicode')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Order rows (or columns or pages depending on `dim`) by ordering the corresponding entries of `val`.
 
