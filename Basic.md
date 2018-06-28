@@ -160,9 +160,7 @@ Returns a new cube.
 
 <a name="method_arrange" href="#method_arrange">#</a> **arrange:** `Array.prototype.arrange(how = null, ret = 'value')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
-Sort entries.
-
-The original array is treated as a vector; keys and labels are ignored.
+Sort entries &mdash; the shape, keys and labels of the original array are ignored.
 
 `how` specifies how entries should be sorted:
 
@@ -176,9 +174,9 @@ The original array is treated as a vector; keys and labels are ignored.
 
 `ret` specifies what the returned array should contain:
 
-* `'value'`: sorted entry values
+* `'value'`: sorted entries
 
-* `'index'`: original vector indices of entries
+* `'index'`: original vector indices of sorted entries
 
 * `'rank'`: ranks of entries
 
@@ -202,7 +200,7 @@ Returns a new cube.
 
 Sort dimension `dim` by its keys.
 
-`how` specifies how the keys should be sorted &mdash; see [[arrange|Basic#method_arrange]].
+`how` specifies how the keys are sorted &mdash; see [[arrange|Basic#method_arrange]].
 
 Returns a new cube.
 
