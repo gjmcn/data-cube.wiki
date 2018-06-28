@@ -158,7 +158,7 @@ Returns a new cube.
 
 ---
 
-<a name="method_order" href="#method_order">#</a> **order:** `Array.prototype.order(how = 'unicode', ret = 'value')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_order" href="#method_order">#</a> **order:** `Array.prototype.order(how = null, ret = 'value')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Sort entries.
 
@@ -166,13 +166,13 @@ The original array is treated as a vector; keys and labels are ignored.
 
 `how` specifies how entries should be sorted:
 
-* function: a 'comparison function' &mdash; see the native array method [sort](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort)
+*  omitted (or `null` or `undefined`): default unicode-based behavior of native [sort](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort) method
 
-* `'unicode'` (or omitted, `null`, `undefined`): default behavior of native `sort` method
+* function: a 'comparison function' &mdash; see [sort](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort)
 
-* `'asc'`: ascending (comparison function: `(a,b) => a - b`)
+* `'asc'`: ascending (comparison function: `(a,b) => a - b`), suitable for numbers and dates
 
-* `'desc'`: descending (comparison function: `(a,b) => b - a`)
+* `'desc'`: descending (comparison function: `(a,b) => b - a`), suitable for numbers and dates
 
 `ret` specifies what the returned array should contain:
 
@@ -186,7 +186,7 @@ Returns a new array (unlike the native `sort` method which mutates the original 
 
 ---
 
-<a name="method_arrange" href="#method_arrange">#</a> **arrange:** `Array.prototype.arrange(dim = 0, val, how = 'unicode')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_arrange" href="#method_arrange">#</a> **arrange:** `Array.prototype.arrange(dim = 0, val, how = null)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Order rows (or columns or pages depending on `dim`) by ordering the corresponding entries of `val`.
 
@@ -198,7 +198,7 @@ Returns a new cube.
 
 ---
 
-<a name="method_order_key" href="#method_order_key">#</a> **orderKey:** `Array.prototype.orderKey(dim = 0, how = 'asc')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_order_key" href="#method_order_key">#</a> **orderKey:** `Array.prototype.orderKey(dim = 0, how = null)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Sort dimension `dim` by its keys.
 
