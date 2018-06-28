@@ -51,3 +51,51 @@ Notes:
 `vble` returns a new array containing the objects in the intuitive order.
 
 ---
+
+<a name="method_freq" href="#method_freq">#</a> **freq:** `Array.prototype.freq(key = false)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+
+Count occurrences of each unique value.
+
+The original array is treated as a vector; keys and labels are ignored.
+
+Entries are compared using the same algorithm that [[set theory methods|Set-Theory]] use to compare set elements.
+
+If `key` is falsy, `freq` returns a 2-column matrix with column keys `'value'` and `'count'`.
+
+If `key` is truthy, `freq` returns a vector with the values as rows keys and the counts as entries.
+
+The order of values in the returned cube matches the order in which they first appear in the original array.
+
+---
+
+<a name="method_bin" href="#method_bin">#</a> **bin:** `Array.prototype.bin(lim, key, fmt)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+
+Count number of entries in each bin.
+
+The original array is treated as a vector; keys and labels are ignored.
+
+`lim` contains the bin limits. `bin` converts the limits to numbers and sorts them. The first bin includes its lower and upper limits; the other bins include their upper limit, but not their lower limit.
+
+If `key` is falsy, `bin` returns a 3-column matrix with column keys `lower`, `upper` and `count`; the lower bin limits are in the first column, the upper bin limits in the second and the counts in the third.
+
+If `key` is truthy, `freq` returns a vector with bin descriptions (strings) as rows keys and counts as entries.
+
+If passed (and if `key` is truthy), the function `fmt` is used to construct custom bin descriptions. For each bin, `fmt` is passed the lower bin limit, upper bin limit and the bin index.
+
+---
+
+<a name="method_group" href="#method_group">#</a> **group:** `Array.prototype.group(dim = 0, val, ret = 'full', f)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+
+Group rows (or columns or pages depending on `dim`) based on the corresponding entries of `val`.
+
+`val` must have the same number of entries as the length of dimension `dim` on the original array. Entries of `val` are compared using the same algorithm that [[set theory methods|Set-Theory]] use to compare set elements. 
+
+`group` returns a new cube: a vector with the unique values of `val` (order preserved) as row keys. Each entry of the vector is a subcube of the original array with rows (or columns or pages) whose corresponding entries of `val` are the same.
+
+`ret` specifies the type of subcube to use for the entries of the returned vector: `'full'`, `'core'` or `'array'` (see [[subcube|Get-and-Set-Subcubes#subcube]]).
+
+If passed, the function `f` is called on each subcube. The function is passed the subcube, the corresponding entry of `val` and the original array. The vector returned by `group` contains the values returned by `f` instead of the subcubes.
+
+Note: `undefined` and `null` cannot be used as keys. If `val` contains `undefined`, the corresponding row key of the returned vector is the string `'_undefined_'`. Similarly, `'_null_'` is used for `null`.
+
+--- 
