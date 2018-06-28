@@ -15,6 +15,7 @@
 &nbsp;&nbsp;[[Entrywise|Entrywise]]<br>
 &nbsp;&nbsp;[[Iteration|Iteration]]<br>
 &nbsp;&nbsp;[[Fold and Cumulative|Fold and Cumulative]]<br>
+&nbsp;&nbsp;[[Sort|Sort]]<br>
 &nbsp;&nbsp;[[Set Theory|Set-Theory]]<br>
 &nbsp;&nbsp;[[Other Methods|Other-Methods]]<br>
 &nbsp;&nbsp;[[Exported Functions|Exported-Functions]]<br>
