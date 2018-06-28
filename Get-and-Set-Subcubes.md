@@ -1,3 +1,5 @@
+Note: [[where|Basic#method_where]] can also be used to get a subcube.
+
 ---
 
 <a name="method_subcube" href="#method_subcube">#</a> **subcube:** `Array.prototype.subcube(r = null, c = null, p = null, ret = 'full')`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
