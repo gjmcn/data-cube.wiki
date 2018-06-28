@@ -32,7 +32,7 @@ Order rows (or columns or pages depending on `dim`) by ordering the correspondin
 
 `val` must have the same number of entries as the length of dimension `dim` on the original array.
 
-`how` specifies how `val` is sorted &mdash; see [[arrange|Basic#method_arrange]].
+`how` specifies how `val` is sorted &mdash; see [[arrange|Sort#method_arrange]].
 
 Returns a new cube.
 
@@ -42,7 +42,7 @@ Returns a new cube.
 
 Sort dimension `dim` by its keys.
 
-`how` specifies how the keys are sorted &mdash; see [[arrange|Basic#method_arrange]].
+`how` specifies how the keys are sorted &mdash; see [[arrange|Sort#method_arrange]].
 
 Returns a new cube.
 
