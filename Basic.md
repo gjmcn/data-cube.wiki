@@ -158,7 +158,7 @@ Returns a new cube.
 
 ---
 
-<a name="method_order" href="#method_order">#</a> **order:** `Array.prototype.order(how = null, ret = 'value')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_arrange" href="#method_arrange">#</a> **arrange:** `Array.prototype.arrange(how = null, ret = 'value')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Sort entries.
 
@@ -186,13 +186,13 @@ Returns a new array (unlike the native `sort` method which mutates the original 
 
 ---
 
-<a name="method_arrange" href="#method_arrange">#</a> **arrange:** `Array.prototype.arrange(dim = 0, val, how = null)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_order" href="#method_order">#</a> **order:** `Array.prototype.order(dim = 0, val, how = null)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Order rows (or columns or pages depending on `dim`) by ordering the corresponding entries of `val`.
 
 `val` must have the same number of entries as the length of dimension `dim` on the original array.
 
-`how` specifies how `val` is sorted &mdash; see [[order|Basic#method_order]].
+`how` specifies how `val` is sorted &mdash; see [[arrange|Basic#method_arrange]].
 
 Returns a new cube.
 
@@ -202,7 +202,7 @@ Returns a new cube.
 
 Sort dimension `dim` by its keys.
 
-`how` specifies how the keys should be sorted &mdash; see [[order|Basic#method_order]].
+`how` specifies how the keys should be sorted &mdash; see [[arrange|Basic#method_arrange]].
 
 Returns a new cube.
 
