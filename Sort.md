@@ -1,6 +1,6 @@
 ---
 
-<a name="method_arrange" href="#method_arrange">#</a> **arrange:** `Array.prototype.arrange(how = null, ret = 'value')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_arrange" href="#method_arrange">#</a> **arrange:** `Array.prototype.arrange(how = null, ret = 'value')`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Sort entries &mdash; the shape, keys and labels of the original array are ignored.
 
@@ -26,7 +26,7 @@ Returns a new array (unlike the native `sort` method which mutates the original 
 
 ---
 
-<a name="method_order" href="#method_order">#</a> **order:** `Array.prototype.order(dim = 0, val, how = null)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_order" href="#method_order">#</a> **order:** `Array.prototype.order(dim = 0, val, how = null)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Order rows (or columns or pages depending on `dim`) by ordering the corresponding entries of `val`.
 
@@ -38,7 +38,7 @@ Returns a new cube.
 
 ---
 
-<a name="method_order_key" href="#method_order_key">#</a> **orderKey:** `Array.prototype.orderKey(dim = 0, how = null)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_order_key" href="#method_order_key">#</a> **orderKey:** `Array.prototype.orderKey(dim = 0, how = null)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Sort dimension `dim` by its keys.
 
