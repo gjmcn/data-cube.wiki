@@ -109,11 +109,11 @@ Returns a new array.
 
 ---
 
-<a name="method_vecInd" href="#method_vecInd">#</a> **vecInd:** `Array.prototype.vecInd(r = null, c = null, p = null)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_vec_ind" href="#method_vec_ind">#</a> **vecInd:** `Array.prototype.vecInd(r = null, c = null, p = null)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
-Vector indices that correspond to the row, column and page indices/keys in `r`, `c` and `p` respectively.
+Vector indices that correspond to the given row (`r`), column (`c`) and page (`p`) indices/keys.
 
-Pass `null` (or `undefined` or omit the argument) as `r`, `c` or `p` to use the first row, column or page.
+Omit `r`, `c` or  `p` (or pass `null` or `undefined`) to use the first row, column or page respectively.
 
 `r`, `c` and `p` are broadcast.
 
