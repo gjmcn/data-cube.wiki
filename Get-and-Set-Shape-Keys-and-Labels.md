@@ -38,6 +38,18 @@ Returns a non-negative integer.
 
 ---
 
+<a name="method_set_squeeze" href="#method_set_squeeze">#</a> **$squeeze:** `Array.prototype.$squeeze()`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+
+Move dimensions of length greater than 1 'to the front'.
+
+Dimensions that are moved take their keys and labels with them (unlike `$shape` which removes keys and labels).
+
+`$squeeze` changes the original array so is classed as a setter.
+
+Returns the modified cube.
+
+---
+
 ### Keys and Labels
 
 ---
