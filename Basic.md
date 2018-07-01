@@ -115,7 +115,7 @@ Vector indices that correspond to the given row (`r`), column (`c`) and page (`p
 
 Omit `r`, `c` or  `p` (or pass `null` or `undefined`) to use the first row, column or page respectively.
 
-`r`, `c` and `p` are broadcast.
+Arguments are broadcast to the length of the longest argument.
 
 Returns a new array.
 
