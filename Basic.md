@@ -85,6 +85,8 @@ Notes:
 
 * `x.gt(5).which()` is equivalent to `x.which(a => a > 5)`.
 
+* `where` is typically more useful than `which` for getting subtables. For example, to get the rows of a matrix `x` that have a truthy value in column `3`, `x.where(0, x.col(3))` will always work whereas `x.row(x.col(3).which())` will only work if `x` does not have row keys.
+
 Returns a new array.
 
 ---
