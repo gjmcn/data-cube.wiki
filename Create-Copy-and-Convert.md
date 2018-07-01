@@ -90,10 +90,18 @@ Both entries and keys are shallow copied.
 
 <a name="method_to_cube" href="#method_to_cube">#</a> **toCube:** `Array.prototype.toCube()`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
-Convert a standard array to a cube (if it is not one already).
+Convert a standard array to a cube (does nothing if already a cube).
 
 Returns the cube.
 
 The `dc` function exported by the DataCube package is equivalent to the `toCube` method. For example, `dc([2,3])` is equivalent to `[2,3].toCube()`. If a non-array is passed to `dc`, it returns a 1-entry cube with the passed value as the entry. 
+
+---
+
+<a name="method_to_array" href="#method_to_array">#</a> **toArray:** `Array.prototype.toArray()`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+
+Convert a cube to a standard array (does nothing if already a standard array).
+
+Returns the array.
 
 ---
