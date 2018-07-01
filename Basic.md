@@ -69,6 +69,24 @@ If `k` is passed, `hasKey` returns `true` if the original array has the key `k` 
 
 ---
 
+<a name="method_where" href="#method_where">#</a> **where:** `Array.prototype.where(dim = 0, val = <original array>)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+
+Select rows (or columns or pages depending on `dim`) where the corresponding entry of `val` is truthy. The order of rows/columns/pages is preserved.
+
+`val` must have the same number of entries as the length of dimension `dim` on the original array.
+
+By default, `val` is the original array:
+
+* For a vector `x`, `x.where()` returns the truthy values of `x`. Furthermore, the returned cube inherits the keys and labels of the original array &mdash; unlike e.g. `x.filter(v => v)`.
+
+* The default behavior is only useful when all dimensions of the original array except `dim` have length `1`.
+
+* The default behavior is only used when `val` is omitted. If `undefined` is passed (which is equivalent to `[undefined]`), it is taken to be the actual value of `val`.
+
+Returns a new cube.
+
+---
+
 <a name="method_which" href="#method_which">#</a> **which:** `Array.prototype.which(f)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Vector indices of entries that satisfy a given condition.
@@ -91,20 +109,22 @@ Returns a new array.
 
 ---
 
-<a name="method_where" href="#method_where">#</a> **where:** `Array.prototype.where(dim = 0, val = <original array>)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+<a name="method_vecInd" href="#method_vecInd">#</a> **vecInd:** `Array.prototype.vecInd(r = null, c = null, p = null)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
-Select rows (or columns or pages depending on `dim`) where the corresponding entry of `val` is truthy. The order of rows/columns/pages is preserved.
+Vector indices that correspond to the row, column and page indices/keys in `r`, `c` and `p` respectively.
 
-`val` must have the same number of entries as the length of dimension `dim` on the original array.
+Pass `null` (or `undefined` or omit the argument) as `r`, `c` or `p` to use the first row, column or page.
 
-By default, `val` is the original array:
+`r`, `c` and `p` are broadcast.
 
-* For a vector `x`, `x.where()` returns the truthy values of `x`. Furthermore, the returned cube inherits the keys and labels of the original array &mdash; unlike e.g. `x.filter(v => v)`.
+Returns a new array.
 
-* The default behavior is only useful when all dimensions of the original array except `dim` have length `1`.
+---
 
-* The default behavior is only used when `val` is omitted. If `undefined` is passed (which is equivalent to `[undefined]`), it is taken to be the actual value of `val`.
+<a name="method_posn" href="#method_posn">#</a> **posn:** `Array.prototype.posn(dim = 0, v)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
-Returns a new cube.
+Indices/keys on dimension `dim` that correspond to the vector indices `v`.
+
+Returns a new array.
 
 ---
