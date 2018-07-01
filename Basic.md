@@ -41,14 +41,6 @@ Note: the returned cube does not have keys or a label on dimension `dim`.
 
 ---
 
-<a name="method_squeeze" href="#method_squeeze">#</a> **squeeze:** `Array.prototype.squeeze()`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
-
-Move dimensions of length greater than 1 'to the front'.
-
-Returns a new cube.
-
----
-
 <a name="method_tp" href="#method_tp">#</a> **tp:** `Array.prototype.tp(perm = [1,0,2])`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Transpose.
