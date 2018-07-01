@@ -60,9 +60,9 @@ Returns the modified cube.
 
 <a name="method_rcp" href="#method_rcp">#</a> **rcp:** `Array.prototype.rcp(r = null, c = null, p = null)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
-Get entries at the given row (`r`), column (`c`) and page (`p`) indices/keys.
+Get the entries that correspond to the given row (`r`), column (`c`) and page (`p`) indices/keys.
 
-Pass `null` (or `undefined` or omit the argument) to specify the first row/column/page, regardless of whether the corresponding dimension has indices or keys.
+Omit an argument (or pass `null` or `undefined`) to use the first row/column/page.
 
 Arguments are broadcast to the length of the longest argument.
 
@@ -74,7 +74,7 @@ Returns a new array.
 
 Set the selected entries (see `rcp`) to `val`.
 
-`val` is broadcast.
+Arguments are broadcast to the length of the longest argument.
 
 Returns the modified cube.
 
