@@ -78,7 +78,7 @@ Returns the modified cube.
 
 ### Other Setters
 
-The following methods are not typical setters: they do not have a corresponding getter and they are not passed any arguments. However, their names include the `$` prefix since they mutate the original array.
+The following methods are not typical setters: they are not passed any arguments and there are no getters of the same name. However, the methods do mutate the original array so their names include the `$` prefix.
 
 ---
 
@@ -88,8 +88,6 @@ Move dimensions of length greater than 1 'to the front'.
 
 Dimensions that are moved take their keys and labels with them (unlike `$shape` which removes keys and labels).
 
-`$squeeze` changes the original array so is classed as a setter.
-
 Returns the modified cube.
 
 ---
@@ -97,8 +95,6 @@ Returns the modified cube.
 <a name="method_set_strip" href="#method_set_strip">#</a> **$strip** `Array.prototype.$strip()`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Remove all keys and labels.
-
-Note the `$` in the method name &mdash; `$strip` changes the original array so is classed as a setter.
 
 Returns the modified cube.
 
