@@ -41,7 +41,7 @@ Note: the returned cube does not have keys or a label on dimension `dim`.
 
 ---
 
-<a name="method_tp" href="#method_tp">#</a> **tp:** `Array.prototype.tp(perm = [1,0,2])`&emsp;<sup><b>[added added &#10003;&emsp;tests &#10799;]</b></sup>
+<a name="method_tp" href="#method_tp">#</a> **tp:** `Array.prototype.tp(perm = [1,0,2])`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Transpose.
 
