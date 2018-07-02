@@ -82,7 +82,7 @@ The following methods are not typical setters: they are not passed any arguments
 
 ---
 
-<a name="method_set_squeeze" href="#method_set_squeeze">#</a> **$squeeze:** `Array.prototype.$squeeze()`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_set_squeeze" href="#method_set_squeeze">#</a> **$squeeze:** `Array.prototype.$squeeze()`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Move dimensions of length greater than 1 'to the front'.
 
