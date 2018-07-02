@@ -45,7 +45,7 @@ Note: the returned cube does not have keys or a label on dimension `dim`.
 
 Transpose.
 
-`perm` should be a permutation of `0`, `1` and `2` that specifies how the dimensions should be rearranged. The default `[1,0,2]` corresponds to swapping the rows and columns.
+`perm` is a permutation of `0`, `1` and `2` that specifies how the dimensions are rearranged. The default `[1,0,2]` corresponds to swapping rows and columns.
 
 Returns a new cube.
 
