@@ -44,21 +44,21 @@ Each entry of the returned cube is a sample from a normal distribution with mean
 
 ---
 
-<a name="method_step" href="#method_step">#</a> **step:** `Array.step()`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_step" href="#method_step">#</a> **step:** `Array.step(jump = 1, unit)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
-The entries of the original array are interpreted as: `[start, finish, jump, unit, utc]`.
+The entries of the original array are interpreted as: `[start, limit]`.
 
-`step` returns an array with entries ranging from `start` to `finish` in steps of `jump`.
+`step` returns an array with entries ranging from `start` to `limit` in steps of `jump`.
+
+If `unit` is passed, `start` and `limit` are converted to dates and `jump` is in units of `unit`. `unit` must be  `'year'`, `'month'`, `'week'`, `'day'`, `'hour'`, `'minute'`, `'second'` or `'milli'`
+
+If `unit` is not passed, `start` and `limit` must be of the same type and can be numbers, or 1-character strings in `'A'`, `'B'`, ..., `'Z'`, `'a'`, ..., `'y'`, `'z'`.
 
 Notes:
 
-* `start` and `finish` must be of the same type and can be numbers, dates or 1-character strings from `'A'`, `'B'`, ..., `'Z'`, `'a'`, ..., `'y'`, `'z'`.
+* `limit` can be included in the returned array. For example, `[0,6].step(2)` returns `[0,2,4,6]`; whereas `[0,5].step(2)` returns `[0,2,4]`.
 
-* `jump` is `1` by default &mdash; i.e. if omitted or `undefined`.
-
-* `unit` (default: `'day'`)  is only used with dates. Valid values are `'year'`, `'month'`, `'week'`, `'day'`, `'hour'`, `'minute'`, `'second'`, `'milli'`.
-
-* `utc` (default: `false`) is only used with dates. If truthy, UTC time is used; if falsy, local time is used.
+* When `start` and `limit` are numbers, `start`, `limit` and `jump` can be any finite numbers. For example, `[1,-3.5].step(-1.5)` returns `[1,-0.5,-2,-3.5]`.
 
 ---
 
