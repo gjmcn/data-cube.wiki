@@ -63,6 +63,22 @@ Examples:
 
 ---
 
+<a name="method_space" href="#method_space">#</a> **space:** `Array.prototype.space(n = 10)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+
+The original array is interpreted as `[start, end]`. The `space` method returns a new array of length `n` &ge; 2 with entries ranging from `start` to `end`. `start` and `end` are included in the returned array.
+
+Unlike [[step|Create-Copy-and-Convert#method_step]], `space` always computes a numeric range. `start` and `end` are automatically converted to numbers so a date range can be created using e.g. `[date1,date2].space().date()`.
+
+Examples:
+
+```js
+[0,2].space(3);      //-> [0,1,2]
+[1.5,2.4].space(4);  //-> [1.5,1.8,2.1,2.4]
+[2,-4].space(4);     //-> [2,0,-2,-4]
+```
+
+---
+
 ### Copy
 
 ---
