@@ -27,8 +27,8 @@ Some notes:
 
 * Cube methods behave sensibly when passed arrays or non-arrays. E.g. `lt` is the less-than method:
 	```js
-	[3,6].lt(5);       //=> [true, false]
-	[3,6].lt([5,9]);   //=> [true, true]
+	[3,6].lt(5);       //-> [true, false]
+	[3,6].lt([5,9]);   //-> [true, true]
 	```
 
 * Setters return the modified cube which allows chaining, e.g. `x.$shape(y).$key(z)`. 
