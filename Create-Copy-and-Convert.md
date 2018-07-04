@@ -50,7 +50,7 @@ The original array is interpreted as `[start, limit]`. The `step` method returns
 
 If `unit` is omitted (or `undefined`), `start` and `limit` must be of the same type and can be numbers or 1-character strings in `'A'`, `'B'`, ..., `'Y'`, `'Z'`, `'a'`, `'b'`, ..., `'y'`, `'z'`.
 
-If `unit` is passed, the returned array contains dates.  In this case, `start` and `limit` must be dates (or strings/numbers that convert to valid dates) and `unit` must be one of `'year'`, `'month'`, `'week'`, `'day'`, `'hour'`, `'minute'`, `'second'` or `'milli'`. `jump` is in units of `unit`.
+If `unit` is passed, the returned array contains dates.  In this case, `start` and `limit` must be dates (or strings/numbers that convert to valid dates) and `unit` must be `'year'`, `'month'`, `'week'`, `'day'`, `'hour'`, `'minute'`, `'second'` or `'milli'`. `jump` is in units of `unit`.
 
 Examples:
 
