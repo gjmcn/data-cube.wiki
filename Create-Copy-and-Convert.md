@@ -48,7 +48,7 @@ Each entry of the returned cube is a sample from a normal distribution with mean
 
 The original array is interpreted as `[start, limit]`. The `step` method returns a new array with entries ranging from `start` to `limit` in steps of `jump`. 
 
-If `unit` is omitted, `start` and `limit` must be of the same type and can be numbers or 1-character strings in `'A'`, `'B'`, ..., `'Y'`, `'Z'`, `'a'`, `'b'`, ..., `'y'`, `'z'`.
+If `unit` is omitted or `undefined`, `start` and `limit` must be of the same type and can be numbers or 1-character strings in `'A'`, `'B'`, ..., `'Y'`, `'Z'`, `'a'`, `'b'`, ..., `'y'`, `'z'`.
 
 If `unit` is passed, `start` and `limit` must be (or convert to) valid dates and `jump` is in units of `unit`. `unit` can be `'year'`, `'month'`, `'week'`, `'day'`, `'hour'`, `'minute'`, `'second'` or `'milli'`.
 
