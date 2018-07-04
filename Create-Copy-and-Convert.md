@@ -44,7 +44,7 @@ Each entry of the returned cube is a sample from a normal distribution with mean
 
 ---
 
-<a name="method_step" href="#method_step">#</a> **step:** `Array.prototype.step(jump = 1, unit)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_step" href="#method_step">#</a> **step:** `Array.prototype.step(jump = 1, unit)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 The original array is interpreted as `[start, limit]`. The `step` method returns a new array with entries ranging from `start` to `limit` in steps of `jump`. 
 
