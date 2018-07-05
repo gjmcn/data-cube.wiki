@@ -61,22 +61,28 @@ Examples:
 [1,-3.5].step(-1.5);  //-> [1, -0.5, -2, -3.5]
 ```
 
-Note: when computing a numeric range, `limit + 1e-15` is used (or `limit - 1e-15` if `start > limit`) to avoid floating point issues. 
+Note: when computing a numeric sequence, `limit + 1e-15` is used (or `limit - 1e-15` if `start > limit`) to avoid floating point issues. 
 
 ---
 
-<a name="method_space" href="#method_space">#</a> **space:** `Array.prototype.space(n = 10)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_lin" href="#method_lin">#</a> **lin:** `Array.prototype.lin(n = 10, ret = 'point')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
-The original array is interpreted as `[start, end]`. The `space` method returns a new array of length `n` &ge; 2 with entries ranging from `start` to `end`. `start` and `end` are included in the returned array.
+The original array is interpreted as `[start, end]`. The `lin` method creates an array of `n` &ge; 2 linearly spaced points from `start` to `end` inclusive.
 
-Unlike [[step|Create-Copy-and-Convert#method_step]], `space` always computes a numeric range. `start` and `end` are automatically converted to numbers so a date range can be created using e.g. `[date1,date2].space().date()`.
+`ret` specifies what to return:
+
+* `'point'`: the array of linearly spaced points
+
+* `'step'`: a 2-entry array; the first entry is the array of linearly spaced points, the second entry is the step size
+
+Unlike [[step|Create-Copy-and-Convert#method_step]], `lin` always computes a numeric sequence. `start` and `end` are automatically converted to numbers so a date sequence can be created using e.g. `[date1,date2].lin().date()`.
 
 Examples:
 
 ```js
-[0,2].space(3);      //-> [0, 1, 2]
-[1.5,2.4].space(4);  //-> [1.5, 1.8, 2.1, 2.4]
-[2,-4].space(4);     //-> [2, 0, -2, -4]
+[0,2].lin(3);      //-> [0, 1, 2]
+[1.5,2.4].lin(4);  //-> [1.5, 1.8, 2.1, 2.4]
+[2,-4].lin(4);     //-> [2, 0, -2, -4]
 ```
 
 ---
