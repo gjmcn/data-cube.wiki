@@ -26,11 +26,11 @@ If `assert` is falsy, `compare` returns the original array (which is always trut
 
 <a name="method_vble" href="#method_vble">#</a> **vble:** `Array.prototype.vble(dim = 0)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
-Each 'observation' in the original array is represented by an object. `dim` indicates which dimension represents the 'variables'. For example, if `dim` is `1`, the columns are the variables and there is an object for each row-page pair. Each object indicates the row and page that it corresponds to and the value of each variable.
+Represent each 'observation' in the original array by an object. `dim` indicates which dimension represents the 'variables'. For example, if `dim` is `1`, the columns are the variables and there is an object for each row-page pair. Each object indicates the row and page that it corresponds to and the value of each variable.
 
 Notes:
 
-* Properties representing variables are named using the corresponding indices or keys. If indices are used, property names have the prefix `r_`, `c_` or `p_` depending on the value of `dim`. Keys are converted to strings (unless they are symbols).
+* Properties representing variables are named using the corresponding indices or keys. Keys are converted to strings (unless they are symbols).
 
 * Properties corresponding to dimensions have the dimension labels as names; `'row'`, `'col'` and `'page'` are used where labels do not exist.
 
