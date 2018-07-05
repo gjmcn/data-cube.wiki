@@ -73,7 +73,7 @@ The original array is interpreted as `[start, end]`. The `lin` method creates an
 
 * `'point'`: the array of linearly spaced points
 
-* `'step'`: a 2-entry array; the first entry is the array of linearly spaced points, the second entry is the step size
+* `'step'`: a 2-entry array; the first entry is the array of linearly spaced points, the second entry is the step (the distance between points, but negative when `start > stop`)
 
 Unlike [[step|Create-Copy-and-Convert#method_step]], `lin` always computes a numeric sequence. `start` and `end` are automatically converted to numbers so a date sequence can be created using e.g. `[date1,date2].lin().date()`.
 
