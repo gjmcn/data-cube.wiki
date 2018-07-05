@@ -55,10 +55,10 @@ If `unit` is passed, the returned array contains dates.  In this case, `start` a
 Examples:
 
 ```js
-[0,2].step();         //-> [0,1,2]
-[0,6].step(2);        //-> [0,2,4,6]
-[0,5].step(2);        //-> [0,2,4]
-[1,-3.5].step(-1.5);  //-> [1,-0.5,-2,-3.5]
+[0,2].step();         //-> [0, 1, 2]
+[0,6].step(2);        //-> [0, 2, 4, 6]
+[0,5].step(2);        //-> [0, 2, 4]
+[1,-3.5].step(-1.5);  //-> [1, -0.5, -2, -3.5]
 ```
 
 Note: when computing a numeric range, `limit + 1e-15` is used (or `limit - 1e-15` if `start > limit`) to avoid floating point issues. 
@@ -74,9 +74,9 @@ Unlike [[step|Create-Copy-and-Convert#method_step]], `space` always computes a n
 Examples:
 
 ```js
-[0,2].space(3);      //-> [0,1,2]
-[1.5,2.4].space(4);  //-> [1.5,1.8,2.1,2.4]
-[2,-4].space(4);     //-> [2,0,-2,-4]
+[0,2].space(3);      //-> [0, 1, 2]
+[1.5,2.4].space(4);  //-> [1.5, 1.8, 2.1, 2.4]
+[2,-4].space(4);     //-> [2, 0, -2, -4]
 ```
 
 ---
