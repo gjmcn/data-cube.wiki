@@ -65,7 +65,7 @@ Note: when computing a numeric sequence, `limit + 1e-15` is used (or `limit - 1e
 
 ---
 
-<a name="method_lin" href="#method_lin">#</a> **lin:** `Array.prototype.lin(n = 10, ret = 'point')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_lin" href="#method_lin">#</a> **lin:** `Array.prototype.lin(n = 10, ret = 'point')`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 The original array is interpreted as `[start, end]`. The `lin` method creates an array of `n` &ge; 2 linearly spaced points from `start` to `end` inclusive.
 
