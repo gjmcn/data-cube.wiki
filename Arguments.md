@@ -37,19 +37,19 @@ Here is a more complex example; `method` broadcasts all of its arguments:
 
 ```js
 let s = ['abcd','vwxyz'];
-s.method('substr', 1, 2);             //-> ['bc','wx']
-s.method('substr', [1], [2]);         //-> ['bc','wx']
-s.method('substr', [1,2], 3);         //-> ['bcd','xyz']
-s.method('substr', 1, [2,3]);         //-> ['bc','wxy']
-s.method('substr', [1,2], [2,3]);     //-> ['bc','xyz']
-s.method(['substr','slice'], 1, 3);   //-> ['bcd','wx']
+s.method('substr', 1, 2);             //-> ['bc', 'wx']
+s.method('substr', [1], [2]);         //-> ['bc', 'wx']
+s.method('substr', [1,2], 3);         //-> ['bcd', 'xyz']
+s.method('substr', 1, [2,3]);         //-> ['bc', 'wxy']
+s.method('substr', [1,2], [2,3]);     //-> ['bc', 'xyz']
+s.method(['substr','slice'], 1, 3);   //-> ['bcd', 'wx']
 ```
 
 Many methods broadcast one or more arguments; [[operator-like |Entrywise#method_op_like]] methods also broadcast the original array:
 
 ```js
-[3,4].add(5);     //-> [8,9], 5 is broadcast
-[3].add([4,5]);   //-> [7,8], 3 is broadcast
+[3,4].add(5);     //-> [8, 9], 5 is broadcast
+[3].add([4,5]);   //-> [7, 8], 3 is broadcast
 ```
 
 Only singletons are broadcast. Use `to` in other cases:
