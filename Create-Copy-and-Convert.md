@@ -44,21 +44,21 @@ Each entry of the returned cube is a sample from a normal distribution with mean
 
 ---
 
-<a name="method_step" href="#method_step">#</a> **step:** `Array.prototype.step(jump = 1, unit)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+<a name="method_seq" href="#method_seq">#</a> **seq:** `Array.prototype.seq(step = 1, unit)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
-The original array is interpreted as `[start, limit]`. The `step` method returns a new array with entries ranging from `start` to `limit` in steps of `jump`. 
+The original array is interpreted as `[start, limit]`. The `seq` method returns a new array with entries ranging from `start` to `limit` in steps of `step`. 
 
 If `unit` is omitted (or `undefined`), `start` and `limit` must be of the same type and can be numbers or 1-character strings in `'A'`, `'B'`, ..., `'Y'`, `'Z'`, `'a'`, `'b'`, ..., `'y'`, `'z'`.
 
-If `unit` is passed, the returned array contains dates.  In this case, `start` and `limit` must be dates (or strings/numbers that convert to valid dates) and `unit` must be `'year'`, `'month'`, `'week'`, `'day'`, `'hour'`, `'minute'`, `'second'` or `'milli'`. `jump` is in units of `unit`.
+If `unit` is passed, the returned array contains dates.  In this case, `start` and `limit` must be dates (or strings/numbers that convert to valid dates) and `unit` must be `'year'`, `'month'`, `'week'`, `'day'`, `'hour'`, `'minute'`, `'second'` or `'milli'`. `step` is in units of `unit`.
 
 Examples:
 
 ```js
-[0,2].step();         //-> [0, 1, 2]
-[0,6].step(2);        //-> [0, 2, 4, 6]
-[0,5].step(2);        //-> [0, 2, 4]
-[1,-3.5].step(-1.5);  //-> [1, -0.5, -2, -3.5]
+[0,2].seq();         //-> [0, 1, 2]
+[0,6].seq(2);        //-> [0, 2, 4, 6]
+[0,5].seq(2);        //-> [0, 2, 4]
+[1,-3.5].seq(-1.5);  //-> [1, -0.5, -2, -3.5]
 ```
 
 Note: when computing a numeric sequence, `limit + 1e-15` is used (or `limit - 1e-15` if `start > limit`) to avoid floating point issues. 
@@ -73,9 +73,9 @@ The original array is interpreted as `[start, end]`. The `lin` method creates an
 
 * `'point'`: the array of linearly spaced points
 
-* `'step'`: a 2-entry array; the first entry is the array of linearly spaced points, the second entry is the step (the distance between points, but negative when `start > stop`)
+* `'step'`: a 2-entry array; the first entry is the array of linearly spaced points, the second entry is the step (the distance between points, but negative when `start > end`)
 
-Unlike [[step|Create-Copy-and-Convert#method_step]], `lin` always computes a numeric sequence. `start` and `end` are automatically converted to numbers so a date sequence can be created using e.g. `[date1,date2].lin().date()`.
+Unlike [[seq|Create-Copy-and-Convert#method_step]], `lin` always computes a numeric sequence. `start` and `end` are automatically converted to numbers so a date sequence can be created using e.g. `[date1,date2].lin().date()`.
 
 Examples:
 
