@@ -61,6 +61,8 @@ Examples:
 [1,-3.5].step(-1.5);  //-> [1,-0.5,-2,-3.5]
 ```
 
+Note: when computing a numeric range, `limit + 1e-15` is used (or `limit - 1e-15` if `start > limit`) to avoid floating point issues. 
+
 ---
 
 <a name="method_space" href="#method_space">#</a> **space:** `Array.prototype.space(n = 10)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
