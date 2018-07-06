@@ -58,19 +58,23 @@ The order of the unique values in the returned cube is the same as the order in 
 
 ---
 
-<a name="method_bin" href="#method_bin">#</a> **bin:** `Array.prototype.bin(lim, key, fmt)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_bin" href="#method_bin">#</a> **bin:** `Array.prototype.bin(lim, how = null, ret = 'upper')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
-Count number of entries in each bin.
+Assign each entry to a bin &mdash; the shape, keys and labels of the original array are ignored.
 
-The original array is treated as a vector; keys and labels are ignored.
+`lim` contains the bin limits which should already be in ascending order (`bin` does _not_ sort them). The first bin includes its lower and upper limits; the other bins include their upper limit, but not their lower limit.
 
-`lim` contains the bin limits. `bin` converts the limits to numbers and sorts them. The first bin includes its lower and upper limits; the other bins include their upper limit, but not their lower limit.
+If `how` is omitted (or `null` or `undefined`), `<=` is used to assign entries to bins. If passed, `how` should be a 'comparison function' (see [sort](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort)); this is used to compare entries to bin limits.
 
-If `key` is falsy, `bin` returns a 3-column matrix with column keys `lower`, `upper` and `count`; the lower bin limits are in the first column, the upper bin limits in the second and the counts in the third.
+`bin` returns a new array where each entry of the original array is replaced by its bin. `ret` specifies how each bin is described:
 
-If `key` is truthy, `freq` returns a vector with bin descriptions (strings) as rows keys and counts as entries.
+* `'lower'`: lower bin limit
 
-If passed (and if `key` is truthy), the function `fmt` is used to construct custom bin descriptions. For each bin, `fmt` is passed the lower bin limit, upper bin limit and the bin index.
+* `'upper'`: upper bin limit
+
+* `'index'`: bin index
+
+* function: the function is passed the lower bin limit, upper bin limit and the bin index; the returned value is used as the bin description.
 
 ---
 
