@@ -50,11 +50,11 @@ Entries are compared using the same algorithm that [[set theory methods|Set-Theo
 
 `ret` specifies what to return:
 
-* `'vector`': vector with the unique values as rows keys and the counts as entries
+* `'vector'`: vector with the unique values as row keys and the counts as entries
 
 * `'matrix'`: 2-column matrix with column keys `'value'` and `'count'`
 
-The order of the unique values in the returned cube is the same as the order in which they first appear in the original array.
+The order of the unique values in the returned cube is the same as the order in which the values first appear in the original array.
 
 ---
 
