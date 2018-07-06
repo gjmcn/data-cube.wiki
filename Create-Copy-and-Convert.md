@@ -99,7 +99,7 @@ Each row of the returned cube is a 'pair'; the number of columns and what they c
 
 * `'both'`: 4 columns; vector indices of original array, entries of original array, vector indices of `y`, entries of `y`
 
-the pairs are !!!!!!!!!`pair` constructs the pairs by iterating over the original array for the first index/entry of `y`, then over the original array for the second index/value of `y` ...
+The order of the pairs is intuitive: `pair` iterates over the original array for the first index/entry of `y`, then over the original array for the second index/entry of `y` ...
 
 ---
 
