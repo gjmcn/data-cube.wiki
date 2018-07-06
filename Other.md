@@ -42,19 +42,19 @@ Notes:
 
 ---
 
-<a name="method_freq" href="#method_freq">#</a> **freq:** `Array.prototype.freq(key = false)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_freq" href="#method_freq">#</a> **freq:** `Array.prototype.freq(ret = 'matrix')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
-Count occurrences of each unique value.
-
-The original array is treated as a vector; keys and labels are ignored.
+Count occurrences of each unique value &mdash; the shape, keys and labels of the original array are ignored.
 
 Entries are compared using the same algorithm that [[set theory methods|Set-Theory]] use to compare set elements.
 
-If `key` is falsy, `freq` returns a 2-column matrix with column keys `'value'` and `'count'`.
+`ret` specifies what to return:
 
-If `key` is truthy, `freq` returns a vector with the values as rows keys and the counts as entries.
+* `'vector`': vector with the unique values as rows keys and the counts as entries
 
-The order of values in the returned cube matches the order in which they first appear in the original array.
+* `'matrix'`: 2-column matrix with column keys `'value'` and `'count'`
+
+The order of the unique values in the returned cube is the same as the order in which they first appear in the original array.
 
 ---
 
