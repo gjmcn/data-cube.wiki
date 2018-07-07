@@ -58,7 +58,7 @@ Assign each entry to a bin &mdash; the shape, keys and labels of the original ar
 
 `name` contains the bin names &mdash; it must have the same number of entries as `lim`. If `name` is omitted, `lim` is used.
 
-`bin` returns a new array where each entry of the original array is replaced by its bin name.
+Returns a new cube with the same shape, keys and labels as the original array. Each entry of the returned cube is a bin name.
 
 Examples:
 
