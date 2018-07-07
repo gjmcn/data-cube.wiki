@@ -62,7 +62,7 @@ The order of the unique values in the returned cube is the same as the order in 
 
 Assign each entry to a bin &mdash; the shape, keys and labels of the original array are ignored.
 
-`lim` contains the bin limits which should already be in ascending order (`bin` does _not_ sort them). The first bin includes its lower and upper limits; the other bins include their upper limit, but not their lower limit.
+`lim` contains the bin limits. These are sorted using the same approach as is used to compare entries to bin limits (see below).
 
 If `how` is omitted (or `null` or `undefined`), `<=` is used to assign entries to bins. If passed, `how` should be a 'comparison function' (see [sort](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort)); this is used to compare entries to bin limits.
 
