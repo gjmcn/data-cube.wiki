@@ -67,10 +67,10 @@ let lim = [4,8,10];
 let x = [8,1,9,5];
 
 //default behavior is not suitable for numbers, sorted limits are [10, 4, 8]
-x.bin(lim);         //-> [0, 0, 0, 0]
+x.bin(lim);         //-> [10, 10, 10, 10]
 
 //use 'asc' with numbers (and dates)
-x.bin(lim, 'asc');  //-> [1, 0, 2, 1]
+x.bin(lim, 'asc');  //-> [8, 4, 10, 8]
 ```
 
 ---
