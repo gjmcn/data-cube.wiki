@@ -47,3 +47,25 @@ Sort dimension `dim` by its keys.
 Returns a new cube.
 
 ---
+
+<a name="method_bin" href="#method_bin">#</a> **bin:** `Array.prototype.bin(lim, how = null, ret = 'upper')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+
+Assign each entry to a bin &mdash; the shape, keys and labels of the original array are ignored.
+
+`lim` contains the bin limits.
+
+`how` specifies how the bin limits are sorted and how entries are compared to bin limits &mdash; see [[arrange|Sort#method_arrange]].
+
+`ret` specifies how each bin is described in the returned array:
+
+* `'lower'`: lower bin limit
+
+* `'upper'`: upper bin limit
+
+* `'index'`: bin index
+
+* function: the function is passed the lower bin limit, upper bin limit and the bin index; the returned value is used as the bin description
+
+`bin` returns a new array where each entry of the original array is replaced by its bin description. 
+
+---
