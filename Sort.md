@@ -48,24 +48,29 @@ Returns a new cube.
 
 ---
 
-<a name="method_bin" href="#method_bin">#</a> **bin:** `Array.prototype.bin(lim, how = null, ret = 'upper')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_bin" href="#method_bin">#</a> **bin:** `Array.prototype.bin(lim, how = null, name = lim)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Assign each entry to a bin &mdash; the shape, keys and labels of the original array are ignored.
 
 `lim` contains the bin limits.
 
-`how` specifies how the bin limits are sorted and how entries are compared to bin limits &mdash; see [[arrange|Sort#method_arrange]].
+`how` specifies how the limits are sorted (see [[arrange|Sort#method_arrange]]) and how entries are compared to limits. If `f` is the comparison function associated with `how`, entry `e` of the original array is assigned to the first bin whose limit `u` satisfies `f(e,u) <= 0`. If `how` is omitted (or `null` or `undefined`), unicode-based sorting is used for the limits and entries are compared to limits using `e <= u`.
 
-`ret` specifies how each bin is described in the returned array:
+`name` contains the bin names &mdash; it must have the same number of entries as `lim`. If `name` is omitted, `lim` is used.
 
-* `'lower'`: lower bin limit
+`bin` returns a new array where each entry of the original array is replaced by its bin name.
 
-* `'upper'`: upper bin limit
+Examples:
 
-* `'index'`: bin index
+```js
+let lim = [4,8,10];
+let x = [8,1,9,5];
 
-* function: the function is passed the lower bin limit, upper bin limit and the bin index; the returned value is used as the bin description
+//not what we want, limits are [10, 4, 8] using default sorting
+x.bin(lim);         //-> [0, 0, 0, 0]
 
-`bin` returns a new array where each entry of the original array is replaced by its bin description. 
+//use 'asc' with numbers (and dates)
+x.bin(lim, 'asc');  //-> [1, 0, 2, 1]
+```
 
 ---
