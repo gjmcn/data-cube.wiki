@@ -58,26 +58,6 @@ The order of the unique values in the returned cube is the same as the order in 
 
 ---
 
-<a name="method_bin" href="#method_bin">#</a> **bin:** `Array.prototype.bin(lim, how = null, ret = 'upper')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
-
-Assign each entry to a bin &mdash; the shape, keys and labels of the original array are ignored.
-
-`lim` contains the bin limits. These are sorted using the same approach as is used to compare entries to bin limits (see below).
-
-If `how` is omitted (or `null` or `undefined`), `<=` is used to assign entries to bins. If passed, `how` should be a 'comparison function' (see [sort](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort)); this is used to compare entries to bin limits.
-
-`bin` returns a new array where each entry of the original array is replaced by its bin. `ret` specifies how each bin is described:
-
-* `'lower'`: lower bin limit
-
-* `'upper'`: upper bin limit
-
-* `'index'`: bin index
-
-* function: the function is passed the lower bin limit, upper bin limit and the bin index; the returned value is used as the bin description.
-
----
-
 <a name="method_group" href="#method_group">#</a> **group:** `Array.prototype.group(dim = 0, val, ret = 'full', f)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Group rows (or columns or pages depending on `dim`) based on the corresponding entries of `val`.
