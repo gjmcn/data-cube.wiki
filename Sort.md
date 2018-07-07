@@ -66,7 +66,7 @@ Examples:
 let lim = [4,8,10];
 let x = [8,1,9,5];
 
-//not what we want, limits are [10, 4, 8] using default sorting
+//default behavior is not suitable for numbers, sorted limits are [10, 4, 8]
 x.bin(lim);         //-> [0, 0, 0, 0]
 
 //use 'asc' with numbers (and dates)
