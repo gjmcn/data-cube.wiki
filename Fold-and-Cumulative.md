@@ -1,4 +1,4 @@
-The first argument of these methods indicates the dimension to act along. If the dimension argument is `-1`, the original array is treated as a vector with no keys or labels.
+The first argument of these methods indicates the dimension to act along. If the dimension argument is `-1`, the shape, keys and labels of the original array are ignored.
 
 ---
 
@@ -92,31 +92,6 @@ Returns a new cube.
 
 ---
 
-### Pseudo-Fold
-
-These methods do not typically reduce the length of the relevant dimension to 1.
-
----
-
-<a name="method_quantile" href="#method_quantile">#</a> **quantile:** `Array.prototype.quantile(dim = 0, prob = [0, 0.25, 0.5, 0.75, 1])`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
-
-Quantiles corresponding to the probabilities `prob`.
-
-`quantile` throws an error if any values of the original array are (or convert to) `NaN`.
-
-Returns a new cube.
-
----
-
-<a name="method_summary" href="#method_summary">#</a> **summary:** `Array.prototype.summary(dim = 0)`
-&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
-
-Summarize entries: type and (if all entries are finite numbers) summary statistics. [sameType](#method_fold_one) is used to get type.
-
-Returns a new cube.
-
----
-
 ### Cumulative
 
 Cumulative methods are like fold methods, but include all intermediate results &mdash; so the given dimension is *not* reduced to length 1.
@@ -148,3 +123,21 @@ Name | Description
 These methods take the dimension to work along as an argument (default `0`) and return a new cube.
 
 ---
+
+### Other
+
+Methods related to folding and cumulative methods.
+
+Note: these methods can also be passed the dimension `-1` to ignore the shape, keys and labels of the original array. 
+
+---
+
+<a name="method_quantile" href="#method_quantile">#</a> **quantile:** `Array.prototype.quantile(dim = 0, prob = [0, 0.25, 0.5, 0.75, 1], prep = true)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+
+Quantiles corresponding to the probabilities `prob`.
+
+If `prep` is truthy (default), values are converted to numbers and sorted in ascending order (along dimension `dim`) before the quantiles are computed. If the values are already numbers in ascending order, pass a falsy value as `prep`.
+
+`quantile` does not check that entries of the original array are finite.  HERE!!!!!!!!!!!!!!
+
+Returns a new cube.
