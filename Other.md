@@ -58,18 +58,34 @@ The order of the unique values in the returned cube is the same as the order in 
 
 ---
 
-<a name="method_group" href="#method_group">#</a> **group:** `Array.prototype.group(dim = 0, val, ret = 'full', f)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_group" href="#method_group">#</a> **group:** `Array.prototype.group(dim = 0, val, ret = 'subcube')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
-Group rows (or columns or pages depending on `dim`) based on the corresponding entries of `val`.
+Group rows (or columns or pages depending on `dim`) on `val`.
 
-`val` must have the same number of entries as the length of dimension `dim` on the original array. Entries of `val` are compared using the same algorithm that [[set theory methods|Set-Theory]] use to compare set elements. 
+If _n_ is the length of dimension `dim` on the original array, `val` can have:
 
-`group` returns a new cube: a vector with the unique values of `val` (order preserved) as row keys. Each entry of the vector is a subcube of the original array with rows (or columns or pages) whose corresponding entries of `val` are the same.
+* _n_ entries: `group` returns a vector with the unique values of `val` (order preserved) as row keys. Each entry of the vector is based on the associated subcube of the original array (see below).
 
-`ret` specifies the type of subcube to use for the entries of the returned vector: `'full'`, `'core'` or `'array'` (see [[subcube|Get-and-Set-Subcubes#subcube]]).
+* _2n_ entries: `val` is split into two 'grouping vectors'. `group` returns a matrix with the unique values of the first grouping vector (order preserved) as row keys and the unique values of the second grouping vector (order preserved) as column keys. Each entry of the matrix is based on the associated subcube of the original array.
 
-If passed, the function `f` is called on each subcube. The function is passed the subcube, the corresponding entry of `val` and the original array. The vector returned by `group` contains the values returned by `f` instead of the subcubes.
+* _3n_ entries: `val` is split into three grouping vectors and `group` returns a cube with row, column and page keys.
 
-Note: `undefined` and `null` cannot be used as keys. If `val` contains `undefined`, the corresponding row key of the returned vector is the string `'_undefined_'`. Similarly, `'_null_'` is used for `null`.
+Each entry of the returned cube is associated with a subcube of the original array. For example, if `dim` is `0` and `val` has _n_ entries, the subcube contains the rows of the original array (order preserved) whose corresponding entries of `val` are the same. This idea generalises intuitively to other values of `dim` and where `val` has _2n_ or _3n_ entries.
+
+`ret` specifies what each entry of the returned cube contains:
+
+* `'subcube'`: the associated subcube
+
+* `'count'`: the length of dimension `dim` on the subcube
+
+* function: the result of applying the function to the subcube 
+
+Notes:
+
+* Uniqueness and equality is based on the same algorithm that [[set theory methods|Set-Theory]] use to compare set elements. 
+
+* `group` is often used to group the rows of a matrix on one or more columns. For example, `x.group(0, x.col(['class','grade'])`.
+
+* `undefined` and `null` cannot be used as keys. If `val` contains `undefined`, the corresponding row key of the returned vector is the string `'_undefined_'`. Similarly, `'_null_'` is used for `null`.
 
 --- 
