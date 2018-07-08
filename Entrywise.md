@@ -1,4 +1,4 @@
-Entrywise methods return a new cube with the same shape, keys and labels as the original array (though see [[operator-like|Entrywise#method_op_like]] methods).
+Entrywise methods return a new cube with the same shape, keys and labels as the original array (though see [[operator-like methods|Entrywise#method_op_like]]).
 
 ---
 
@@ -83,6 +83,16 @@ The argument is broadcast. However, operator-like methods are special in that th
 Despite the special behavior of broadcasting, the normal cube conversion rules apply. Specifically, the original array is converted to a cube (if it is not one already) and the argument is left unchanged.
 
 Multiple arguments can be passed to operator-like methods as a shorthand way of chaining the same method. For example, `x.add(y,z)` is equivalent to `x.add(y).add(z)`.
+
+---
+
+<a name="method_cond" href="#method_cond">#</a> **cond:** `Array.prototype.cond(a, b)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+
+Apply the conditional operator `?:` entrywise.
+
+If an entry of the original array is truthy, the returned cube contains the corresponding entry of `a`; otherwise, it contains the corresponding entry of `b`.
+
+`a` and `b` are broadcast.
 
 ---
 
