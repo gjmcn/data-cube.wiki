@@ -60,36 +60,32 @@ The order of the unique values in the returned cube is the same as the order in 
 
 <a name="method_group" href="#method_group">#</a> **group:** `Array.prototype.group(dim = 0, val, ent = 'subcube')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
-Group rows (or columns or pages depending on `dim`) on `val`.
+Group rows, columns or pages. For simplicity, the description below focuses on grouping rows &mdash; i.e. `dim` equal to `0`.
 
-If _n_ is the length of dimension `dim` on the original array, `val` can have:
+`group` partitions the rows of the original array into subcubes. If the original array has _n_ rows, `val` can have:
 
-* _n_ entries: `group` returns a vector with the unique values of `val` (order preserved) as row keys. Each entry of the vector is based on the associated subcube of the original array (see below).
+* _n_ entries: the rows of the original array are grouped into subcubes based on the entries of `val` &mdash; so there is  a subcube for each unique value in `val`. `group` returns a vector with the unique values of `val` (order preserved) as row keys and the subcubes as entries (though see `ent` below).
 
-* _2n_ entries: `val` is split into two 'grouping vectors'. `group` returns a matrix with the unique values of the first grouping vector (order preserved) as row keys and the unique values of the second grouping vector (order preserved) as column keys. Each entry of the matrix is based on the associated subcube of the original array (see below).
+* _2n_ entries: `val` is split into two 'grouping vectors' and there is a subcube for each pair of unique values from the two grouping vectors. `group` returns a matrix with the unique values of the first grouping vector (order preserved) as row keys, the unique values of the second grouping vector (order preserved) as column keys and the subcubes as entries.
 
-* _3n_ entries: `val` is split into three grouping vectors and `group` returns a cube with row, column and page keys.
-
-`group` partitions the rows (or columns or pages depending on `dim`) into subcubes. If `val` has _n_ entries, there is one subcube associated with each unique value of `val`. When `val` has _2n_ entries, there is a subcube for each pair of unique values from the two groupin !!!!!!!!!!!!!!!!!
-
-Each entry of the returned cube is associated with a subcube of the original array. For example, if `dim` is `0` and `val` has _n_ entries, the rows of the original array are partitioned into 
-
-the first subcube contains the rows of the original array (order preserved) whose corresponding entries of `val` are the same as the first unique value of `val`. This idea generalises intuitively to other values of `dim` and where `val` has _2n_ or _3n_ entries.
+* _3n_ entries: similar to _2n_ entries, but `val` is split into three grouping vectors and `group` returns a cube with row, column and page keys.
 
 `ent` specifies what each entry of the returned cube contains:
 
 * `'subcube'`: the associated subcube
 
-* `'count'`: the length of dimension `dim` on the subcube
+* `'count'`: the number of rows in the subcube
 
 * function: the result of applying the function to the subcube 
 
 Notes:
 
+* Row order is preserved &mdash; rows in a subcube appear in the same order as they do in the original array.
+
 * Uniqueness and equality is based on the same algorithm that [[set theory methods|Set-Theory]] use to compare set elements. 
 
-* `group` is often used to group the rows of a matrix on one or more columns. For example, `x.group(0, x.col(['class','grade'])`.
+* `undefined` and `null` cannot be used as keys. If `val` contains `undefined`, the corresponding key of the returned cube is the string `'_undefined_'`. Similarly, `'_null_'` is used for `null`.
 
-* `undefined` and `null` cannot be used as keys. If `val` contains `undefined`, the corresponding row key of the returned vector is the string `'_undefined_'`. Similarly, `'_null_'` is used for `null`.
+* `group` is often used to group the rows of a matrix on one or more of its columns. For example, `x.group(0, x.col(['class','grade']))`.
 
 --- 
