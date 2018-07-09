@@ -87,11 +87,11 @@ Examples:
 
 ---
 
-<a name="method_pair" href="#method_pair">#</a> **pair:** `Array.prototype.pair(y, ret = 'value')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_grid" href="#method_grid">#</a> **grid:** `Array.prototype.grid(y, ret = 'value')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 All pairs from the original array and `y`.
 
-Each row of the returned cube is a 'pair'; the number of columns and what they contain depends on `ret`:
+Each row of the returned cube represents a 'pair'; the number of columns and what they contain depends on `ret`:
 
 * `'index'`: 2 columns; vector indices of original array, vector indices of `y`
 
@@ -99,7 +99,7 @@ Each row of the returned cube is a 'pair'; the number of columns and what they c
 
 * `'both'`: 4 columns; vector indices of original array, entries of original array, vector indices of `y`, entries of `y`
 
-The order of the pairs is intuitive: `pair` iterates over the original array for the first index/entry of `y`, then over the original array for the second index/entry of `y` ...
+The order of the pairs is intuitive: `grid` iterates over the original array for the first index/entry of `y`, then over the original array for the second index/entry of `y` ...
 
 ---
 
