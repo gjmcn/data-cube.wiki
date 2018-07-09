@@ -87,7 +87,7 @@ Examples:
 
 ---
 
-<a name="method_grid" href="#method_grid">#</a> **grid:** `Array.prototype.grid(y, ret = 'value')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_grid" href="#method_grid">#</a> **grid:** `Array.prototype.grid(y, ret = 'value')`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 All pairs from the original array and `y`.
 
