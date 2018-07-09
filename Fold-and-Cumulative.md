@@ -130,7 +130,7 @@ Methods related to folding and cumulative methods.
 
 ---
 
-<a name="method_quantile" href="#method_quantile">#</a> **quantile:** `Array.prototype.quantile(dim = 0, prob = [0, 0.25, 0.5, 0.75, 1])`&emsp;<sup><b>[added&#10003;&emsp;tests &#10799;]</b></sup>
+<a name="method_quantile" href="#method_quantile">#</a> **quantile:** `Array.prototype.quantile(dim = 0, prob = [0, 0.25, 0.5, 0.75, 1])`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Quantiles corresponding to the probabilities `prob`.
 
