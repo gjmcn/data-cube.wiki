@@ -128,8 +128,6 @@ These methods take the dimension to work along as an argument (default `0`) and 
 
 Methods related to folding and cumulative methods.
 
-Note: these methods can also be passed the dimension `-1` to ignore the shape, keys and labels of the original array. 
-
 ---
 
 <a name="method_quantile" href="#method_quantile">#</a> **quantile:** `Array.prototype.quantile(dim = 0, prob = [0, 0.25, 0.5, 0.75, 1])`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
