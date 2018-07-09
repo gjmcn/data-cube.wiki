@@ -86,7 +86,7 @@ Multiple arguments can be passed to operator-like methods as a shorthand way of 
 
 ---
 
-<a name="method_cond" href="#method_cond">#</a> **cond:** `Array.prototype.cond(a, b)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_cond" href="#method_cond">#</a> **cond:** `Array.prototype.cond(a, b)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Apply the conditional operator `?:` entrywise.
 
