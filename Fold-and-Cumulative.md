@@ -132,12 +132,16 @@ Note: these methods can also be passed the dimension `-1` to ignore the shape, k
 
 ---
 
-<a name="method_quantile" href="#method_quantile">#</a> **quantile:** `Array.prototype.quantile(dim = 0, prob = [0, 0.25, 0.5, 0.75, 1], prep = true)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_quantile" href="#method_quantile">#</a> **quantile:** `Array.prototype.quantile(dim = 0, prob = [0, 0.25, 0.5, 0.75, 1])`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Quantiles corresponding to the probabilities `prob`.
 
-If `prep` is truthy (default), values are converted to numbers and sorted in ascending order (along dimension `dim`) before the quantiles are computed. If the values are already numbers in ascending order, pass a falsy value as `prep`.
+The entries of the original array are converted to numbers. If a given set of entries contain a non-finite number, the corresponding quantiles are `NaN`.
 
-`quantile` does not check that entries of the original array are finite.  HERE!!!!!!!!!!!!!!
+The entries of `prob` must convert to numbers between `0` and `1` inclusive.
+
+Where required, linear interpolation is used to estimate quantiles.
 
 Returns a new cube.
+
+---
