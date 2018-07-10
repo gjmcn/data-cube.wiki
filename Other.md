@@ -72,11 +72,11 @@ Group rows, columns or pages. For simplicity, the description below focuses on g
 
 `ent` specifies what each entry of the returned cube contains:
 
-* `'subcube'`: the associated subcube
+* `'subcube'`: associated subcube
 
-* `'count'`: the number of rows in the subcube
+* `'count'`: number of rows in the subcube
 
-* function: the result of applying the function to the subcube 
+* function: result of applying the function to the subcube 
 
 Notes:
 
