@@ -86,6 +86,6 @@ Notes:
 
 * `undefined` and `null` cannot be used as keys. If `val` contains `undefined`, the corresponding key of the returned cube is the string `'_undefined_'`. Similarly, `'_null_'` is used for `null`.
 
-* `group` is often used to group the rows of a matrix on one or more of its columns. For example, `x.group(0, x.col(['class','grade']))`.
+* `val` is often a subcube of the original array. For example, to group the rows of a matrix `x` on columns `2` and `4` use: `x.group(0, x.col([2,4]))`. Be careful when grouping on other dimensions. For example, to group the columns of a matrix `x` on rows `2` and `4` use: `x.group(1, x.row([2,4]).tp())` &mdash; the transpose (`tp`) is required because `group` uses the vector indices of `val`.
 
 --- 
