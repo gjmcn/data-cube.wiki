@@ -1,5 +1,15 @@
 ---
 
+<a name="method_tp" href="#method_tp">#</a> **tp:** `Array.prototype.tp(perm = [1,0,2])`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+
+Transpose.
+
+`perm` is a permutation of `0`, `1` and `2` that specifies how the dimensions are rearranged. The default `[1,0,2]` corresponds to swapping rows and columns.
+
+Returns a new cube.
+
+---
+
 <a name="method_flip" href="#method_flip">#</a> **flip:** `Array.prototype.flip(dim = 0)`
 &emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
@@ -41,13 +51,19 @@ Note: the returned cube does not have keys or a label on dimension `dim`.
 
 ---
 
-<a name="method_tp" href="#method_tp">#</a> **tp:** `Array.prototype.tp(perm = [1,0,2])`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+<a name="method_freq" href="#method_freq">#</a> **freq:** `Array.prototype.freq(ret = 'matrix')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
-Transpose.
+Count occurrences of each unique value &mdash; the shape, keys and labels of the original array are ignored.
 
-`perm` is a permutation of `0`, `1` and `2` that specifies how the dimensions are rearranged. The default `[1,0,2]` corresponds to swapping rows and columns.
+Entries are compared using the same algorithm that [[set theory methods|Set-Theory]] use to compare set elements.
 
-Returns a new cube.
+`ret` specifies what to return:
+
+* `'vector'`: vector with the unique values as row keys and the counts as entries
+
+* `'matrix'`: 2-column matrix with column keys `'value'` and `'count'`
+
+The order of the unique values in the returned cube is the same as the order in which the values first appear in the original array.
 
 ---
 
@@ -103,18 +119,6 @@ Returns a new array.
 
 ---
 
-<a name="method_unwrap" href="#method_unwrap">#</a> **unwrap:** `Array.prototype.unwrap(dim = 0)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
-
-Unwrap dimension `dim` (see [[wrap|Fold-and-Cumulative#method_wrap]]).
-
-Dimension `dim` of the original array must be of length 1. Furthermore, all entries must be arrays/cubes of the same shape with dimensions other than `dim` of length 1.
-
-On dimension `dim`, the returned cube has the same keys and label as the first entry of the original array. On other dimensions, the returned array has the same keys and labels as the original array.
-
-Returns a new cube.
-
----
-
 <a name="method_compare" href="#method_compare">#</a> **compare:** `Array.prototype.compare(b, assert = true)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Test if the original array is 'the same as' `b`, i.e. has the same shape, keys, labels and entries (`===`).
@@ -145,18 +149,14 @@ Notes:
 
 ---
 
-<a name="method_freq" href="#method_freq">#</a> **freq:** `Array.prototype.freq(ret = 'matrix')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_unwrap" href="#method_unwrap">#</a> **unwrap:** `Array.prototype.unwrap(dim = 0)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
-Count occurrences of each unique value &mdash; the shape, keys and labels of the original array are ignored.
+Unwrap dimension `dim` (see [[wrap|Fold-and-Cumulative#method_wrap]]).
 
-Entries are compared using the same algorithm that [[set theory methods|Set-Theory]] use to compare set elements.
+Dimension `dim` of the original array must be of length 1. Furthermore, all entries must be arrays/cubes of the same shape with dimensions other than `dim` of length 1.
 
-`ret` specifies what to return:
+On dimension `dim`, the returned cube has the same keys and label as the first entry of the original array. On other dimensions, the returned array has the same keys and labels as the original array.
 
-* `'vector'`: vector with the unique values as row keys and the counts as entries
-
-* `'matrix'`: 2-column matrix with column keys `'value'` and `'count'`
-
-The order of the unique values in the returned cube is the same as the order in which the values first appear in the original array.
+Returns a new cube.
 
 ---
