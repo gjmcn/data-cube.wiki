@@ -1,3 +1,5 @@
+Also see [[order|Query#method_order]] for sorting rows, columns or pages
+
 ---
 
 <a name="method_arrange" href="#method_arrange">#</a> **arrange:** `Array.prototype.arrange(how = null, ret = 'value')`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
@@ -23,18 +25,6 @@ Sort entries &mdash; the shape, keys and labels of the original array are ignore
 * `'rank'`: ranks of entries
 
 Returns a new array (unlike the native `sort` method which mutates the original array).
-
----
-
-<a name="method_order" href="#method_order">#</a> **order:** `Array.prototype.order(dim = 0, val, how = null)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
-
-Order rows (or columns or pages depending on `dim`) by ordering the corresponding entries of `val`.
-
-`val` must have the same number of entries as the length of dimension `dim` on the original array.
-
-`how` specifies how `val` is sorted &mdash; see [[arrange|Sort#method_arrange]].
-
-Returns a new cube.
 
 ---
 
