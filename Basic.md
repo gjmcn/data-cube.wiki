@@ -61,21 +61,17 @@ If `k` is passed, `hasKey` returns `true` if the original array has the key `k` 
 
 ---
 
-<a name="method_where" href="#method_where">#</a> **where:** `Array.prototype.where(dim = 0, val = <original array>)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+<a name="method_where" href="#method_where">#</a> **where:** `Array.prototype.where(dim = 0, val)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
-Select rows (or columns or pages depending on `dim`) where the corresponding entry of `val` is truthy. The order of rows/columns/pages is preserved.
+Select rows (or columns or pages depending on `dim`) based on `val`. The order of rows/columns/pages is preserved.
 
-`val` must have the same number of entries as the length of dimension `dim` on the original array.
+Let _n_ be the length of dimension `dim` on the original array:
 
-By default, `val` is the original array:
+* if `val` is a (singleton) function, it is passed the original array; the result must have _n_ entries
 
-* For a vector `x`, `x.where()` returns the truthy values of `x`. Furthermore, the returned cube inherits the keys and labels of the original array &mdash; unlike e.g. `x.filter(v => v)`.
+* otherwise, `val` must have _n_ entries
 
-* The default behavior is only useful when all dimensions of the original array except `dim` have length `1`.
-
-* The default behavior is only used when `val` is omitted. If `undefined` is passed (which is equivalent to `[undefined]`), it is taken to be the actual value of `val`.
-
-Returns a new cube.
+`where` returns a new cube containing the rows (or columns or pages) of the original array where the corresponding entries of `val` (or the result of `val`) are truthy.
 
 ---
 
