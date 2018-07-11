@@ -1,4 +1,4 @@
-Also see [[order|Query#method_order]] for sorting rows, columns or pages
+Note: see [[order|Query#method_order]] for sorting rows, columns or pages
 
 ---
 
