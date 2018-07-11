@@ -16,6 +16,18 @@ Note: use a function for `val` when there is no way of referencing the original 
 
 ---
 
+<a name="method_order" href="#method_order">#</a> **order:** `Array.prototype.order(dim = 0, val, how = null)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+
+Order rows (or columns or pages depending on `dim`) by ordering the corresponding entries of `val`.
+
+`val` must have the same number of entries as the length of dimension `dim` on the original array.
+
+`how` specifies how `val` is sorted &mdash; see [[arrange|Sort#method_arrange]].
+
+Returns a new cube.
+
+---
+
 <a name="method_group" href="#method_group">#</a> **group:** `Array.prototype.group(dim = 0, val, ent = 'subcube')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
 Group rows, columns or pages. For simplicity, the description below focuses on grouping rows &mdash; i.e. `dim` equal to `0`.
