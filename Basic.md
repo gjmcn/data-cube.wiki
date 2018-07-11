@@ -61,20 +61,6 @@ If `k` is passed, `hasKey` returns `true` if the original array has the key `k` 
 
 ---
 
-<a name="method_where" href="#method_where">#</a> **where:** `Array.prototype.where(dim = 0, val)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
-
-Select rows (or columns or pages depending on `dim`) based on `val`. The order of rows/columns/pages is preserved.
-
-Let _n_ be the length of dimension `dim` on the original array:
-
-* if `val` is a (singleton) function, it is passed the original array; the result must have _n_ entries
-
-* otherwise, `val` must have _n_ entries
-
-`where` returns a new cube containing the rows (or columns or pages) of the original array where the corresponding entries of `val` (or the result of `val`) are truthy.
-
----
-
 <a name="method_which" href="#method_which">#</a> **which:** `Array.prototype.which(f)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Vector indices of entries that satisfy a given condition.
@@ -91,7 +77,7 @@ Notes:
 
 * `x.gt(5).which()` is equivalent to `x.which(a => a > 5)`.
 
-* [[where|Basic#method_where]] is typically more useful than `which` for getting subtables. For example, to get the rows of a matrix `x` that have a truthy value in column `3`, `x.where(0, x.col(3))` will always work whereas `x.row(x.col(3).which())` will only work if `x` does not have row keys.
+* [[where|Query#method_where]] is typically more useful than `which` for getting subtables. For example, to get the rows of a matrix `x` that have a truthy value in column `3`, `x.where(0, x.col(3))` will always work whereas `x.row(x.col(3).which())` will only work if `x` does not have row keys.
 
 Returns a new array.
 
