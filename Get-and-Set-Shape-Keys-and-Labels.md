@@ -44,7 +44,7 @@ Returns a non-negative integer.
 
 <a name="method_key" href="#method_key">#</a> **key** `Array.prototype.key(dim = 0)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
-Returns an array containing the keys on dimension `dim`. The keys are in the same order as in the original array.
+Returns an array containing the keys on dimension `dim`. The keys are in the same order as in the calling array.
 
 Returns `null` if dimension `dim` does not have keys.
 
@@ -78,7 +78,7 @@ Returns the modified cube.
 
 ### Other Setters
 
-The following methods are not typical setters: they are not passed any arguments and there are no getters of the same name. However, the methods do mutate the original array so their names include the `$` prefix.
+The following methods are not typical setters: they are not passed any arguments and there are no getters of the same name. However, the methods do mutate the calling array so their names include the `$` prefix.
 
 ---
 

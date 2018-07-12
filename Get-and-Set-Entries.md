@@ -38,9 +38,9 @@ New non-entry properties can be added to a cube or a standard array. For example
 
 Get the entries specified by `i`.
 
-`i` (or each entry of `i`) must be a valid vector index; negative indices count back from the largest valid vector index. Regardless of whether the original array has keys, `i` cannot contain keys since `vec` is based on vector indices rather than rows, columns and pages.
+`i` (or each entry of `i`) must be a valid vector index; negative indices count back from the largest valid vector index. Regardless of whether the calling array has keys, `i` cannot contain keys since `vec` is based on vector indices rather than rows, columns and pages.
 
-Pass `null` (or `undefined` or omit the argument) to get all entries in the same order as they appear in the original array.
+Pass `null` (or `undefined` or omit the argument) to get all entries in the same order as they appear in the calling array.
 
 Returns a new array.
 

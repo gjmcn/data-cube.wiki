@@ -1,4 +1,4 @@
-Entrywise methods return a new cube with the same shape, keys and labels as the original array (though see [[operator-like methods|Entrywise#method_op_like]]).
+Entrywise methods return a new cube with the same shape, keys and labels as the calling array (though see [[operator-like methods|Entrywise#method_op_like]]).
 
 ---
 
@@ -78,9 +78,9 @@ Name | Operator/Function
 `and` | `&&`
 `or` | `\|\|` 
 
-The argument is broadcast. However, operator-like methods are special in that the original array is also broadcast &mdash; i.e. the original array can be a singleton when the argument is not. In this case, the returned cube has the same shape, keys and labels as the argument.
+The argument is broadcast. However, operator-like methods are special in that the calling array is also broadcast &mdash; i.e. the calling array can be a singleton when the argument is not. In this case, the returned cube has the same shape, keys and labels as the argument.
 
-Despite the special behavior of broadcasting, the normal cube conversion rules apply. Specifically, the original array is converted to a cube (if it is not one already) and the argument is left unchanged.
+Despite the special behavior of broadcasting, the normal cube conversion rules apply. Specifically, the calling array is converted to a cube (if it is not one already) and the argument is left unchanged.
 
 Multiple arguments can be passed to operator-like methods as a shorthand way of chaining the same method. For example, `x.add(y,z)` is equivalent to `x.add(y).add(z)`.
 
@@ -90,7 +90,7 @@ Multiple arguments can be passed to operator-like methods as a shorthand way of 
 
 Apply the conditional operator `?:` entrywise.
 
-If an entry of the original array is truthy, the returned cube contains the corresponding entry of `a`; otherwise, it contains the corresponding entry of `b`.
+If an entry of the calling array is truthy, the returned cube contains the corresponding entry of `a`; otherwise, it contains the corresponding entry of `b`.
 
 `a` and `b` are broadcast.
 
@@ -98,7 +98,7 @@ If an entry of the original array is truthy, the returned cube contains the corr
 
 <a name="method_method" href="#method_method">#</a> **method:** `Array.prototype.method(name, arg1, arg2, arg3, ...)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
-Call method `name` of each entry of the original array. `arg1`, `arg2`, `arg3`, ... are passed to the named method.
+Call method `name` of each entry of the calling array. `arg1`, `arg2`, `arg3`, ... are passed to the named method.
 
 All arguments are broadcast:
 
@@ -118,7 +118,7 @@ For each entry, set property `name0` to `val0`, `name1` to `val1`, ...
 
 If a given property does not exist, it is created.
 
-If a value is a function, it is _not_ used as the new value. Instead, the function is passed the 'current entry' of the original array, the current (vector) index and the original array; the returned value is used as the new property value.
+If a value is a function, it is _not_ used as the new value. Instead, the function is passed the 'current entry' of the calling array, the current (vector) index and the calling array; the returned value is used as the new property value.
 
 All arguments are broadcast.
 
@@ -136,7 +136,7 @@ Notes:
 
 'cube-map'. As the native array method [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map), but:
 
-* `cmap` returns a cube with the same shape, keys and labels as the original array
+* `cmap` returns a cube with the same shape, keys and labels as the calling array
 
 * `map` returns a standard array
 

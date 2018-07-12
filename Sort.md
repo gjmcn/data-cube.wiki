@@ -4,7 +4,7 @@ Note: see [[order|Query#method_order]] for sorting rows, columns or pages
 
 <a name="method_arrange" href="#method_arrange">#</a> **arrange:** `Array.prototype.arrange(how = null, ret = 'value')`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
-Sort entries &mdash; the shape, keys and labels of the original array are ignored.
+Sort entries &mdash; the shape, keys and labels of the calling array are ignored.
 
 `how` specifies how entries should be sorted:
 
@@ -24,7 +24,7 @@ Sort entries &mdash; the shape, keys and labels of the original array are ignore
 
 * `'rank'`: ranks of entries
 
-Returns a new array (unlike the native `sort` method which mutates the original array).
+Returns a new array (unlike the native `sort` method which mutates the calling array).
 
 ---
 
@@ -40,15 +40,15 @@ Returns a new cube.
 
 <a name="method_bin" href="#method_bin">#</a> **bin:** `Array.prototype.bin(lim, how = null, name = lim)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
-Assign each entry to a bin &mdash; the shape, keys and labels of the original array are ignored.
+Assign each entry to a bin &mdash; the shape, keys and labels of the calling array are ignored.
 
 `lim` contains the bin limits.
 
-`how` specifies how the limits are sorted (see [[arrange|Sort#method_arrange]]) and how entries are compared to limits. If `f` is the comparison function associated with `how`, entry `e` of the original array is assigned to the first bin whose limit `u` satisfies `f(e,u) <= 0`. If `how` is omitted (or `null` or `undefined`), unicode-based sorting is used for the limits and entries are compared to limits using `e <= u`.
+`how` specifies how the limits are sorted (see [[arrange|Sort#method_arrange]]) and how entries are compared to limits. If `f` is the comparison function associated with `how`, entry `e` of the calling array is assigned to the first bin whose limit `u` satisfies `f(e,u) <= 0`. If `how` is omitted (or `null` or `undefined`), unicode-based sorting is used for the limits and entries are compared to limits using `e <= u`.
 
 `name` contains the bin names &mdash; it must have the same number of entries as `lim`. If `name` is omitted, `lim` is used.
 
-Returns a new cube with the same shape, keys and labels as the original array. Each entry of the returned cube is a bin name.
+Returns a new cube with the same shape, keys and labels as the calling array. Each entry of the returned cube is a bin name.
 
 Examples:
 

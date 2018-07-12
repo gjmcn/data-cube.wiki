@@ -1,14 +1,14 @@
-These methods filter, sort or group a dimension of the original array based on their `val` argument:
+These methods filter, sort or group a dimension of the calling array based on their `val` argument:
 
-* If `val` is a (singleton) function, it is passed the original array and the entries of the result are filtered/sorted/grouped.
+* If `val` is a (singleton) function, it is passed the calling array and the entries of the result are filtered/sorted/grouped.
 
 * Otherwise, the entries of `val` are filtered/sorted/grouped.
 
 Notes:
 
-* Each entry of `val` (or the result of `val` if it is a function) corresponds to an index of dimension `dim` of the original array &mdash; `val` must have the same number of entries as the length of `dim` (though see [[group|Query#method_group`]]).
+* Each entry of `val` (or the result of `val` if it is a function) corresponds to an index of dimension `dim` of the calling array &mdash; `val` must have the same number of entries as the length of `dim` (though see [[group|Query#method_group`]]).
 
-* Use a function for `val` when the original array is not assigned to a variable. For example, if `x` is a matrix, `x.down(0,99).where(0, me => me.col(2).gt(50))` gets the first 100 rows of `x`, and from these, gets the rows where the second column is greater than 100.
+* Use a function for `val` when the calling array is not assigned to a variable. For example, if `x` is a matrix, `x.down(0,99).where(0, me => me.col(2).gt(50))` gets the first 100 rows of `x`, and from these, gets the rows where the second column is greater than 100.
 
 Query methods return a new cube.
 
@@ -34,15 +34,15 @@ Order rows, columns or pages (depending on `dim`).
 
 Group rows, columns or pages (depending on `dim`). For simplicity, the description below focuses on grouping rows &mdash; i.e. `dim` equal to `0`.
 
-`group` partitions the rows of the original array into subcubes. If the original array has _n_ rows, `val` can have:
+`group` partitions the rows of the calling array into subcubes. If the calling array has _n_ rows, `val` can have:
 
-* _n_ entries: the rows of the original array are grouped into subcubes based on the entries of `val` &mdash; so there is  a subcube for each unique value in `val`. `group` returns a vector with the unique values of `val` (order preserved) as row keys and the subcubes as entries (though see `ent` below).
+* _n_ entries: the rows of the calling array are grouped into subcubes based on the entries of `val` &mdash; so there is  a subcube for each unique value in `val`. `group` returns a vector with the unique values of `val` (order preserved) as row keys and the subcubes as entries (though see `ent` below).
 
 * _2n_ entries: `val` is split into two 'grouping vectors' and there is a subcube for each pair of unique values from the two grouping vectors. `group` returns a matrix with the unique values of the first grouping vector (order preserved) as row keys, the unique values of the second grouping vector (order preserved) as column keys and the subcubes as entries.
 
 * _3n_ entries: similar to _2n_ entries, but `val` is split into three grouping vectors and `group` returns a cube with row, column and page keys.
 
-As with all query methods, `val` can be a function that is passed the original array. In this case, the result must contain _n_, _2n_ or _3n_ entries.
+As with all query methods, `val` can be a function that is passed the calling array. In this case, the result must contain _n_, _2n_ or _3n_ entries.
 
 `ent` specifies what each entry of the returned cube contains:
 
@@ -54,7 +54,7 @@ As with all query methods, `val` can be a function that is passed the original a
 
 Notes:
 
-* Row order is preserved &mdash; rows in a subcube appear in the same order as they do in the original array.
+* Row order is preserved &mdash; rows in a subcube appear in the same order as they do in the calling array.
 
 * Uniqueness and equality is based on the same algorithm that [[set theory methods|Set-Theory]] use to compare set elements. 
 

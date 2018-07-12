@@ -1,6 +1,6 @@
-DataCube exports the function `dc`:
+Data-Cube exports the function `dc`:
 
-* `dc` is a global variable when DataCube is loaded in a `<script>` tag.
+* `dc` is a global variable when Data-Cube is loaded in a `<script>` tag.
 
 * `dc` converts its argument to a cube &mdash; see [[toCube|Create-Copy-and-Convert#method_to_cube]].
 

@@ -1,4 +1,4 @@
-We are currently focused on the design and initial implementation of DataCube. Once all the core methods are added, we will work on improving performance.
+We are currently focused on the design and initial implementation of Data-Cube. Once all the core methods are added, we will work on improving performance.
 
 ### Tips
 

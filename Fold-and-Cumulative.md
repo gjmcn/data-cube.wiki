@@ -1,4 +1,4 @@
-The first argument of these methods indicates the dimension to act along. If the dimension argument is `-1`, the shape, keys and labels of the original array are ignored.
+The first argument of these methods indicates the dimension to act along. If the dimension argument is `-1`, the shape, keys and labels of the calling array are ignored.
 
 ---
 
@@ -12,7 +12,7 @@ Fold methods act along a given dimension, reducing it to length 1.
 
 Fold along dimension `dim` using function `f` and initial 'accumulated value' `init`.
 
-`f` is passed the accumulated value, the 'current entry', the 'current index' (even if dimension `dim` has keys) and the original array. 
+`f` is passed the accumulated value, the 'current entry', the 'current index' (even if dimension `dim` has keys) and the calling array. 
 
 `init` must be a singleton so wrap it in an additional array if necessary, e.g. `[[5,6]]`.
 
@@ -22,15 +22,15 @@ Returns a new cube.
 
 Notes:
 
-* `fold` uses the original shape of the original array to access its entries and to construct the returned cube &mdash; if `f` changes the shape of the original array, the result of `fold` is not affected.
+* `fold` uses the original shape of the calling array to access its entries and to construct the returned cube &mdash; if `f` changes the shape of the calling array, the result of `fold` is not affected.
 
-* The relevant keys and labels of the original array are copied to the returned cube before `f` is used.
+* The relevant keys and labels of the calling array are copied to the returned cube before `f` is used.
 
-* If `f` changes the values of still-to-be-visited entries of the original array, `fold` *will* see the new values.
+* If `f` changes the values of still-to-be-visited entries of the calling array, `fold` *will* see the new values.
 
 * When `init` is an object (rather than a primitive value such as a number or a string), the same object is used for each fold &mdash; i.e. `init` is *not* copied.  Avoid (or be very careful when) using an `f` that mutates `init`.
 
-* Unlike the native array method [reduce](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/Reduce), `fold` does not skip 'holes'. This is significant since DataCube uses sparse arrays (i.e. holes) for uninitialized cubes (e.g. `x = [5].cube()`).
+* Unlike the native array method [reduce](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/Reduce), `fold` does not skip 'holes'. This is significant since Data-Cube uses sparse arrays (i.e. holes) for uninitialized cubes (e.g. `x = [5].cube()`).
 
 ---
 
@@ -84,7 +84,7 @@ Returns a new cube.
 
 <a name="method_wrap" href="#method_wrap">#</a> **wrap:** `Array.prototype.wrap(dim = 0, sc = 'full')`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
-Each entry of the returned cube is a subcube of the original array. For example, the entries of `x.wrap(1)` are 'row vectors'.
+Each entry of the returned cube is a subcube of the calling array. For example, the entries of `x.wrap(1)` are 'row vectors'.
 
 `sc` specifies whether each subcube should be a `'full'` subcube, `'core'` subcube or `'array'` (see the `ret` argument of [[subcube|Get-and-Set-Subcubes#method_subcube]] for details).
 
@@ -102,7 +102,7 @@ Cumulative methods are like fold methods, but include all intermediate results &
 
 As [fold](#method_fold), but the returned cube includes all intermediate results.
 
-Returns a new cube with the same shape, keys and labels as the original array (unless `dim` is `-1`).
+Returns a new cube with the same shape, keys and labels as the calling array (unless `dim` is `-1`).
 
 ---
 
@@ -134,7 +134,7 @@ Methods related to folding and cumulative methods.
 
 Quantiles corresponding to the probabilities `prob`.
 
-The entries of the original array are converted to numbers. If a given set of entries contain a non-finite number, the corresponding quantiles are `NaN`.
+The entries of the calling array are converted to numbers. If a given set of entries contain a non-finite number, the corresponding quantiles are `NaN`.
 
 The entries of `prob` must convert to numbers between `0` and `1` inclusive.
 

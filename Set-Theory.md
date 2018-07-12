@@ -8,7 +8,7 @@ Notes on set theory methods:
 
 ### Basic Set Theory
 
-These methods ignore shape, keys and labels and return a new array with no duplicate entries. The entries of the returned array appear in the same order as they do in the original array and the arguments (starting with the original array, then the first argument, ...).
+These methods ignore shape, keys and labels and return a new array with no duplicate entries. The entries of the returned array appear in the same order as they do in the calling array and the arguments (starting with the calling array, then the first argument, ...).
 
 ---
 
@@ -23,11 +23,11 @@ Remove duplicates.
 **inter:** `Array.prototype.inter(arg0, arg1, arg2, ...)`<br>
 **diff:** `Array.prototype.diff(arg0, arg1, arg2, ...)`<br>
 
-`union`: entries that appear in the original array _or any_ of the arguments.
+`union`: entries that appear in the calling array _or any_ of the arguments.
 
-`inter` (intersection): entries that appear in the original array _and all_ of the arguments.
+`inter` (intersection): entries that appear in the calling array _and all_ of the arguments.
 
-`diff`  (difference): entries that appear in the original array _and none_ of the arguments.
+`diff`  (difference): entries that appear in the calling array _and none_ of the arguments.
 
 ---
 
@@ -43,7 +43,7 @@ Returns `true` if no two entries are equal to each other, otherwise returns `fal
 
 <a name="method_is_in" href="#method_is_in">#</a> **isIn:** `Array.prototype.isIn(arg0, arg1, arg2, ...)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
-Returns a new cube with boolean entries and the same shape, keys and labels as the original array. An entry of the returned cube is `true` if the corresponding entry of the original array appears _in any_ of the arguments.
+Returns a new cube with boolean entries and the same shape, keys and labels as the calling array. An entry of the returned cube is `true` if the corresponding entry of the calling array appears _in any_ of the arguments.
 
 ---
 

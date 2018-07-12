@@ -10,7 +10,7 @@ Pass `null` (or `undefined` or omit the argument) to indicate that all indices/k
 
 `ret` specifies what to return:
 
-* `'full'`: cube with keys and labels inherited from the original array
+* `'full'`: cube with keys and labels inherited from the calling array
 
 * `'core'`: as `'full'`, but the returned cube does not have keys or labels
 

@@ -1,4 +1,4 @@
-DataCube adds 'cube methods' to `Array.prototype`. When a cube method is called, the calling array is converted to a 'cube' by adding properties to the array instance:
+Data-Cube adds 'cube methods' to `Array.prototype`. When a cube method is called, the calling array is converted to a 'cube' by adding properties to the array instance:
 
 ```
 array instance
