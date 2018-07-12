@@ -6,7 +6,7 @@ These methods filter, sort or group a dimension of the original array based on t
 
 Notes:
 
-* Each entry of `val` corresponds to an index of dimension `dim` of the original array &mdash; `val` must have the same number of entries as the length of `dim` (though see [[group|Query#method_group`]]).
+* Each entry of `val` (or the result of `val` if it is a function) corresponds to an index of dimension `dim` of the original array &mdash; `val` must have the same number of entries as the length of `dim` (though see [[group|Query#method_group`]]).
 
 * Use a function for `val` when the original array is not assigned to a variable. For example, if `x` is a matrix, `x.down(0,99).where(0, me => me.col(2).gt(50))` gets the first 100 rows of `x`, and from these, gets the rows where the second column is greater than 100.
 
@@ -30,7 +30,7 @@ Order rows, columns or pages (depending on `dim`).
 
 ---
 
-<a name="method_group" href="#method_group">#</a> **group:** `Array.prototype.group(dim = 0, val, ent = 'subcube')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_group" href="#method_group">#</a> **group:** `Array.prototype.group(dim = 0, val, ent = 'subcube')`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Group rows, columns or pages (depending on `dim`). For simplicity, the description below focuses on grouping rows &mdash; i.e. `dim` equal to `0`.
 
@@ -60,6 +60,6 @@ Notes:
 
 * `undefined` and `null` cannot be used as keys. If `val` contains `undefined`, the corresponding key of the returned cube is the string `'_undefined_'`. Similarly, `'_null_'` is used for `null`.
 
-* Be careful when grouping columns or pages when `val` has _2n_ or _3n_ entries. For example, to group the columns of a matrix `x` on rows `2` and `4` use: `x.group(1, x.row([2,4]).tp())` &mdash; the transpose (`tp`) is required because `group` uses the vector indices of `val`.
+* `group` uses the vector indices of `val`. For example, to group the columns of a matrix `x` on rows `2` and `4` use: `x.group(1, x.row([2,4]).tp())` (note the use of the transpose method [[tp|Other#method_tp]]).
 
 --- 
