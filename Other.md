@@ -51,7 +51,7 @@ Note: the returned cube does not have keys or a label on dimension `dim`.
 
 ---
 
-<a name="method_freq" href="#method_freq">#</a> **freq:** `Array.prototype.freq(ret = 'matrix')`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_freq" href="#method_freq">#</a> **freq:** `Array.prototype.freq(ret = 'matrix')`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Count occurrences of each unique value &mdash; the shape, keys and labels of the calling array are ignored.
 
