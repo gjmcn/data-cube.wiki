@@ -65,6 +65,8 @@ Entries are compared using the same algorithm that [[set theory methods|Set-Theo
 
 The order of the unique values in the returned cube is the same as the order in which the values first appear in the calling array.
 
+Note: `undefined` and `null` cannot be used as keys. If `ret` is `'vector'` and the calling array contains `undefined`, the corresponding row key of the returned cube is the string `'_undefined_'`. Similarly, `'_null_'` is used for `null`.
+
 ---
 
 <a name="method_has_key" href="#method_has_key">#</a> **hasKey:** `Array.prototype.hasKey(dim = 0, k)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
