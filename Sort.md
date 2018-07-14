@@ -44,7 +44,7 @@ Assign each entry to a bin.
 
 `lim` contains the bin limits.
 
-`how` specifies how the limits are sorted (see [[arrange|Sort#method_arrange]]) and how entries are compared to limits. If `f` is the comparison function associated with `how`, entry `e` of the calling array is assigned to the first bin whose limit `u` satisfies `f(e,u) <= 0`. If `how` is omitted (or `null` or `undefined`), unicode-based sorting is used for the limits and entries are compared to limits using `e <= u`.
+`how` specifies how the limits are sorted (see [[arrange|Sort#method_arrange]]) and how entries are compared to limits. If `f` is the comparison function associated with `how`, entry `e` of the calling array is assigned to the first bin whose limit `u` satisfies `f(e,u) <= 0`. If `how` is omitted (or `null` or `undefined`), unicode-based sorting is used for the limits and `e` is assigned to the first bin whose limit `u` satisfies `e <= u`.
 
 `name` contains the bin names &mdash; it must have the same number of entries as `lim`. If `name` is omitted, `lim` is used.
 
