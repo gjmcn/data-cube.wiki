@@ -40,7 +40,7 @@ Returns a new cube.
 
 <a name="method_bin" href="#method_bin">#</a> **bin:** `Array.prototype.bin(lim, how = null, name = lim)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
 
-Assign each entry to a bin &mdash; the shape, keys and labels of the calling array are ignored.
+Assign each entry to a bin.
 
 `lim` contains the bin limits.
 
