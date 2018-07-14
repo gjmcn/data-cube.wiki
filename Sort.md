@@ -38,7 +38,7 @@ Returns a new cube.
 
 ---
 
-<a name="method_bin" href="#method_bin">#</a> **bin:** `Array.prototype.bin(lim, how = null, name = lim)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_bin" href="#method_bin">#</a> **bin:** `Array.prototype.bin(lim, how = null, name = lim)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Assign each entry to a bin.
 
