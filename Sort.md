@@ -46,7 +46,11 @@ Assign each entry to a bin.
 
 `how` specifies how the limits are sorted (see [[arrange|Sort#method_arrange]]) and how entries are compared to limits. If `f` is the comparison function associated with `how`, entry `e` of the calling array is assigned to the first bin whose limit `u` satisfies `f(e,u) <= 0`. If `how` is omitted (or `null` or `undefined`), unicode-based sorting is used for the limits and `e` is assigned to the first bin whose limit `u` satisfies `e <= u`.
 
-`name` contains the bin names &mdash; it must have the same number of entries as `lim`. If `name` is omitted, `lim` is used.
+`name` contains bin names. The entries of `name` correspond to the entries of `lim`:
+
+* `name` must have the same number of entries as `lim`
+
+*  if sorting reorders the limits, the names are reordered accordingly
 
 Returns a new cube with the same shape, keys and labels as the calling array. Each entry of the returned cube is a bin name.
 
