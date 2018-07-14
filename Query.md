@@ -50,7 +50,7 @@ As with all query methods, `val` can be a function that is passed the calling ar
 
 * `'count'`: number of rows in the subcube
 
-* function: result of applying the function to the subcube 
+* function: the function is passed the subcube and the key(s) corresponding to the entry being computed; the result is used as the entry
 
 Notes:
 
