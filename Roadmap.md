@@ -10,7 +10,11 @@
   * maths and stats functions; consider stdlib, Math.js, jStat and simple-statistics
   * d3 modules such as d3-scale, d3-interpolate, d3-ease, d3-format, d3-color
 * Extend data-cube-html module. Current methods greatly simplify basic DOM manipulation, but consider if need advanced, opinionated concepts such as D3's grouped selections, the enter-update-exit approach and joins?
-* 
+* Benchmarking and identifying performance issues
+
+* print recursively - data-cube-print-html
+* nteract and hydrogen
+
 
 
 **Documentation and Tutorials**
@@ -20,12 +24,11 @@
 ## Longer Term
 
 **Technical**
-* Improve performance.
-* Wrap libraries to create new plugins or to add core methods:
-  * math/stat: loot at stdlib, jStat and Math.js
-  * DOM/visualization: d3-scale, d3-format, d3-interpolate, ...
 * Machine learning plugin.
 * gpu.js plugin for linear algebra methods.
+* data tables
+* data-cube plotting - from scratch or tighter bindings so user not required to transform data explicitly
+
 
 
 
