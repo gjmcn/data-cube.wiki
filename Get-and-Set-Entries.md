@@ -58,7 +58,7 @@ Returns the modified cube.
 
 ---
 
-<a name="method_rcp" href="#method_rcp">#</a> **rcp:** `Array.prototype.rcp(r = null, c = null, p = null)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_rcp" href="#method_rcp">#</a> **rcp:** `Array.prototype.rcp(r = null, c = null, p = null)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Get the entries that correspond to the given row (`r`), column (`c`) and page (`p`) indices/keys.
 
@@ -70,7 +70,7 @@ Returns a new array.
 
 ---
 
-<a name="method_set_rcp" href="#method_set_rcp">#</a> **$rcp:** `Array.prototype.$rcp(r = null, c = null, p = null, val)` &emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
+<a name="method_set_rcp" href="#method_set_rcp">#</a> **$rcp:** `Array.prototype.$rcp(r = null, c = null, p = null, val)` &emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Set the selected entries (see `rcp`) to `val`.
 
