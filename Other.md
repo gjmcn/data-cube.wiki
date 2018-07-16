@@ -55,7 +55,7 @@ Note: the returned cube does not have keys or a label on dimension `dim`.
 
 Count occurrences of each unique value &mdash; the shape, keys and labels of the calling array are ignored.
 
-Entries are compared using the "SameValueZero" algorithm (this is the same as `===` except that any two `NaN` values are considered equal).
+Entries are compared using the "SameValueZero" algorithm (this is the same as `===` except that any two `NaN` values are equal).
 
 `ret` specifies what to return:
 
