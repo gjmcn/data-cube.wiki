@@ -64,7 +64,7 @@ Get the entries that correspond to the given row (`r`), column (`c`) and page (`
 
 Omit an argument (or pass `null` or `undefined`) to use the first row/column/page.
 
-Arguments are broadcast to the length of the longest argument.
+All arguments are broadcast.
 
 Returns a new array.
 
@@ -74,7 +74,7 @@ Returns a new array.
 
 Set the selected entries (see `rcp`) to `val`.
 
-Arguments are broadcast to the length of the longest argument.
+All arguments are broadcast &mdash; though if `r`, `c` and `p` are all singletons, `val` must also be a singleton.
 
 Returns the modified cube.
 
