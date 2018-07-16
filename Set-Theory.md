@@ -1,6 +1,6 @@
 Notes on set theory methods:
 
-* The "SameValueZero" algorithm is used to test for equality (this is the same as `===` except that any two `NaN` values are considered equal).
+* The "SameValueZero" algorithm is used to test for equality (this is the same as `===` except that any two `NaN` values are equal).
 
 * Passing `undefined` (or `[undefined]`) as an argument is *not* the same as omitting the argument &mdash;  `undefined` is a 1-element 'set'.
 
