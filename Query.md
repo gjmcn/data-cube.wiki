@@ -56,7 +56,7 @@ Notes:
 
 * Row order is preserved &mdash; rows in a subcube appear in the same order as they do in the calling array.
 
-* Uniqueness and equality is based on the same algorithm that [[set theory methods|Set-Theory]] use to compare set elements. 
+* Equality tests use the "SameValueZero" algorithm (this is the same as `===` except that any two `NaN` values are considered equal). 
 
 * `undefined` and `null` cannot be used as keys. If `val` contains `undefined`, the corresponding key of the returned cube is the string `'_undefined_'`. Similarly, `'_null_'` is used for `null`.
 

@@ -1,6 +1,6 @@
 Notes on set theory methods:
 
-* Set theory methods use the same algorithm as JavaScript's native [Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set) when comparing 'set elements'. The algorithm is identical to that used for `===` except that `NaN` elements are considered equal (whereas `NaN === NaN` is `false`).
+* Set theory methods use the "SameValueZero" algorithm to compare 'set elements' (this is the same as `===` except that any two `NaN` values are considered equal).
 
 * Passing `undefined` (or `[undefined]`) as an argument is *not* the same as omitting the argument &mdash;  `undefined` is a 1-element 'set'.
 
