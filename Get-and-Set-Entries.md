@@ -20,16 +20,6 @@ Returns the modified cube.
 
 ---
 
-<a name="square_brackets" href="#square_brackets">#</a> **square brackets**
-
-Square brackets work as normal when getting an entry: a (non-negative) vector index is used; keys cannot be used &mdash; `x['k']` (or `x.k`) will get property `k` of the array instance rather than use `k` as a row, column or page key to look up an entry. Also, singletons that are 1-entry arrays are _not_ unwrapped &mdash; `x[7]` and `x[[7]]` are not equivalent. Using square brackets to get a non-existent entry/property will return `undefined` for both cubes and standard arrays.
-
-New entries cannot be added to a cube. Given a cube `x` with 3 entries, setting `x[5] = 99` will not change the cube and will not produce an error. For a standard array, `x[5] = 99` will have the standard effect: the length of the array will be increased to 6 and the final entry will be 99. 
-
-New non-entry properties can be added to a cube or a standard array. For example, `x['k'] = 99` (or `x.k = 99`) will work as normal. 
-
----
-
 ### Multiple Entries
 
 ---
