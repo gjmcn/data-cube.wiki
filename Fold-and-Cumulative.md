@@ -56,7 +56,7 @@ These methods take the dimension to fold as an argument (default `0`) and return
 
 Notes:
 
-* Do not use `sum` to concatenate strings; use `sew` or the native array method [join](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join).
+* Do not use `sum` to concatenate strings; use [[sew|Fold-and-Cumulative#method_sew]] or the native array method [join](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join).
 
 * `sameType` uses `typeof`. If entries have the same type, the result is a string indicating the type (e.g. `'number'`). Otherwise, the result is `false`.
 
