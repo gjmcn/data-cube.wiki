@@ -1,6 +1,6 @@
 ---
 
-### Individual Entries
+### Individual Entry
 
 ---
 
