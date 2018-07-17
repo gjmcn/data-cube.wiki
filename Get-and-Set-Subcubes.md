@@ -1,4 +1,4 @@
-Note: [[where|Basic#method_where]] can also be used to get a subcube.
+Note: [[where|Query#method_where]] can also be used to get a subcube.
 
 ---
 
