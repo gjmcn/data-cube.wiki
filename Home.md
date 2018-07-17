@@ -33,10 +33,6 @@ Some notes:
 
 * Setters return the modified cube which allows chaining, e.g. `x.$shape(y).$key(z)`. 
 
-* Standard arrays behave as normal. Once a cube method is called on an array, it behaves _almost_ as normal &mdash; the following restrictions apply:
-	* native methods mutate the calling array (e.g. `push` and `pop`) throw an error
-	* the length of a cube _cannot_ be changed
-
 * There are plugins that add additional cube methods, e.g.
 	* [data-cube-html](https://github.com/gjmcn/data-cube-html) for DOM manipulation
 	* [data-cube-print-html](https://github.com/gjmcn/data-cube-print-html) for printing cubes in HTML documents
