@@ -4,6 +4,22 @@
 
 ---
 
+<a name="method_ent" href="#method_ent">#</a> **ent:** `Array.prototype.ent(i)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+
+Returns the entry at vector index `i`.
+
+A negative index counts back from the largest valid vector index.
+
+---
+
+<a name="method_set_ent" href="#method_set_ent">#</a> **$ent:** `Array.prototype.$ent(i, val)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+
+Set the selected entry (see `ent`) to `val`.
+
+Returns the modified cube.
+
+---
+
 <a name="method_at" href="#method_at">#</a> **at:** `Array.prototype.at(r = null, c = null, p = null)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Returns the entry at row `r`, column `c` and page `p`.
@@ -26,9 +42,9 @@ Returns the modified cube.
 
 <a name="method_vec" href="#method_vec">#</a> **vec:** `Array.prototype.vec(i = null)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
-Get the entries specified by `i`.
+Get the entries at the vector indices `i`.
 
-`i` (or each entry of `i`) must be a valid vector index; negative indices count back from the largest valid vector index. Regardless of whether the calling array has keys, `i` cannot contain keys since `vec` is based on vector indices rather than rows, columns and pages.
+Negative indices count back from the largest valid vector index. 
 
 Pass `null` (or `undefined` or omit the argument) to get all entries in the same order as they appear in the calling array.
 
