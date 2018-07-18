@@ -4,7 +4,7 @@
 
 ---
 
-<a name="method_ent" href="#method_ent">#</a> **ent:** `Array.prototype.ent(i)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+<a name="method_ent" href="#method_ent">#</a> **ent:** `Array.prototype.ent(i)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Returns the entry at vector index `i`.
 
@@ -12,7 +12,7 @@ A negative index counts back from the largest valid vector index.
 
 ---
 
-<a name="method_set_ent" href="#method_set_ent">#</a> **$ent:** `Array.prototype.$ent(i, val)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+<a name="method_set_ent" href="#method_set_ent">#</a> **$ent:** `Array.prototype.$ent(i, val)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Set the selected entry (see `ent`) to `val`.
 
