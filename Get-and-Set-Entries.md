@@ -28,7 +28,7 @@ Pass `null` (or `undefined` or omit the argument) to specify the first row/colum
 
 ---
 
-<a name="method_set_at" href="#method_set_at">#</a> **$at:** `Array.prototype.$at(r = null, c = null, p = null, val)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
+<a name="method_set_at" href="#method_set_at">#</a> **$at:** `Array.prototype.$at(r, c, p, val)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Set the corresponding entry (see `at`) to `val`.
 
