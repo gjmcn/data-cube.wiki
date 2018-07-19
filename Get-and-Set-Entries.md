@@ -58,7 +58,7 @@ Set the selected entries (see `vec`) to `val`.
 
 `val` is broadcast.
 
-Note that `$vec` can be used to set every entry of a cube without affecting its shape, keys or labels. E.g. `x.$vec(5)`.
+Note that `$vec` can be used to set every entry of a cube without affecting its shape, keys or labels. E.g. `x.$vec(null, y)`.
 
 Returns the modified cube.
 
