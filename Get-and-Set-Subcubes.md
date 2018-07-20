@@ -55,11 +55,11 @@ Returns the modified cube.
 ---
 
 <a name="method_down" href="#method_down">#</a><br>
-**down:** `Array.prototype.down(s = null, e = null, ret)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup><br>
-**along:** `Array.prototype.along(s = null, e = null, ret)`<br>
-**back:** `Array.prototype.back(s = null, e = null, ret)`
+**rowSlice:** `Array.prototype.rowSlice(s = null, e = null, ret)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup><br>
+**colSlice:** `Array.prototype.colSlice(s = null, e = null, ret)`<br>
+**pageSlice:** `Array.prototype.pageSlice(s = null, e = null, ret)`
 
-Get rows (`down`), columns (`along`) or pages (`back`) from index/key `s` to `e` inclusive.
+Get rows, columns or pages from index/key `s` to `e` inclusive.
 
 Pass `null` or `undefined` as `s` or omit `s` to begin from the start of the relevant dimension.
 
@@ -70,11 +70,11 @@ Pass `null` or `undefined` as `e` or omit `e` to finish at the end of the releva
 ---
 
 <a name="method_set_down" href="#method_set_down">#</a><br>
-**$down:** `Array.prototype.$down(s = null, e = null, val)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup><br>
-**$along:** `Array.prototype.$along(s = null, e = null, val)`<br>
-**$back:** `Array.prototype.$back(s = null, e = null, val)`
+**$rowSlice:** `Array.prototype.$rowSlice(s = null, e = null, val)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup><br>
+**$colSlice:** `Array.prototype.$colSlice(s = null, e = null, val)`<br>
+**$pageSlice:** `Array.prototype.$pageSlice(s = null, e = null, val)`
 
-Set the selected rows, columns or pages (see `down`, `along` and `back`) to `val`.
+Set the selected rows, columns or pages (see `rowSlice`, `colSlice` and `pageSlice`) to `val`.
 
 `val` is broadcast.
 
