@@ -54,7 +54,7 @@ Returns the modified cube.
 
 ---
 
-<a name="method_down" href="#method_down">#</a><br>
+<a name="method_row_slice" href="#method_row_slice">#</a><br>
 **rowSlice:** `Array.prototype.rowSlice(s = null, e = null, ret)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup><br>
 **colSlice:** `Array.prototype.colSlice(s = null, e = null, ret)`<br>
 **pageSlice:** `Array.prototype.pageSlice(s = null, e = null, ret)`
@@ -69,7 +69,7 @@ Pass `null` or `undefined` as `e` or omit `e` to finish at the end of the releva
 
 ---
 
-<a name="method_set_down" href="#method_set_down">#</a><br>
+<a name="method_set_row_slice" href="#method_set_row_slice">#</a><br>
 **$rowSlice:** `Array.prototype.$rowSlice(s = null, e = null, val)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup><br>
 **$colSlice:** `Array.prototype.$colSlice(s = null, e = null, val)`<br>
 **$pageSlice:** `Array.prototype.$pageSlice(s = null, e = null, val)`
