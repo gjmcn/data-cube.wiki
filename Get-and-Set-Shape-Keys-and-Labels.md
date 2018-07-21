@@ -50,11 +50,11 @@ Returns `null` if dimension `dim` does not have keys.
 
 ---
 
-<a name="method_set_key" href="#method_set_key">#</a> **$key** `Array.prototype.$key(dim = 0, val)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
+<a name="method_set_key" href="#method_set_key">#</a> **$key** `Array.prototype.$key(dim = 0, val = null)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Set keys on dimension `dim` to `val`.
 
-To remove the keys on dimension `dim`, pass `null` as `val`.
+To remove the keys on dimension `dim`, pass `null` as `val` (or pass `undefined` or omit `val`).
 
 Returns the modified cube.
 
@@ -66,11 +66,11 @@ Get label of dimension `dim`. Returns `null` if dimension `dim` does not have a 
 
 ---
 
-<a name="method_set_label" href="#method_set_label">#</a> **$label** `Array.prototype.$label(dim = 0, val)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
+<a name="method_set_label" href="#method_set_label">#</a> **$label** `Array.prototype.$label(dim = 0, val = null)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
 Set label of dimension `dim` to `val`.
 
-To remove the label of dimension `dim`, pass `null` as `val`.
+To remove the label of dimension `dim`, pass `null` as `val` (or pass `undefined` or omit `val`).
 
 Returns the modified cube.
 
