@@ -1,4 +1,4 @@
-Entrywise methods return a new cube with the same shape, keys and labels as the calling array (though see [[operator-like methods|Entrywise#method_op_like]]).
+Entrywise methods typically return a new cube with the same shape, keys and labels as the calling array. The exceptions are [[$prop|Entrywise#method_set_prop]] which returns the calling array and [[operator-like methods|Entrywise#method_op_like]] which can broadcast the calling array.
 
 ---
 
@@ -106,29 +106,23 @@ All arguments are broadcast:
 
 <a name="method_prop" href="#method_prop">#</a> **prop:** `Array.prototype.prop(name)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
-Get the property `name` of each entry.
-
-`name` is broadcast.
+Get property `name` of each entry.
 
 ---
 
-<a name="method_set_prop" href="#method_set_prop">#</a> **$prop:** `Array.prototype.$prop(name0, val0, name1, val1, ...)` &emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+<a name="method_set_prop" href="#method_set_prop">#</a> **$prop:** `Array.prototype.$prop(name, val)` &emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
-For each entry, set property `name0` to `val0`, `name1` to `val1`, ...
+For each entry, set property `name` to `val`.
 
-If a given property does not exist, it is created.
+If property `name` does not exist, it is created.
 
-If a value is a function, it is _not_ used as the new value. Instead, the function is passed the 'current entry' of the calling array, the current (vector) index and the calling array; the returned value is used as the new property value.
+If `val` is a (singleton) function, it is _not_ used as the new value. Instead, the function is passed the 'current entry' of the calling array, its vector index and the calling array; the returned value is used as the new property value.
 
-All arguments are broadcast.
+`val` is broadcast.
 
 Returns the modified cube.
 
-Notes:
-
-* Be careful when using `$prop` to set properties to functions. Since functions are automatically evaluated, use e.g. `x.$prop('a', () => f)` to set property `'a'` of each entry of `x` to the function `f`.
-
-* If an error is thrown when `$prop` attempts to set a property (e.g. if an entry is `undefined`), any already-made changes will persist.
+Note: if an error is thrown when `$prop` attempts to set a property (e.g. if an entry is `undefined`), any already-made changes will persist.
 
 ---
 
