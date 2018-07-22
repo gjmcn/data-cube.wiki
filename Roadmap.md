@@ -11,12 +11,7 @@
   * d3 modules such as d3-scale, d3-interpolate, d3-ease, d3-format, d3-color
 * Extend data-cube-html module. Current methods greatly simplify basic DOM manipulation, but consider if need advanced, opinionated concepts such as D3's grouped selections, the enter-update-exit approach and joins?
 * Benchmarking and identifying performance issues
-* Methods that change number of entries:
-  * `$put`: cube version of `push`; 
-  * `$cut`: cube version of `splice`; call as `x.$cut(dim, start, end, ret, val)`; where `val` is the optional repacement subcube (which need not have the same length as the subcube being removed on dimension `dim`)
-    
-  These methods should use the same rules as concatenation methods for handling shape and keys &mdash; so unlike e.g. `down`, `$cut` will not broadcast `val`. 
-
+* Consider adding methods that change number of entries, e.g. cube versions of `push` and `splice`. Do any methods rely on number of entries not changing? &mdash; possibly some methods that take callbacks? 
 * print recursively - data-cube-print-html
 * nteract and hydrogen
 
