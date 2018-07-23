@@ -1,5 +1,4 @@
 ## Dimensions
-
 Formally, a cube always has 3 dimensions: **rows**, **columns** and **pages**. However, the following names are useful:
 
 * **matrix**: cube with 1 page
@@ -30,8 +29,7 @@ Notes:
 Each dimension can have a (non-empty) string label. Labels are useful for keeping track of what each dimension represents and also, for printing and plotting cubes. However, labels are not used to the same extent that keys are. Whereas keys replace indices, labels *do not* replace dimension numbers &mdash; i.e. methods will _not_ accept a dimension's label instead of its number.
 
 ## Notes
-
 * Indices, dimensions and dimension lengths are numbers &mdash; methods will throw an error if passed non-numbers.
 * As usual with JavaScript, indices are zero-based (i.e. indices start at 0).
-* Rather than using row, column and page indices (or keys), some methods use **vector indices** &mdash; i.e. they ignore a cube's shape. In this case, a negative index counts back from the last entry. (Note that square brackets can be used to get/set an entry as normal. Square brackets use vector indices, though negative indices will not work and no error is thrown if an entry does not exist). 
+* Rather than using row, column and page indices (or keys), some methods use a **vector index**: a single linear index that counts from the first entry to the last ignoring the cube's shape. In this case, negative indices count back from the last entry. (Note that square brackets can be used to get/set entries as normal. Square brackets use vector indices, but negative values cannot be used and no error is thrown if an entry does not exist). 
 
