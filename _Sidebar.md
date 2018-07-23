@@ -1,6 +1,6 @@
 **Introduction**<br>
 &nbsp;&nbsp;[[Home|Home]]<br>
-&nbsp;&nbsp;[[Indices, Keys and Labels|Indices-Keys-and-Labels]]<br>
+&nbsp;&nbsp;[[Cubes|Cubes]]<br>
 &nbsp;&nbsp;[[Arguments|Arguments]]<br>
 &nbsp;&nbsp;[[Implementation|Implementation]]<br>
 &nbsp;&nbsp;[[Performance|Performance]]<br>
