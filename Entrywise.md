@@ -98,9 +98,9 @@ If an entry of the calling array is truthy, the returned cube contains the corre
 
 <a name="method_method" href="#method_method">#</a> **method:** `Array.prototype.method(name, arg1, arg2, arg3, ...)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
-Call method `name` of each entry of the calling array. `arg1`, `arg2`, `arg3`, ... are passed to the named method.
+Call method `name` of each entry of the calling array. `arg1`, `arg2`, `arg3`, ... are passed to the method.
 
-All arguments are broadcast:
+All arguments except `name` are broadcast.
 
 ---
 
