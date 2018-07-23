@@ -7,6 +7,8 @@ Data-Cube manipulates JavaScript's native arrays so that an array behaves both a
 [5,6,7,8].$shape(2);   //change shape of array to 2-by-2 ($ indicates a setter)
 ```
 
+See this [Observable notebook](https://beta.observablehq.com/@gjmcn/data-cube-array-oriented-javascript) for a quick overview of Data-Cube.
+
 Some notes:
 
 * Formally, a cube always has 3 dimensions: rows, columns and pages. However, the following names are useful:
