@@ -3,7 +3,6 @@
 &nbsp;&nbsp;[[Cubes|Cubes]]<br>
 &nbsp;&nbsp;[[Arguments|Arguments]]<br>
 &nbsp;&nbsp;[[Implementation|Implementation]]<br>
-&nbsp;&nbsp;[[Performance|Performance]]<br>
 &nbsp;&nbsp;[[Roadmap|Roadmap]]<br>
 **Docs**<br>
 &nbsp;&nbsp;[[Create Copy and Convert|Create-Copy-and-Convert]]<br>
