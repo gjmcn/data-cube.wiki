@@ -19,9 +19,18 @@ x.$row([4,6], y);     //set entries of rows 4 and 6 to 1, 3, 5, 7
 x.$row([4,6], [y]);   //set each entry of rows 4 and 6 to the matrix y
 ```
 
-Methods use a default value if they have one when an argument is omitted, `undefined` or `[undefined]`.
+The behavior described above applies to most methods. There are cases where an array/cube argument is treated as a 'whole' rather than as a list of values &mdash; and where the shape, keys and labels of the argument are significant. For example, see the [[operator-like |Entrywise#method_op_like]] and [[concatenation|Concatenate-and-Repeat#method_concatenate]] methods.
 
-The behavior described above applies to most methods. There are cases where an array/cube argument is treated as a 'whole' rather than as a list of values &mdash; and where the shape, keys and labels of the argument are significant. For example, see [[operator-like |Entrywise#method_op_like]] methods and [[concatenate|Basic#method_concatenate]].
+## Defaults
+
+Many arguments have default values that are used when the argument is omitted or `undefined` (or `[undefined]`). In many cases, the default value `null` is used to to indicate a 'default behavior' rather than a fixed default value. For example:
+
+```js
+//rows 3 and 4, all columns, page 'b'
+x.subcube([3,4], null, 'b');
+```
+
+Note that `null` is just a default value and passing `undefined` or omitting the argument will result in the same behavior.
 
 ## Broadcasting
 Where appropriate, methods **broadcast** singletons. Singletons are not copied during broadcasting; the same argument is used repeatedly.
@@ -60,3 +69,4 @@ let m = [5,6,7,8].$shape(2);   //2-by-2
 v.add(m);                      //error: shape mismatch
 v.to(m).add(m)                 //add v to each column of m
 ```
+
