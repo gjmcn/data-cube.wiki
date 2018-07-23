@@ -1,4 +1,8 @@
-Note: [[where|Query#method_where]] can also be used to get a subcube.
+Notes:
+
+* subcube setters do not change the keys or labels of the calling array
+
+* [[where|Query#method_where]] can also be used to get a subcube
 
 ---
 
