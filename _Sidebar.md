@@ -2,7 +2,6 @@
 &nbsp;&nbsp;[[Home|Home]]<br>
 &nbsp;&nbsp;[[Indices, Keys and Labels|Indices-Keys-and-Labels]]<br>
 &nbsp;&nbsp;[[Arguments|Arguments]]<br>
-&nbsp;&nbsp;[[Getting and Setting|Getting-and-Setting]]<br>
 &nbsp;&nbsp;[[Implementation|Implementation]]<br>
 &nbsp;&nbsp;[[Performance|Performance]]<br>
 &nbsp;&nbsp;[[Roadmap|Roadmap]]<br>
