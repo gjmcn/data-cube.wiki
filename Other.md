@@ -101,6 +101,26 @@ Returns a new array.
 
 ---
 
+<a name="method_ind" href="#method_ind">#</a> **ind:** `Array.prototype.ind(dim = 0)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+
+Indices on dimension `dim`.
+
+Returns a new array with entries _0, 1, 2, ..., n-1_ where _n_ is the length of dimension `dim`.
+
+`ind` returns the 'indices' even when the calling array has keys rather than indices on dimension `dim`.
+
+---
+
+<a name="method_ind_or_key" href="#method_ind_or_key">#</a> **indOrKey:** `Array.prototype.indOrKey(dim = 0)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+
+Indices or keys on dimension `dim`.
+
+`indOrKey` is equivalent to `ind` when dimension `dim` of the calling array has indices and is equivalent to `key` otherwise.
+
+Returns a new array.
+
+---
+
 <a name="method_vec_ind" href="#method_vec_ind">#</a> **vecInd:** `Array.prototype.vecInd(r = null, c = null, p = null)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Vector indices that correspond to the given row (`r`), column (`c`) and page (`p`) indices/keys.
