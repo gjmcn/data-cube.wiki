@@ -1,19 +1,20 @@
+To iterate over entries, use standard approaches such as `for` and `for...of` loops and the native array methods `forEach` and `map`. Also see the cube method [[cmap|Entrywise#method_cmap]].
 
----
+There are currently no generators or methods for iterating over a dimension. For now, use [[ind|]], [[key|]] or [[indKey|]] and loop over the indices or keys. For example, to loop over rows and get the corresponding subcube at each step:
 
-<a name="method_rows" href="#method_rows">#</a><br>
-**rows:** `Array.prototype.rows(ret = 'none')`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup><br>
-**cols:** `Array.prototype.cols(ret = 'none')`<br>
-**pages:** `Array.prototype.pages(ret = 'none')`
+```js
+//always works
+for (let j of x.indOrKey()) x.col(j);
 
-Returns a generator for the given dimension that can be used with for-of loops, spread syntax etc.
+//loop over keys
+for (let j of x.key()) x.col(j);
 
-`ret` specifies what to return each iteration:
+//loop over indices
+for (let j of x.ind()) x.col(j);
 
-* `'none'`: current index/key
+//loop over indices, for loop
+for (let j=0; j<x.n()-1; j++) x.col(j);
+``` 
 
-* `'full'`, `'core'` or `'array'`: 2-entry array containing the current index/key and the corresponding subcube: the cube that [[row|Get-and-Set-Subcubes#method_row]], [[col|Get-and-Set-Subcubes#method_row]], or [[page|Get-and-Set-Subcubes#method_row]] would return if passed the current index/key and `ret`
 
-The indices/keys and subcubes yielded by the generator are based on the shape, indices/keys and labels of the calling array when `rows`, `cols` or `pages` was called. In contrast, the generator does not copy the entries of the calling array &mdash; if still-to-be-visited entries of the calling array are changed inside a for-of loop, the new values will be used.
 
----
