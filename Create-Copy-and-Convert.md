@@ -9,7 +9,7 @@ The methods in this section are special:
   dc.rand([2,3], 7);   //equivalent to [2,3].rand(7)
   dc.copy(x);          //equivalent to x.copy()
   ```
-  When the function approach is used, a non-array first argument and a 1-entry array first argument are equivalent. For example, `dc.cube(5)` is equivalent to `dc.cube([5])` (see [[Arguments]]).
+  When the function approach is used, a non-array first argument and a 1-entry array first argument are equivalent. For example, `dc.cube(5)` is equivalent to `dc.cube([5])`.
 
 ---
 
