@@ -1,4 +1,4 @@
-## Do
+## Do first
 * Finish tests.
 * Add methods:
   * `unwrap`
@@ -15,7 +15,8 @@
 
 ## Then
 
-* Consider adding methods that change number of entries, e.g. cube versions of `push` and `splice`. Do any methods rely on number of entries not changing? &mdash; possibly some methods that take callbacks? 
+* Consider adding methods that change number of entries; e.g. cube versions of `push` and `splice`. Do any methods rely on number of entries not changing? &mdash; possibly some methods that take callbacks?
+* Consider adding genreators/methods to iterate over a dimension.
 * New plugins, including:
   * machine learning
   * gpu.js plugin for linear algebra methods
