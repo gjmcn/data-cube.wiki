@@ -1,7 +1,7 @@
 ---
 
 <a name="method_concatenate" href="#method_concatenate">#</a><br>
-**vert:** `Array.prototype.vert(arg0, arg1, arg2, ...)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup><br>
+**vert:** `Array.prototype.vert(arg0, arg1, arg2, ...)`<br>
 **horiz:** `Array.prototype.horiz(arg0, arg1, arg2, ...)`<br>
 **depth:** `Array.prototype.depth(arg0, arg1, arg2, ...)`
 
@@ -21,7 +21,7 @@ Notes:
 
 ---
 
-<a name="method_tile" href="#method_tile">#</a> **tile:** `Array.prototype.tile(dim = 0, n = 2, ret = 'full')`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+<a name="method_tile" href="#method_tile">#</a> **tile:** `Array.prototype.tile(dim = 0, n = 2, ret = 'full')`
 
 Repeat along dimension `dim` `n` times.
 
@@ -35,7 +35,7 @@ Returns a new cube.
 
 ---
 
-<a name="method_tile_to" href="#method_tile_to">#</a> **tileTo:** `Array.prototype.tileTo(y, ret = 'full')`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+<a name="method_tile_to" href="#method_tile_to">#</a> **tileTo:** `Array.prototype.tileTo(y, ret = 'full')`
 
 Repeat calling array as required so that the returned cube has the same shape as `y`.
 

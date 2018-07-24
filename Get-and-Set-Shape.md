@@ -1,12 +1,12 @@
 ---
 
-<a name="method_shape" href="#method_shape">#</a> **shape** `Array.prototype.shape()`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
+<a name="method_shape" href="#method_shape">#</a> **shape** `Array.prototype.shape()`
 
 Returns a 3-entry array: the number of rows, columns and pages.
 
 ---
 
-<a name="method_set_shape" href="#method_set_shape">#</a> **$shape** `Array.prototype.$shape(shp)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
+<a name="method_set_shape" href="#method_set_shape">#</a> **$shape** `Array.prototype.$shape(shp)`
 
 Set the shape (see `shape`). The number of entries must not change.
 
@@ -24,7 +24,7 @@ Set the shape (see `shape`). The number of entries must not change.
 
 ---
 
-<a name="method_n" href="#method_n">#</a> **n:** `Array.prototype.n(dim = 0)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
+<a name="method_n" href="#method_n">#</a> **n:** `Array.prototype.n(dim = 0)`
 
 Length of dimension `dim`.
 
@@ -35,7 +35,7 @@ Returns a non-negative integer.
 ---
 
 
-<a name="method_set_squeeze" href="#method_set_squeeze">#</a> **$squeeze:** `Array.prototype.$squeeze()`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+<a name="method_set_squeeze" href="#method_set_squeeze">#</a> **$squeeze:** `Array.prototype.$squeeze()`
 
 Move dimensions of length greater than 1 'to the front'.
 

@@ -2,7 +2,7 @@ Entrywise methods typically return a new cube with the same shape, keys and labe
 
 ---
 
-<a name="method_ew_no_arg" href="#method_ew_no_arg">#</a> **Methods that take no arguments:**&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+<a name="method_ew_no_arg" href="#method_ew_no_arg">#</a> **Methods that take no arguments:**
 
 Name | Function
 |:--|:--|
@@ -48,7 +48,7 @@ Name | Function
 
 ---
 
-<a name="method_op_like" href="#method_op_like">#</a> **Operator-like methods:**&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+<a name="method_op_like" href="#method_op_like">#</a> **Operator-like methods:**
 
 Name | Operator/Function
 |:--|:--|
@@ -86,7 +86,7 @@ Multiple arguments can be passed to operator-like methods as a shorthand way of 
 
 ---
 
-<a name="method_cond" href="#method_cond">#</a> **cond:** `Array.prototype.cond(a, b)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+<a name="method_cond" href="#method_cond">#</a> **cond:** `Array.prototype.cond(a, b)`
 
 Apply the conditional operator `?:` entrywise.
 
@@ -96,7 +96,7 @@ If an entry of the calling array is truthy, the returned cube contains the corre
 
 ---
 
-<a name="method_method" href="#method_method">#</a> **method:** `Array.prototype.method(name, arg1, arg2, arg3, ...)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+<a name="method_method" href="#method_method">#</a> **method:** `Array.prototype.method(name, arg1, arg2, arg3, ...)`
 
 Call method `name` of each entry of the calling array. `arg1`, `arg2`, `arg3`, ... are passed to the method.
 
@@ -104,13 +104,13 @@ All arguments except `name` are broadcast.
 
 ---
 
-<a name="method_prop" href="#method_prop">#</a> **prop:** `Array.prototype.prop(name)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+<a name="method_prop" href="#method_prop">#</a> **prop:** `Array.prototype.prop(name)`
 
 Get property `name` of each entry.
 
 ---
 
-<a name="method_set_prop" href="#method_set_prop">#</a> **$prop:** `Array.prototype.$prop(name, val)` &emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+<a name="method_set_prop" href="#method_set_prop">#</a> **$prop:** `Array.prototype.$prop(name, val)` 
 
 For each entry, set property `name` to `val`.
 
@@ -126,7 +126,7 @@ Note: if an error is thrown when `$prop` attempts to set a property (e.g. if an 
 
 ---
 
-<a name="method_cmap" href="#method_cmap">#</a> **cmap:** `Array.prototype.cmap(f, asThis)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+<a name="method_cmap" href="#method_cmap">#</a> **cmap:** `Array.prototype.cmap(f, asThis)`
 
 'cube-map'. As the native array method [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map), but:
 
