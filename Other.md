@@ -79,28 +79,6 @@ If `k` is passed, `hasKey` returns `true` if the calling array has the key `k` o
 
 ---
 
-<a name="method_which" href="#method_which">#</a> **which:** `Array.prototype.which(f)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
-
-Vector indices of entries that satisfy a given condition.
-
-If `f` is omitted, `which` returns the vector indices of the truthy entries.
-
-If `f` is a function, it is called once for each entry of the calling array. `f` is passed the entry, the vector index of the entry and the calling array. If the returned value is truthy, the vector index is included in the returned array.
-
-Notes:
-
-* Entries are visited in vector index order.
-
-* If `f` changes the values of still-to-be-visited entries, `which` will see the new values.
-
-* `x.gt(5).which()` is equivalent to `x.which(a => a > 5)`.
-
-* [[where|Query#method_where]] is typically more useful than `which` for getting subtables. For example, to get the rows of a matrix `x` that have a truthy value in column `3`, `x.where(0, x.col(3))` will always work whereas `x.row(x.col(3).which())` will only work if `x` does not have row keys.
-
-Returns a new array.
-
----
-
 <a name="method_ind" href="#method_ind">#</a> **ind:** `Array.prototype.ind(dim = 0)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Indices on dimension `dim`.
@@ -136,6 +114,28 @@ Returns a new array.
 <a name="method_posn" href="#method_posn">#</a> **posn:** `Array.prototype.posn(dim = 0, v)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
 Indices/keys on dimension `dim` that correspond to the vector indices `v`.
+
+Returns a new array.
+
+---
+
+<a name="method_which" href="#method_which">#</a> **which:** `Array.prototype.which(f)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
+
+Vector indices of entries that satisfy a given condition.
+
+If `f` is omitted, `which` returns the vector indices of the truthy entries.
+
+If `f` is a function, it is called once for each entry of the calling array. `f` is passed the entry, the vector index of the entry and the calling array. If the returned value is truthy, the vector index is included in the returned array.
+
+Notes:
+
+* Entries are visited in vector index order.
+
+* If `f` changes the values of still-to-be-visited entries, `which` will see the new values.
+
+* `x.gt(5).which()` is equivalent to `x.which(a => a > 5)`.
+
+* [[where|Query#method_where]] is typically more useful than `which` for getting subtables. For example, to get the rows of a matrix `x` that have a truthy value in column `3`, `x.where(0, x.col(3))` will always work whereas `x.row(x.col(3).which())` will only work if `x` does not have row keys.
 
 Returns a new array.
 
