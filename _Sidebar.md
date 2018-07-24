@@ -5,10 +5,10 @@
 &nbsp;&nbsp;[[Implementation|Implementation]]<br>
 &nbsp;&nbsp;[[Roadmap|Roadmap]]<br>
 **Docs**<br>
-&nbsp;&nbsp;[[Create Copy and Convert|Create-Copy-and-Convert]]<br>
+&nbsp;&nbsp;[[Create, Copy and Convert|Create-Copy-and-Convert]]<br>
 &nbsp;&nbsp;[[Entries|Entries]]<br>
 &nbsp;&nbsp;[[Subcubes|Subcubes]]<br>
-&nbsp;&nbsp;[[Shape Keys and Labels|Shape-Keys-and-Labels]]<br>
+&nbsp;&nbsp;[[Shape, Keys and Labels|Shape-Keys-and-Labels]]<br>
 &nbsp;&nbsp;[[Entrywise|Entrywise]]<br>
 &nbsp;&nbsp;[[Iteration|Iteration]]<br>
 &nbsp;&nbsp;[[Fold and Cumulative|Fold and Cumulative]]<br>
