@@ -170,15 +170,3 @@ Notes:
 `vble` returns a new array containing the objects in the intuitive order.
 
 ---
-
-<a name="method_unwrap" href="#method_unwrap">#</a> **unwrap:** `Array.prototype.unwrap(dim = 0)`&emsp;<sup><b>[added &#10799;&emsp;tests &#10799;]</b></sup>
-
-Unwrap dimension `dim` (see [[wrap|Fold-and-Cumulative#method_wrap]]).
-
-Dimension `dim` of the calling array must be of length 1. Furthermore, all entries must be arrays/cubes of the same shape with dimensions other than `dim` of length 1.
-
-On dimension `dim`, the returned cube has the same keys and label as the first entry of the calling array. On other dimensions, the returned array has the same keys and labels as the calling array.
-
-Returns a new cube.
-
----
