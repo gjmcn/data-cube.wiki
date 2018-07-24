@@ -42,7 +42,7 @@ Returns the modified cube.
 
 <a name="method_vec" href="#method_vec">#</a> **vec:** `Array.prototype.vec(i = null)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
-Get the entries at the vector indices `i`.
+Get entries at vector indices `i`.
 
 Negative indices count back from the largest valid vector index. 
 
@@ -54,7 +54,7 @@ Returns a new array.
 
 <a name="method_set_vec" href="#method_set_vec">#</a> **$vec:** `Array.prototype.$vec(i = null, val)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
 
-Set the selected entries (see `vec`) to `val`.
+Set selected entries (see `vec`) to `val`.
 
 `val` is broadcast.
 
@@ -66,7 +66,7 @@ Returns the modified cube.
 
 <a name="method_rcp" href="#method_rcp">#</a> **rcp:** `Array.prototype.rcp(r = null, c = null, p = null)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
-Get the entries that correspond to the given row (`r`), column (`c`) and page (`p`) indices/keys.
+Get entries that correspond to the given row (`r`), column (`c`) and page (`p`) indices/keys.
 
 Omit an argument (or pass `null` or `undefined`) to use the first row/column/page.
 
@@ -78,7 +78,7 @@ Returns a new array.
 
 <a name="method_set_rcp" href="#method_set_rcp">#</a> **$rcp:** `Array.prototype.$rcp(r = null, c = null, p = null, val)` &emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
 
-Set the selected entries (see `rcp`) to `val`.
+Set selected entries (see `rcp`) to `val`.
 
 All arguments are broadcast &mdash; though if `r`, `c` and `p` are all singletons, `val` must also be a singleton.
 
