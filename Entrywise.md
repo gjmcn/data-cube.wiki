@@ -48,7 +48,7 @@ Name | Function
 
 ---
 
-<a name="method_op_like" href="#method_op_like">#</a> **Operator-like methods:**
+<a name="method_op_like" href="#method_op_like">#</a> **Operator-like methods; take one argument:**
 
 Name | Operator/Function
 |:--|:--|
