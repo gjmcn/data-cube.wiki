@@ -6,9 +6,9 @@
 &nbsp;&nbsp;[[Roadmap|Roadmap]]<br>
 **Docs**<br>
 &nbsp;&nbsp;[[Create Copy and Convert|Create-Copy-and-Convert]]<br>
-&nbsp;&nbsp;[[Get and Set Entries|Get-and-Set-Entries]]<br>
-&nbsp;&nbsp;[[Get and Set Subcubes|Get-and-Set-Subcubes]]<br>
-&nbsp;&nbsp;[[Get and Set Shape Keys and Labels|Get-and-Set-Shape-Keys-and-Labels]]<br>
+&nbsp;&nbsp;[[Entries|Entries]]<br>
+&nbsp;&nbsp;[[Subcubes|Subcubes]]<br>
+&nbsp;&nbsp;[[Shape Keys and Labels|Shape-Keys-and-Labels]]<br>
 &nbsp;&nbsp;[[Entrywise|Entrywise]]<br>
 &nbsp;&nbsp;[[Iteration|Iteration]]<br>
 &nbsp;&nbsp;[[Fold and Cumulative|Fold and Cumulative]]<br>
