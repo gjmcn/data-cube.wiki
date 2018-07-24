@@ -17,7 +17,7 @@ The methods in this section are special:
 
 ---
 
-<a name="method_cube" href="#method_cube">#</a> **cube:** `Array.prototype.cube(val)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
+<a name="method_cube" href="#method_cube">#</a> **cube:** `Array.prototype.cube(val)`
 
 Returns a new cube with shape specified by the calling array: `[nRows, nColumns, nPages]`. If a dimension length is omitted or `undefined`, it defaults to 1.
 
@@ -27,7 +27,7 @@ The entries of the returned cube are set to `val`. If `val` is omitted or `undef
 
 ---
 
-<a name="method_rand" href="#method_rand">#</a> **rand:** `Array.prototype.rand(mx)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
+<a name="method_rand" href="#method_rand">#</a> **rand:** `Array.prototype.rand(mx)`
 
 Returns a new cube with shape specified by the calling array: `[nRows, nColumns, nPages]`. If a dimension length is omitted or `undefined`, it defaults to 1.
 
@@ -37,7 +37,7 @@ If passed, `mx` must be a positive integer. Each entry of the returned cube is a
 
 ---
 
-<a name="method_normal" href="#method_normal">#</a> **normal:** `Array.prototype.normal(mu = 0, sigma = 1)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
+<a name="method_normal" href="#method_normal">#</a> **normal:** `Array.prototype.normal(mu = 0, sigma = 1)`
 
 Returns a new cube with shape specified by the calling array: `[nRows, nColumns, nPages]`. If a dimension length is omitted or `undefined`, it defaults to 1.
 
@@ -45,7 +45,7 @@ Each entry of the returned cube is a sample from a normal distribution with mean
 
 ---
 
-<a name="method_seq" href="#method_seq">#</a> **seq:** `Array.prototype.seq(step = 1, unit)`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+<a name="method_seq" href="#method_seq">#</a> **seq:** `Array.prototype.seq(step = 1, unit)`
 
 The calling array is interpreted as `[start, limit]`. The `seq` method returns a new array with entries ranging from `start` to `limit` in steps of `step`. 
 
@@ -66,7 +66,7 @@ Note: when computing a numeric sequence, `limit + 1e-15` is used (or `limit - 1e
 
 ---
 
-<a name="method_lin" href="#method_lin">#</a> **lin:** `Array.prototype.lin(n = 10, ret = 'point')`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+<a name="method_lin" href="#method_lin">#</a> **lin:** `Array.prototype.lin(n = 10, ret = 'point')`
 
 The calling array is interpreted as `[start, end]`. The `lin` method creates an array of `n` &ge; 2 linearly spaced points from `start` to `end` inclusive.
 
@@ -88,7 +88,7 @@ Examples:
 
 ---
 
-<a name="method_grid" href="#method_grid">#</a> **grid:** `Array.prototype.grid(y, ret = 'value')`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+<a name="method_grid" href="#method_grid">#</a> **grid:** `Array.prototype.grid(y, ret = 'value')`
 
 All pairs from the calling array and `y`.
 
@@ -108,7 +108,7 @@ The order of the pairs is intuitive: `grid` iterates over the calling array for 
 
 ---
 
-<a name="method_copy" href="#method_copy">#</a> **copy:** `Array.prototype.copy(ret = 'full')`&emsp;<sup><b>[added &#10003;&emsp;tests &#10003;]</b></sup>
+<a name="method_copy" href="#method_copy">#</a> **copy:** `Array.prototype.copy(ret = 'full')`
 
 Shallow copy.
 
@@ -130,7 +130,7 @@ Both entries and keys are shallow copied.
 
 ---
 
-<a name="method_to_cube" href="#method_to_cube">#</a> **toCube:** `Array.prototype.toCube()`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+<a name="method_to_cube" href="#method_to_cube">#</a> **toCube:** `Array.prototype.toCube()`
 
 Convert a standard array to a cube (does nothing if already a cube).
 
@@ -140,7 +140,7 @@ The `dc` function exported by the Data-Cube package is equivalent to the `toCube
 
 ---
 
-<a name="method_to_array" href="#method_to_array">#</a> **toArray:** `Array.prototype.toArray()`&emsp;<sup><b>[added &#10003;&emsp;tests &#10799;]</b></sup>
+<a name="method_to_array" href="#method_to_array">#</a> **toArray:** `Array.prototype.toArray()`
 
 Convert a cube to a standard array (does nothing if already a standard array).
 
