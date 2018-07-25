@@ -8,3 +8,5 @@ Plugins add extra features. For example:
 * [data-cube-html](https://github.com/gjmcn/data-cube-html) for DOM manipulation
 * [data-cube-print-html](https://github.com/gjmcn/data-cube-print-html) for printing cubes in HTML documents
 
+See this [Observable notebook](https://beta.observablehq.com/@gjmcn/data-cube-array-oriented-javascript) for a quick overview of Data-Cube.
+
