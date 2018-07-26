@@ -4,7 +4,7 @@ Formally, a cube always has 3 dimensions: **rows**, **columns** and **pages**. H
 * **matrix**: cube with 1 page
 * **vector**: cube with 1 column and 1 page
 
-<a name="dim" href="#dim">#</a>The dimensions of a cube are numbered:
+The dimensions of a cube are numbered:
 
 * 0: rows
 * 1: columns
