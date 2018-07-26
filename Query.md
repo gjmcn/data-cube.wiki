@@ -6,7 +6,7 @@ These methods filter, sort or group a dimension of the calling array based on th
 
 Notes:
 
-* Each entry of `val` (or the result of `val` if it is a function) corresponds to an index of dimension `dim` of the calling array &mdash; `val` must have the same number of entries as the length of `dim` (though see [[group|Query#method_group]]).
+* Each entry of `val` (or the result of `val` if it is a function) corresponds to an [index of dimension `dim`](../Cubes#dim) of the calling array &mdash; `val` must have the same number of entries as the length of `dim` (though see [[group|Query#method_group]]).
 
 * Use a function for `val` to refer to the calling array when it is not assigned to a variable. For example, if `x` is a matrix, `x.rowSlice(0, 99).where(0, me => me.col(2).gt(50))` gets the first 100 rows of `x`, and from these, gets the rows where column `2` is greater than `50`.
 
