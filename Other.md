@@ -169,4 +169,6 @@ Notes:
 
 `vble` returns a new array containing the objects in the intuitive order.
 
+Also see: [[arObj|Create-Copy-and-Convert#method_ar_obj]].
+
 ---

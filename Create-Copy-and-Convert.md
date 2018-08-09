@@ -1,8 +1,8 @@
-The methods in this section are special:
+Notes:
 
-* They do *not* convert the calling array to a cube (except for [[toCube|Create-Copy-and-Convert#method_to_cube]]).
+* These methods *do not* convert the calling array to a cube (except for [[toCube|Create-Copy-and-Convert#method_to_cube]]).
 
-* They can be called as standard functions. Specifically, the `dc` function exported by Data-Cube is equivalent to the [[toCube|Create-Copy-and-Convert#method_to_cube]] method; other methods in this section can be called as properties of `dc`. For example:
+* These methods can be called as standard functions: the `dc` function exported by Data-Cube is equivalent to the [[toCube|Create-Copy-and-Convert#method_to_cube]] method; other methods can be called as properties of `dc`. For example:
   ```js
   dc([2,3]);           //equivalent to [2,3].toCube()
   dc.cube([2,3], 7);   //equivalent to [2,3].cube(7)
@@ -10,6 +10,8 @@ The methods in this section are special:
   dc.copy(x);          //equivalent to x.copy()
   ```
   When the function approach is used, a non-array first argument and a 1-entry array first argument are equivalent. For example, `dc.cube(5)` is equivalent to `dc.cube([5])`.
+
+* Data-Cube does not include file read/write methods. Use standard approaches to read/write data and use the methods in this section to convert between data formats. For example, to load a _.csv_ file, use [fetch](https://developer.mozilla.org/en-US/docs/Web/API/WindowOrWorkerGlobalScope/fetch) in the browser or [fs.readFile](https://nodejs.org/api/fs.html#fs_fs_readfile_path_options_callback) or [fs.readFileSync](https://nodejs.org/api/fs.html#fs_fs_readfilesync_path_options) in Node.js to get the data as a string; use [[matrix|Create-Copy-and-Convert#method_matrix]] to get a cube from the string.
 
 ---
 
@@ -104,6 +106,38 @@ The order of the pairs is intuitive: `grid` iterates over the calling array for 
 
 ---
 
+<a name="method_matrix" href="#method_matrix">#</a> **matrix:** `Array.prototype.matrix(delim, name)`
+
+Create a matrix (i.e. a 1-page cube) from a string or an array of arrays/objects.
+
+If `delim` is omitted or falsy, the calling array should be an array of arrays/objects; each inner array/object will correspond to a row of the returned cube.  When the first entry of the calling array is an object, its property names are used as the column keys of the returned cube. The shape, keys and labels of the calling array are ignored.
+
+If `delim` is truthy, it is assumed to be a delimiter character and the calling array should contain a single entry: a string of delimiter-separated values (DSV). Typically, the string will have been loaded from a file. For example, a _.csv_ file if the delimiter is a comma. If `name` is truthy, the first line of the DSV string is assumed to represent column names; these are used as the column keys of the returned cube.
+
+Notes:
+
+* The number of columns in the returned cube is computed from the first inner array/object or first line of the DSV string.
+
+* When used, `delim` must be a single character (i.e. a single 16-bit code unit).
+
+* `name` is ignored when `delim` is not used.
+
+* A byte order mark (BOM) at the start of a DSV string is ignored.
+
+* The values contained in a DSV string are assumed to be strings &mdash; so the entries (and keys) of the returned cube will be strings.
+
+---
+
+<a name="method_parse" href="#method_parse">#</a> **parse:** `Array.prototype.parse()`
+
+Create a cube or a standard array from a JSON string.
+
+The calling array should contain a single entry &mdash; the JSON string.
+
+Note: use the cube method [[stringify|Create-Copy-and-Convert#method_stringify]] to serialize a cube to a JSON string. `stringify` or the native method [JSON.stringify](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) can be used to serialize a standard array.
+
+---
+
 ### Copy
 
 ---
@@ -145,5 +179,55 @@ The `dc` function exported by the Data-Cube package is equivalent to the `toCube
 Convert a cube to a standard array (does nothing if already a standard array).
 
 Returns the array.
+
+---
+
+### Alternative data formats
+
+---
+
+<a name="method_ar_ar" href="#method_ar_ar">#</a> **arAr:** `Array.prototype.arAr()`
+
+'array of arrays'. Create an array of arrays from a 1-page cube or standard array.
+
+The keys and labels of the calling array are ignored.
+
+Returns a new array with the same number of rows as the calling array.
+
+---
+
+<a name="method_ar_obj" href="#method_ar_obj">#</a> **arObj:** `Array.prototype.arObj()`
+
+'array of objects'. Create an array of objects from a 1-page cube.
+
+The calling array must have column keys. These are converted to strings and used as property names. All other keys and labels of the calling array are ignored.
+
+Returns a new array with the same number of rows as the calling array.
+
+Also see: [[vble|Other#method_vble]].
+
+---
+
+<a name="method_dsv" href="#method_dsv">#</a> **dsv:** `Array.prototype.dsv(delim = ',')`
+
+'delimiter-separated values'. Create a string of delimiter-separated values (DSV) from a 1-page cube or standard array.
+
+`delim` is the delimiter.
+
+Entries of the calling array are converted to strings.  `undefined` and `null` entries are converted to empty strings. Strings that contain `delim`, a double-quote (`"`) or a newline are escaped using double-quotes.
+
+If the calling array has column keys, they are converted to strings and used as the first line of the DSV string. All other keys and labels of the calling array are ignored.
+
+Returns a string.
+
+---
+
+<a name="method_stringify" href="#method_stringify">#</a> **stringify:** `Array.prototype.stringify()`
+
+Returns a (JSON) string.
+
+`stringify` uses the same rules as the native method [JSON.stringify]((https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) to represent array entries. In particular: functions, symbols, `Infinity`, `NaN`, `undefined` and `null` all become `null`; dates are converted to strings. The same rules are applied to keys.
+
+Note: use the cube method [[parse|Create-Copy-and-Convert#method_parse]] to reconstruct a cube from a JSON string. ` parse` or the native method [JSON.parse](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse) can be used to reconstruct a standard array.
 
 ---
