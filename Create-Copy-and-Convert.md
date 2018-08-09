@@ -226,7 +226,7 @@ Returns a string.
 
 Returns a (JSON) string.
 
-`stringify` uses the same rules as the native method [JSON.stringify]((https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) to represent array entries. In particular: functions, symbols, `Infinity`, `NaN`, `undefined` and `null` all become `null`; dates are converted to strings. The same rules are applied to keys.
+`stringify` uses the same rules as the native method [JSON.stringify](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) to represent array entries. In particular: functions, symbols, `Infinity`, `NaN`, `undefined` and `null` all become `null`; dates are converted to strings. The same rules are applied to keys.
 
 Note: use the cube method [[parse|Create-Copy-and-Convert#method_parse]] to reconstruct a cube from a JSON string. ` parse` or the native method [JSON.parse](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse) can be used to reconstruct a standard array.
 
