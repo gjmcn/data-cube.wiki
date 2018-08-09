@@ -2,7 +2,6 @@
 * Add methods:
   * `unwrap`, `tail`, `box`, `unbox`
   * add/subtract from dates
-  * import/export/convert methods
   * linear algebra methods
 * More demos and tutorials; use Observable, nteract and Hydrogen.
 * Performance:
