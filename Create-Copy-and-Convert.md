@@ -192,7 +192,7 @@ Returns the array.
 
 The keys and labels of the calling array are ignored.
 
-Returns a new array with the same number of rows as the calling array.
+Returns a new array with the same number of entries as the calling array has rows.
 
 ---
 
@@ -202,7 +202,7 @@ Returns a new array with the same number of rows as the calling array.
 
 The calling array must have column keys. These are converted to strings and used as property names. All other keys and labels of the calling array are ignored.
 
-Returns a new array with the same number of rows as the calling array.
+Returns a new array with the same number of entries as the calling array has rows.
 
 Also see: [[vble|Other#method_vble]].
 
