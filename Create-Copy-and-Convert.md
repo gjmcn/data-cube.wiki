@@ -106,7 +106,7 @@ The order of the pairs is intuitive: `grid` iterates over the calling array for 
 
 ---
 
-<a name="method_matrix" href="#method_matrix">#</a> **matrix:** `Array.prototype.matrix(delim, name)`
+<a name="method_matrix" href="#method_matrix">#</a> **matrix:** `Array.prototype.matrix(delim, name = true)`
 
 Create a matrix (i.e. a 1-page cube) from a string or an array of arrays/objects.
 
