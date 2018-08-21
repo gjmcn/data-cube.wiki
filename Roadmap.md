@@ -15,7 +15,6 @@
 * New plugins, including:
   * machine learning
   * gpu.js plugin for linear algebra methods
-  * polygons
   * plotting &mdash; new plugin from scratch or tighter bindings to existing library so user not required to transform data explicitly
 
 
