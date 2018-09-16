@@ -84,6 +84,8 @@ Despite the special behavior of broadcasting, the normal cube conversion rules a
 
 Multiple arguments can be passed to operator-like methods as a shorthand way of chaining the same method. For example, `x.add(y,z)` is equivalent to `x.add(y).add(z)`.
 
+Note: unlike direct application of `&&` or `||`, `and` and `or` do not use short-circuit evaluation.
+
 ---
 
 <a name="method_cond" href="#method_cond">#</a> **cond:** `Array.prototype.cond(a, b)`
@@ -93,6 +95,8 @@ Apply the conditional operator `?:` entrywise.
 If an entry of the calling array is truthy, the returned cube contains the corresponding entry of `a`; otherwise, it contains the corresponding entry of `b`.
 
 `a` and `b` are broadcast.
+
+Note: unlike direct application of `?:`, `cond` does not use short-circuit evaluation.
 
 ---
 
