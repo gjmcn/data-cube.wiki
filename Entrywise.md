@@ -108,6 +108,24 @@ All arguments except `name` are broadcast.
 
 ---
 
+<a name="method_call" href="#method_call">#</a> **call:** `Array.prototype.call(f, arg1, arg2, arg3, ...)`
+
+Apply function `f` to each entry of the calling array. `arg1`, `arg2`, `arg3`, ... are passed as additional arguments.
+
+All arguments except `f` are broadcast.
+
+---
+
+<a name="method_cmap" href="#method_cmap">#</a> **cmap:** `Array.prototype.cmap(f, asThis)`
+
+'cube-map'. As the native array method [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map), but:
+
+* `cmap` returns a cube with the same shape, keys and labels as the calling array
+
+* `map` returns a standard array
+
+---
+
 <a name="method_prop" href="#method_prop">#</a> **prop:** `Array.prototype.prop(name)`
 
 Get property `name` of each entry.
@@ -127,15 +145,5 @@ If `val` is a (singleton) function, it is _not_ used as the new value. Instead, 
 Returns the modified cube.
 
 Note: if an error is thrown when `$prop` attempts to set a property (e.g. if an entry is `undefined`), any already-made changes will persist.
-
----
-
-<a name="method_cmap" href="#method_cmap">#</a> **cmap:** `Array.prototype.cmap(f, asThis)`
-
-'cube-map'. As the native array method [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map), but:
-
-* `cmap` returns a cube with the same shape, keys and labels as the calling array
-
-* `map` returns a standard array
 
 ---
